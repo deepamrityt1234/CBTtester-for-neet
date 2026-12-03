@@ -1,0 +1,4251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NTA NEET (UG) Online CBT Portal — GCT-07 Mock Test</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --nta-navy: #0f294a;
+      --nta-blue: #1d4ed8;
+      --nta-blue-light: #eff6ff;
+      --nta-orange: #f97316;
+      --nta-green: #16a34a;
+      --nta-red: #dc2626;
+      --nta-purple: #7c3aed;
+      --nta-grey: #e2e8f0;
+      --border-color: #cbd5e1;
+      --bg-page: #f1f5f9;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --q-font-size: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    /* ==================== TOP BROWSER CHROME BAR ==================== */
+    .browser-chrome {
+      background: #dee1e6;
+      border-bottom: 1px solid #bdc1c6;
+      user-select: none;
+    }
+
+    .browser-tabs-row {
+      display: flex;
+      align-items: flex-end;
+      padding: 6px 12px 0 12px;
+      gap: 4px;
+      overflow-x: auto;
+    }
+
+    .browser-dots {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding-bottom: 9px;
+      margin-right: 10px;
+    }
+
+    .browser-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+    }
+
+    .dot-red { background: #ff5f56; }
+    .dot-yellow { background: #ffbd2e; }
+    .dot-green { background: #27c93f; }
+
+    .browser-tab {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      font-size: 12px;
+      font-weight: 500;
+      border-radius: 8px 8px 0 0;
+      background: #cfd4dc;
+      color: #3c4043;
+      min-width: 145px;
+      max-width: 210px;
+      cursor: default;
+      position: relative;
+    }
+
+    .browser-tab.active {
+      background: #ffffff;
+      color: #202124;
+      font-weight: 600;
+      box-shadow: 0 -1px 3px rgba(0, 0, 0, 0.08);
+    }
+
+    .tab-close {
+      margin-left: auto;
+      font-size: 13px;
+      color: #5f6368;
+    }
+
+    .browser-nav-bar {
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 12px;
+      border-bottom: 1px solid #dadce0;
+    }
+
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #5f6368;
+      font-size: 14px;
+    }
+
+    .address-bar {
+      flex: 1;
+      background: #f1f3f4;
+      border-radius: 999px;
+      padding: 5px 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: #202124;
+      border: 1px solid transparent;
+    }
+
+    .address-bar .lock-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      color: #188038;
+      font-weight: 600;
+      font-size: 11px;
+      background: #e6f4ea;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    /* ==================== OFFICIAL NTA GOVERNMENT HEADER ==================== */
+    .nta-gov-header {
+      background: #ffffff;
+      border-bottom: 2px solid #e2e8f0;
+      padding: 8px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .gov-emblems-group {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .emblem-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding-right: 14px;
+      border-right: 1px solid #e2e8f0;
+    }
+
+    .emblem-item:last-child {
+      border-right: none;
+      padding-right: 0;
+    }
+
+    .emblem-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .emblem-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: #0f294a;
+      letter-spacing: 0.2px;
+    }
+
+    .emblem-sub {
+      font-size: 10px;
+      font-weight: 600;
+      color: #475569;
+    }
+
+    .header-right-tools {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-left: auto;
+    }
+
+    .font-size-controls {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 3px 6px;
+    }
+
+    .font-btn {
+      border: none;
+      background: transparent;
+      font-size: 12px;
+      font-weight: 700;
+      color: #334155;
+      padding: 3px 6px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .font-btn:hover {
+      background: #e2e8f0;
+    }
+
+    .lang-pill {
+      background: linear-gradient(135deg, #6b21a8, #7e22ce);
+      color: #ffffff;
+      border-radius: 999px;
+      padding: 6px 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 2px 5px rgba(107, 33, 168, 0.25);
+    }
+
+    /* ==================== SUB-BANNER (INSTITUTE & SYLLABUS STRIP) ==================== */
+    .exam-sub-banner {
+      background: #0f294a;
+      color: #ffffff;
+      padding: 6px 16px;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .exam-sub-banner strong {
+      color: #fbbf24;
+    }
+
+    /* ==================== MAIN 3-COLUMN CBT WORKSPACE ==================== */
+    .cbt-container {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 250px 1fr 310px;
+      gap: 10px;
+      padding: 10px;
+      max-width: 100%;
+    }
+
+    @media (max-width: 1120px) {
+      .cbt-container {
+        grid-template-columns: 220px 1fr 270px;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .cbt-container {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ==================== LEFT SIDEBAR (CANDIDATE PROFILE) ==================== */
+    .left-sidebar {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    }
+
+    .profile-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 14px;
+    }
+
+    .avatar-box {
+      width: 78px;
+      height: 78px;
+      border-radius: 10px;
+      background: #e2e8f0;
+      border: 2px solid #cbd5e1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 10px;
+    }
+
+    .profile-meta {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      text-align: left;
+      font-size: 13px;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-direction: column;
+      background: #f8fafc;
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .meta-label {
+      font-size: 11px;
+      color: #64748b;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .meta-value {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #0f172a;
+      margin-top: 2px;
+      word-break: break-word;
+    }
+
+    .meta-value.orange {
+      color: var(--nta-orange);
+    }
+
+    .timer-box {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 10px;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .timer-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: #1e40af;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .timer-pill {
+      display: inline-block;
+      background: var(--nta-blue);
+      color: #ffffff;
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 21px;
+      font-weight: 800;
+      padding: 6px 18px;
+      border-radius: 999px;
+      letter-spacing: 1px;
+      box-shadow: 0 2px 6px rgba(29, 78, 216, 0.3);
+    }
+
+    .timer-pill.warning {
+      background: #dc2626;
+      animation: pulseWarn 1s infinite;
+    }
+
+    @keyframes pulseWarn {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+
+    .marking-guide-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 10px;
+      font-size: 12px;
+    }
+
+    .marking-guide-title {
+      font-weight: 700;
+      color: #0f294a;
+      margin-bottom: 6px;
+      font-size: 12px;
+    }
+
+    .marking-badges {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .m-badge {
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 11px;
+    }
+
+    .m-plus { background: #dcfce7; color: #166534; }
+    .m-minus { background: #fee2e2; color: #991b1b; }
+    .m-zero { background: #e2e8f0; color: #334155; }
+
+    /* ==================== CENTER PANEL (QUESTION WORKSPACE) ==================== */
+    .center-panel {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+      overflow: hidden;
+    }
+
+    /* Section Tabs */
+    .section-tabs {
+      display: flex;
+      background: #f1f5f9;
+      border-bottom: 1px solid var(--border-color);
+      padding: 6px 8px 0 8px;
+      gap: 6px;
+      overflow-x: auto;
+    }
+
+    .sec-tab {
+      border: 1px solid #cbd5e1;
+      border-bottom: none;
+      background: #e2e8f0;
+      color: #334155;
+      padding: 8px 14px;
+      border-radius: 8px 8px 0 0;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .sec-tab:hover {
+      background: #f8fafc;
+    }
+
+    .sec-tab.active {
+      background: #1d4ed8;
+      color: #ffffff;
+      border-color: #1d4ed8;
+    }
+
+    /* Question Header */
+    .q-header-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 16px;
+      border-bottom: 1px solid #e2e8f0;
+      background: #ffffff;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .q-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .q-number-label {
+      font-size: 16px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .chapter-pill {
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .scroll-down-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid #bfdbfe;
+      background: #eff6ff;
+      color: #1d4ed8;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .scroll-down-btn:hover {
+      background: #dbeafe;
+    }
+
+    /* Question Body & Options */
+    .q-workspace-scroll {
+      flex: 1;
+      padding: 18px 20px;
+      overflow-y: auto;
+      max-height: calc(100vh - 335px);
+      min-height: 360px;
+    }
+
+    @media (max-width: 900px) {
+      .q-workspace-scroll {
+        max-height: none;
+        min-height: 300px;
+      }
+    }
+
+    .q-text {
+      font-size: var(--q-font-size);
+      line-height: 1.65;
+      color: #0f172a;
+      margin-bottom: 18px;
+      font-weight: 500;
+    }
+
+    .q-text table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0;
+      font-size: 0.92em;
+      background: #f8fafc;
+    }
+
+    .q-text th,
+    .q-text td {
+      border: 1px solid #cbd5e1;
+      padding: 7px 10px;
+      text-align: left;
+    }
+
+    .q-text th {
+      background: #e2e8f0;
+      font-weight: 700;
+      color: #0f294a;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .option-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 14px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 9px;
+      background: #ffffff;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-size: var(--q-font-size);
+      line-height: 1.5;
+    }
+
+    .option-card:hover {
+      border-color: #3b82f6;
+      background: #f8fafc;
+    }
+
+    .option-card.selected {
+      border-color: #1d4ed8;
+      background: #eff6ff;
+      box-shadow: 0 0 0 1px #1d4ed8;
+    }
+
+    .option-card input[type="radio"] {
+      margin-top: 4px;
+      width: 17px;
+      height: 17px;
+      accent-color: #1d4ed8;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .opt-letter {
+      font-weight: 700;
+      color: #1e293b;
+      min-width: 26px;
+    }
+
+    /* Bottom Action Toolbar */
+    .action-toolbar {
+      border-top: 1px solid #e2e8f0;
+      padding: 10px 14px;
+      background: #f8fafc;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .nta-btn {
+      border: none;
+      border-radius: 7px;
+      padding: 9px 14px;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      cursor: pointer;
+      transition: transform 0.08s ease, filter 0.15s ease;
+      text-transform: uppercase;
+    }
+
+    .nta-btn:active {
+      transform: scale(0.98);
+    }
+
+    .nta-btn:hover {
+      filter: brightness(0.95);
+    }
+
+    .btn-save-next {
+      background: #16a34a;
+      color: #ffffff;
+    }
+
+    .btn-clear {
+      background: #ffffff;
+      color: #334155;
+      border: 1.5px solid #94a3b8;
+    }
+
+    .btn-save-review {
+      background: #ea580c;
+      color: #ffffff;
+    }
+
+    .btn-review-next {
+      background: #2563eb;
+      color: #ffffff;
+    }
+
+    /* Footer Navigation & Submit */
+    .footer-nav-bar {
+      border-top: 1px solid #cbd5e1;
+      padding: 10px 14px;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .nav-pair {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-nav {
+      background: #f1f5f9;
+      color: #0f172a;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 8px 14px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-nav:hover:not(:disabled) {
+      background: #e2e8f0;
+    }
+
+    .btn-nav:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-submit {
+      background: linear-gradient(135deg, #16a34a, #15803d);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 9px 22px;
+      font-size: 13.5px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(22, 163, 74, 0.35);
+    }
+
+    .btn-submit:hover {
+      filter: brightness(1.05);
+    }
+
+    /* ==================== RIGHT SIDEBAR (PALETTE & LEGEND) ==================== */
+    .right-sidebar {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    }
+
+    /* Dotted Border Status Legend Box */
+    .legend-box {
+      border: 2px dotted #94a3b8;
+      border-radius: 9px;
+      padding: 10px;
+      background: #f8fafc;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px 6px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #1e293b;
+      line-height: 1.25;
+    }
+
+    .legend-item.full-span {
+      grid-column: 1 / -1;
+    }
+
+    .legend-icon-wrap {
+      position: relative;
+      width: 28px;
+      height: 26px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .legend-icon-wrap svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .legend-icon-wrap span {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Palette Section Header & Toggle */
+    .palette-header {
+      background: #1d4ed8;
+      color: #ffffff;
+      padding: 7px 10px;
+      border-radius: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .palette-toggle-btn {
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      border-radius: 5px;
+      padding: 3px 8px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .palette-toggle-btn:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 7px;
+      max-height: calc(100vh - 415px);
+      min-height: 210px;
+      overflow-y: auto;
+      padding: 4px 2px;
+    }
+
+    @media (max-width: 900px) {
+      .palette-grid {
+        grid-template-columns: repeat(8, 1fr);
+        max-height: 240px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .palette-grid {
+        grid-template-columns: repeat(6, 1fr);
+      }
+    }
+
+    .palette-btn {
+      position: relative;
+      height: 36px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 0;
+      transition: transform 0.1s ease;
+    }
+
+    .palette-btn:hover {
+      transform: scale(1.07);
+    }
+
+    .palette-btn.current-q {
+      outline: 2.5px solid #0f172a;
+      outline-offset: 2px;
+      border-radius: 6px;
+    }
+
+    .palette-btn svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .palette-btn span {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ==================== TOAST MESSAGE ==================== */
+    .toast-banner {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(90px);
+      background: #0f172a;
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+      z-index: 9999;
+      opacity: 0;
+      transition: all 0.25s ease;
+      pointer-events: none;
+    }
+
+    .toast-banner.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    /* ==================== MODALS (LOGIN, CONFIRM SUBMIT, SCORECARD) ==================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(3px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 5000;
+    }
+
+    .modal-backdrop.hidden {
+      display: none;
+    }
+
+    .modal-card {
+      background: #ffffff;
+      border-radius: 14px;
+      width: 100%;
+      max-width: 680px;
+      max-height: 92vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.3);
+      border: 1px solid #cbd5e1;
+    }
+
+    .modal-card.wide {
+      max-width: 1040px;
+    }
+
+    .modal-header {
+      background: #0f294a;
+      color: #ffffff;
+      padding: 16px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-radius: 13px 13px 0 0;
+    }
+
+    .modal-header h2 {
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .modal-body {
+      padding: 20px 22px;
+    }
+
+    .input-group {
+      margin-bottom: 16px;
+    }
+
+    .input-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: #1e293b;
+      margin-bottom: 6px;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid #94a3b8;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 600;
+      color: #0f172a;
+    }
+
+    .input-group input:focus {
+      outline: none;
+      border-color: #1d4ed8;
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.15);
+    }
+
+    .syllabus-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin: 12px 0 18px 0;
+      font-size: 12.5px;
+    }
+
+    @media (max-width: 600px) {
+      .syllabus-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .syl-item {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+
+    .syl-item strong {
+      color: #1d4ed8;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    /* Scorecard Specific Styles */
+    .score-hero {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 720px) {
+      .score-hero {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .stat-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .stat-box.primary {
+      background: linear-gradient(135deg, #1e3a8a, #1d4ed8);
+      color: #ffffff;
+      border: none;
+    }
+
+    .stat-num {
+      font-size: 26px;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    .stat-lbl {
+      font-size: 12px;
+      font-weight: 600;
+      margin-top: 4px;
+      opacity: 0.88;
+    }
+
+    .target-tracker {
+      background: #fffbeb;
+      border: 1.5px solid #f59e0b;
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+    }
+
+    .tracker-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #92400e;
+    }
+
+    .progress-track {
+      height: 14px;
+      background: #fde68a;
+      border-radius: 999px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #f59e0b, #16a34a);
+      border-radius: 999px;
+      transition: width 0.6s ease;
+    }
+
+    .score-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 20px;
+      font-size: 13px;
+    }
+
+    .score-table th,
+    .score-table td {
+      border: 1px solid #cbd5e1;
+      padding: 9px 10px;
+      text-align: center;
+    }
+
+    .score-table th {
+      background: #0f294a;
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    .score-table tr:nth-child(even) {
+      background: #f8fafc;
+    }
+
+    .review-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .filter-chip {
+      border: 1px solid #cbd5e1;
+      background: #f1f5f9;
+      color: #334155;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .filter-chip.active {
+      background: #1d4ed8;
+      color: #ffffff;
+      border-color: #1d4ed8;
+    }
+
+    .review-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-height: 440px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .review-card {
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 14px;
+      background: #ffffff;
+    }
+
+    .review-card.correct { border-left: 5px solid #16a34a; }
+    .review-card.incorrect { border-left: 5px solid #dc2626; }
+    .review-card.unattempted { border-left: 5px solid #64748b; }
+
+    .rev-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .rev-badge {
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+    }
+
+    .rev-badge.correct { background: #dcfce7; color: #166534; }
+    .rev-badge.incorrect { background: #fee2e2; color: #991b1b; }
+    .rev-badge.unattempted { background: #e2e8f0; color: #334155; }
+
+    .rev-q {
+      font-size: 14px;
+      line-height: 1.55;
+      margin-bottom: 10px;
+      color: #0f172a;
+    }
+
+    .rev-q table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 6px 0;
+      font-size: 12.5px;
+    }
+
+    .rev-q th, .rev-q td {
+      border: 1px solid #cbd5e1;
+      padding: 5px 8px;
+    }
+
+    .rev-ans-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .rev-exp {
+      background: #f8fafc;
+      border-radius: 7px;
+      padding: 9px 12px;
+      font-size: 12.5px;
+      color: #334155;
+      line-height: 1.5;
+      border: 1px solid #e2e8f0;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== 1. BROWSER CHROME BAR ==================== -->
+  <div class="browser-chrome">
+    <div class="browser-tabs-row">
+      <div class="browser-dots">
+        <span class="browser-dot dot-red"></span>
+        <span class="browser-dot dot-yellow"></span>
+        <span class="browser-dot dot-green"></span>
+      </div>
+      <div class="browser-tab">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ea580c" stroke-width="2.5">
+          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+        </svg>
+        <span>25 Years Jee</span>
+        <span class="tab-close">×</span>
+      </div>
+      <div class="browser-tab active">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.5">
+          <circle cx="12" cy="12" r="10"></circle>
+          <path d="m9 12 2 2 4-4"></path>
+        </svg>
+        <span>NTA</span>
+        <span class="tab-close">×</span>
+      </div>
+    </div>
+
+    <div class="browser-nav-bar">
+      <div class="nav-controls">
+        <span>←</span>
+        <span>→</span>
+        <span>↻</span>
+      </div>
+      <div class="address-bar">
+        <span class="lock-badge">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+          HTTPS
+        </span>
+        <span style="font-weight: 600; color: #1e293b;">nta.ac.in/Quiz/H</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 2. OFFICIAL NTA GOVERNMENT HEADER ==================== -->
+  <header class="nta-gov-header">
+    <div class="gov-emblems-group">
+      <!-- Emblem 1: 150 Years of Celebrating the Mahatma -->
+      <div class="emblem-item">
+        <svg width="42" height="42" viewBox="0 0 64 64">
+          <circle cx="32" cy="32" r="30" fill="#fffbeb" stroke="#d97706" stroke-width="2.5" />
+          <circle cx="22" cy="33" r="8" fill="none" stroke="#1e293b" stroke-width="2.5" />
+          <circle cx="42" cy="33" r="8" fill="none" stroke="#1e293b" stroke-width="2.5" />
+          <path d="M30 33 Q32 30 34 33" fill="none" stroke="#1e293b" stroke-width="2.5" />
+          <path d="M14 33 L10 31 M50 33 L54 31" stroke="#1e293b" stroke-width="2" />
+          <text x="32" y="17" text-anchor="middle" font-size="9.5" font-weight="800" fill="#b45309">150</text>
+          <text x="32" y="53" text-anchor="middle" font-size="6.5" font-weight="800" fill="#1e293b">YEARS</text>
+        </svg>
+        <div class="emblem-text">
+          <span class="emblem-title" style="color:#b45309;">150 YEARS OF</span>
+          <span class="emblem-sub">CELEBRATING THE MAHATMA</span>
+        </div>
+      </div>
+
+      <!-- Emblem 2: National Testing Agency (NTA) with Green Checkmark -->
+      <div class="emblem-item">
+        <svg width="44" height="42" viewBox="0 0 64 64">
+          <rect x="4" y="8" width="56" height="48" rx="10" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2.5" />
+          <path d="M16 33 L27 44 L49 20" fill="none" stroke="#16a34a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <div class="emblem-text">
+          <span class="emblem-title" style="font-size: 13.5px; color: #1d4ed8;">NATIONAL TESTING AGENCY</span>
+          <span class="emblem-sub" style="color: #16a34a;">Excellence in Assessment</span>
+        </div>
+      </div>
+
+      <!-- Emblem 3: Ministry of Education, Government of India -->
+      <div class="emblem-item">
+        <svg width="38" height="42" viewBox="0 0 60 64">
+          <circle cx="30" cy="24" r="14" fill="#fef3c7" stroke="#0f294a" stroke-width="2" />
+          <path d="M23 27 L23 18 L27 15 L30 18 L33 15 L37 18 L37 27 Z" fill="#0f294a" />
+          <rect x="18" y="38" width="24" height="6" rx="2" fill="#0f294a" />
+          <circle cx="30" cy="41" r="2" fill="#fbbf24" />
+          <text x="30" y="55" text-anchor="middle" font-size="6" font-weight="800" fill="#0f294a">सत्यमेव जयते</text>
+        </svg>
+        <div class="emblem-text">
+          <span class="emblem-title">MINISTRY OF EDUCATION</span>
+          <span class="emblem-sub">Government of India</span>
+        </div>
+      </div>
+
+      <!-- Emblem 4: Azadi Ka Amrit Mahotsav -->
+      <div class="emblem-item">
+        <svg width="46" height="42" viewBox="0 0 70 60">
+          <path d="M10 14 H28 L18 46" fill="none" stroke="#f97316" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M54 14 H36 L34 28 Q46 25 48 36 Q49 46 35 46" fill="none" stroke="#16a34a" stroke-width="4.5" stroke-linecap="round" />
+          <circle cx="32" cy="30" r="5" fill="none" stroke="#1d4ed8" stroke-width="2" />
+        </svg>
+        <div class="emblem-text">
+          <span class="emblem-title" style="color:#ea580c;">Azadi Ka</span>
+          <span class="emblem-sub" style="color:#15803d; font-weight:800;">Amrit Mahotsav</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="header-right-tools">
+      <div class="font-size-controls" title="Adjust Question Text Size">
+        <button type="button" class="font-btn" onclick="changeFontSize(-1)">A-</button>
+        <button type="button" class="font-btn" onclick="changeFontSize(0)">A</button>
+        <button type="button" class="font-btn" onclick="changeFontSize(1)">A+</button>
+      </div>
+      <div class="lang-pill">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <circle cx="12" cy="5" r="2"></circle>
+          <path d="m5 8 7 2 7-2"></path>
+          <path d="M12 10v5l-3 5"></path>
+          <path d="m12 15 3 5"></path>
+        </svg>
+        <span>English</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sub-banner with Institute & Exam Details -->
+  <div class="exam-sub-banner">
+    <span><strong>Sant Tukaram National Model Jr. College, Latur</strong> — XI-AIIMS | <strong>GCT-07 Mock Paper</strong> (Date: 29-11-2026)</span>
+    <span>Total Questions: <strong>180</strong> | Max Marks: <strong>720</strong> (+4 / -1)</span>
+  </div>
+
+  <!-- ==================== 3. MAIN 3-COLUMN CBT WORKSPACE ==================== -->
+  <main class="cbt-container">
+    <!-- LEFT SIDEBAR: CANDIDATE PROFILE -->
+    <aside class="left-sidebar">
+      <div class="profile-card">
+        <div class="avatar-box">
+          <svg width="50" height="50" viewBox="0 0 24 24" fill="#64748b">
+            <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z" />
+          </svg>
+        </div>
+        <div class="profile-meta">
+          <div class="meta-row">
+            <span class="meta-label">Candidate Name</span>
+            <span class="meta-value" id="displayCandidateName">XI-AIIMS Candidate</span>
+          </div>
+          <div class="meta-row">
+            <span class="meta-label">Exam Name</span>
+            <span class="meta-value orange">NEET (GCT-07)</span>
+          </div>
+          <div class="meta-row">
+            <span class="meta-label">Subject Name</span>
+            <span class="meta-value orange" id="displaySubjectName">PHYSICS</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="timer-box">
+        <span class="timer-label">Remaining Time</span>
+        <div class="timer-pill" id="timerDisplay">02:59:59</div>
+      </div>
+
+      <div class="marking-guide-card">
+        <div class="marking-guide-title">Official NEET Marking Scheme</div>
+        <div class="marking-badges">
+          <span class="m-badge m-plus">+4 Correct</span>
+          <span class="m-badge m-minus">-1 Wrong</span>
+          <span class="m-badge m-zero">0 Skip</span>
+        </div>
+        <p style="margin-top:8px; color:#475569; font-size:11px; line-height:1.4;">
+          <strong>550+ Target Tip:</strong> Eliminate 2 options before guessing. Both <em>Answered</em> and <em>Answered &amp; Marked for Review</em> are evaluated.
+        </p>
+      </div>
+    </aside>
+
+    <!-- CENTER PANEL: QUESTION WORKSPACE -->
+    <section class="center-panel">
+      <!-- Section Switcher Tabs -->
+      <div class="section-tabs" id="sectionTabs">
+        <button type="button" class="sec-tab active" data-sec="PHYSICS" onclick="jumpToSection('PHYSICS')">PHYSICS (Q1–Q45)</button>
+        <button type="button" class="sec-tab" data-sec="CHEMISTRY" onclick="jumpToSection('CHEMISTRY')">CHEMISTRY (Q46–Q90)</button>
+        <button type="button" class="sec-tab" data-sec="BOTANY" onclick="jumpToSection('BOTANY')">BOTANY (Q91–Q135)</button>
+        <button type="button" class="sec-tab" data-sec="ZOOLOGY" onclick="jumpToSection('ZOOLOGY')">ZOOLOGY (Q136–Q180)</button>
+      </div>
+
+      <!-- Question Number & Chevron Bar -->
+      <div class="q-header-bar">
+        <div class="q-title-wrap">
+          <span class="q-number-label" id="qHeaderTitle">Question 1:</span>
+          <span class="chapter-pill" id="qChapterTag">Physics - Waves</span>
+        </div>
+        <button type="button" class="scroll-down-btn" title="Scroll to Bottom of Question" onclick="scrollQuestionDown()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Scrollable Question & Options Area -->
+      <div class="q-workspace-scroll" id="qWorkspaceScroll">
+        <div class="q-text" id="qTextContainer"></div>
+        <div class="options-list" id="optionsContainer"></div>
+      </div>
+
+      <!-- Color-Coded NTA Action Toolbar -->
+      <div class="action-toolbar">
+        <button type="button" class="nta-btn btn-save-next" onclick="handleSaveAndNext()">SAVE &amp; NEXT</button>
+        <button type="button" class="nta-btn btn-clear" onclick="handleClearResponse()">CLEAR</button>
+        <button type="button" class="nta-btn btn-save-review" onclick="handleSaveAndMarkReview()">SAVE &amp; MARK FOR REVIEW</button>
+        <button type="button" class="nta-btn btn-review-next" onclick="handleMarkReviewAndNext()">MARK FOR REVIEW &amp; NEXT</button>
+      </div>
+
+      <!-- Footer Navigation & Submit -->
+      <div class="footer-nav-bar">
+        <div class="nav-pair">
+          <button type="button" class="btn-nav" id="btnBack" onclick="navigateQuestion(-1)">&lt;&lt; BACK</button>
+          <button type="button" class="btn-nav" id="btnNext" onclick="navigateQuestion(1)">NEXT &gt;&gt;</button>
+        </div>
+        <button type="button" class="btn-submit" onclick="openSubmitConfirmation()">SUBMIT</button>
+      </div>
+    </section>
+
+    <!-- RIGHT SIDEBAR: QUESTION PALETTE & STATUS LEGEND -->
+    <aside class="right-sidebar">
+      <!-- Dotted Border Status Legend -->
+      <div class="legend-box">
+        <div class="legend-item">
+          <div class="legend-icon-wrap" id="legendNotVisited"></div>
+          <span>Not Visited</span>
+        </div>
+        <div class="legend-item">
+          <div class="legend-icon-wrap" id="legendNotAnswered"></div>
+          <span>Not Answered</span>
+        </div>
+        <div class="legend-item">
+          <div class="legend-icon-wrap" id="legendAnswered"></div>
+          <span>Answered</span>
+        </div>
+        <div class="legend-item">
+          <div class="legend-icon-wrap" id="legendMarked"></div>
+          <span>Marked for Review</span>
+        </div>
+        <div class="legend-item full-span">
+          <div class="legend-icon-wrap" id="legendAnsweredMarked"></div>
+          <span>Answered &amp; Marked for Review (will be considered for evaluation)</span>
+        </div>
+      </div>
+
+      <!-- Palette Header + Show All 180 Toggle -->
+      <div class="palette-header">
+        <span id="paletteHeaderTitle">PHYSICS PALETTE (1–45)</span>
+        <button type="button" class="palette-toggle-btn" id="paletteScopeBtn" onclick="togglePaletteScope()">Show All 180</button>
+      </div>
+
+      <!-- Question Palette Grid -->
+      <div class="palette-grid" id="paletteGrid"></div>
+    </aside>
+  </main>
+
+  <!-- Toast Banner -->
+  <div class="toast-banner" id="toastBanner"></div>
+
+  <!-- ==================== MODAL 1: CANDIDATE LOGIN & SYLLABUS ==================== -->
+  <div class="modal-backdrop" id="loginModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>NTA NEET (UG) Online CBT — GCT-07 Instructions</h2>
+        <span style="font-size:12px; background:#1d4ed8; padding:4px 10px; border-radius:999px; font-weight:700;">XI-AIIMS | 29-11-2026</span>
+      </div>
+      <div class="modal-body">
+        <div class="input-group">
+          <label for="candidateNameInput">Enter Candidate Full Name:</label>
+          <input type="text" id="candidateNameInput" placeholder="e.g., Aarav Deshmukh (XI-AIIMS)" maxlength="45" />
+        </div>
+
+        <p style="font-size:13px; font-weight:700; color:#0f294a;">GCT-07 Verified Exam Blueprint (180 Compulsory Questions | 720 Marks):</p>
+        <div class="syllabus-grid">
+          <div class="syl-item">
+            <strong>PHYSICS (Q1–Q45 • 180 Marks)</strong>
+            Waves (up to Energy, Power &amp; Intensity only) + Fluid Mechanics
+          </div>
+          <div class="syl-item">
+            <strong>CHEMISTRY (Q46–Q90 • 180 Marks)</strong>
+            Some Basic Concepts of Chemistry + IUPAC &amp; Geometrical Isomerism
+          </div>
+          <div class="syl-item">
+            <strong>BOTANY (Q91–Q135 • 180 Marks)</strong>
+            Biological Classification, Morphology &amp; Anatomy of Flowering Plants
+          </div>
+          <div class="syl-item">
+            <strong>ZOOLOGY (Q136–Q180 • 180 Marks)</strong>
+            Locomotion &amp; Movement, Neural Control &amp; Chemical Coordination
+          </div>
+        </div>
+
+        <div style="background:#eff6ff; border:1px solid #bfdbfe; border-radius:8px; padding:10px 12px; font-size:12.5px; color:#1e3a8a; margin-bottom:18px; line-height:1.5;">
+          <strong>Exam Rules:</strong> Duration is <strong>180 Minutes (02:59:59)</strong>. Each correct answer awards <strong>+4 marks</strong>, each wrong answer deducts <strong>-1 mark</strong>, and unanswered questions carry <strong>0 marks</strong>.
+        </div>
+
+        <div style="display:flex; justify-content:flex-end;">
+          <button type="button" class="btn-submit" style="width:100%; padding:12px; font-size:14.5px;" onclick="startExam()">PROCEED / START EXAM</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 2: CONFIRM SUBMISSION ==================== -->
+  <div class="modal-backdrop hidden" id="confirmSubmitModal">
+    <div class="modal-card" style="max-width:520px;">
+      <div class="modal-header">
+        <h2>Confirm Final Exam Submission</h2>
+      </div>
+      <div class="modal-body">
+        <p style="font-size:14px; color:#334155; margin-bottom:14px; line-height:1.5;">
+          Are you sure you want to submit your <strong>NEET GCT-07 Mock Test</strong>? Once submitted, you cannot alter your responses.
+        </p>
+        <table class="score-table" style="margin-bottom:16px;">
+          <thead>
+            <tr>
+              <th>Status</th>
+              <th>Count</th>
+              <th>Evaluated?</th>
+            </tr>
+          </thead>
+          <tbody id="submitSummaryBody"></tbody>
+        </table>
+        <div style="display:flex; gap:10px; justify-content:flex-end;">
+          <button type="button" class="nta-btn btn-clear" onclick="closeConfirmSubmit()">RETURN TO TEST</button>
+          <button type="button" class="btn-submit" onclick="finalizeExam(false)">YES, SUBMIT TEST</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 3: NEET SCORECARD & TRAP ANALYSIS ==================== -->
+  <div class="modal-backdrop hidden" id="scorecardModal">
+    <div class="modal-card wide">
+      <div class="modal-header">
+        <div>
+          <h2>NTA NEET (UG) Official Scorecard — GCT-07</h2>
+          <div style="font-size:12px; opacity:0.9; margin-top:2px;" id="scorecardCandidateSub">Candidate: XI-AIIMS Candidate</div>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button type="button" class="palette-toggle-btn" style="padding:6px 12px; font-size:12px;" onclick="window.print()">Print Scorecard</button>
+          <button type="button" class="nta-btn btn-save-review" style="padding:6px 12px; font-size:12px;" onclick="resetEntireExam()">Retake Exam</button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <!-- Top 4 Hero Metrics -->
+        <div class="score-hero">
+          <div class="stat-box primary">
+            <div class="stat-num" id="scTotalScore">0 / 720</div>
+            <div class="stat-lbl">Net NEET Score</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num" style="color:#16a34a;" id="scCorrectCount">0</div>
+            <div class="stat-lbl">Correct (+4 Each)</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num" style="color:#dc2626;" id="scIncorrectCount">0</div>
+            <div class="stat-lbl">Incorrect (-1 Each)</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num" style="color:#1d4ed8;" id="scAccuracy">0%</div>
+            <div class="stat-lbl">Accuracy (<span id="scUnattemptedCount">180</span> Skipped)</div>
+          </div>
+        </div>
+
+        <!-- 550+ Target Tracker -->
+        <div class="target-tracker">
+          <div class="tracker-header">
+            <span id="trackerHeadline">550+ Sunday Target Bridge (Previous Score: 400)</span>
+            <span id="trackerDeltaBadge"></span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="trackerProgressBar" style="width: 0%;"></div>
+          </div>
+          <p style="font-size:12px; color:#78350f; margin-top:8px; line-height:1.45;" id="trackerAdviceText"></p>
+        </div>
+
+        <!-- Subject-Wise Performance Breakdown -->
+        <h3 style="font-size:14.5px; font-weight:800; color:#0f294a; margin-bottom:8px;">Subject-Wise Performance Breakdown</h3>
+        <div style="overflow-x:auto;">
+          <table class="score-table">
+            <thead>
+              <tr>
+                <th>Subject</th>
+                <th>Total Qs</th>
+                <th>Attempted</th>
+                <th>Correct</th>
+                <th>Incorrect</th>
+                <th>Unattempted</th>
+                <th>Accuracy</th>
+                <th>Net Marks</th>
+              </tr>
+            </thead>
+            <tbody id="subjectBreakdownBody"></tbody>
+          </table>
+        </div>
+
+        <!-- Question-by-Question Review & Explanation -->
+        <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin:16px 0 8px 0;">
+          <h3 style="font-size:14.5px; font-weight:800; color:#0f294a;">Question-by-Question Review &amp; Trap Analysis</h3>
+          <div class="review-filters" id="reviewFilters">
+            <button type="button" class="filter-chip active" data-filter="ALL" onclick="setReviewFilter('ALL')">All (180)</button>
+            <button type="button" class="filter-chip" data-filter="INCORRECT" onclick="setReviewFilter('INCORRECT')">Incorrect</button>
+            <button type="button" class="filter-chip" data-filter="CORRECT" onclick="setReviewFilter('CORRECT')">Correct</button>
+            <button type="button" class="filter-chip" data-filter="UNATTEMPTED" onclick="setReviewFilter('UNATTEMPTED')">Unattempted</button>
+            <button type="button" class="filter-chip" data-filter="PHYSICS" onclick="setReviewFilter('PHYSICS')">Physics</button>
+            <button type="button" class="filter-chip" data-filter="CHEMISTRY" onclick="setReviewFilter('CHEMISTRY')">Chemistry</button>
+            <button type="button" class="filter-chip" data-filter="BOTANY" onclick="setReviewFilter('BOTANY')">Botany</button>
+            <button type="button" class="filter-chip" data-filter="ZOOLOGY" onclick="setReviewFilter('ZOOLOGY')">Zoology</button>
+          </div>
+        </div>
+        <div class="review-list" id="reviewListContainer"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== EMBEDDED 180-QUESTION DATABASE & CBT ENGINE ==================== -->
+  <script>
+    const QUESTIONS = [
+      // ==================== PART A: PHYSICS (Q1–Q45) ====================
+      // Physics-I: Waves (Up to Energy Only) (Q1–Q20)
+      {
+        id: 1,
+        section: "PHYSICS",
+        chapter: "Physics - Waves",
+        q: "A transverse progressive wave on a stretched string is represented by y = 0.05 sin(100πt − 4πx), where x and y are in metres and t is in seconds. What are the wave speed, wavelength, and maximum particle velocity, respectively?",
+        options: ["25 m/s, 0.5 m, 5π m/s", "25 m/s, 1.0 m, 2.5π m/s", "50 m/s, 0.5 m, 5π m/s", "25 m/s, 0.5 m, 10π m/s"],
+        ans: 0,
+        exp: "Comparing with y = A sin(ωt − kx): A = 0.05 m, ω = 100π rad/s, k = 4π m⁻¹. v = ω/k = 25 m/s; λ = 2π/k = 0.5 m; v_p,max = ωA = 5π m/s."
+      },
+      {
+        id: 2,
+        section: "PHYSICS",
+        chapter: "Physics - Waves",
+        q: "A sound wave of frequency 300 Hz travels through a medium at 360 m/s. What is the minimum distance between two particles in the medium having a phase difference of 60°?",
+        options: ["10 cm", "20 cm", "30 cm", "40 cm"],
+        ans: 1,
+        exp: "λ = v/f = 360/300 = 1.2 m. Δx = (λ / 2π) × Δφ = (1.2 / 2π) × (π/3) = 0.2 m = 20 cm."
+      },
+      {
+        id: 3,
+        section: "PHYSICS",
+        chapter: "Physics - Waves",
+        q: "For a progressive wave described by y = 4 sin(20πt − πx/5) (with y in cm, x in m, and t in s), what is the phase difference between two states of the same particle separated by a time interval of 0.025 s?",
+        options: ["π/4 rad", "π/2 rad", "π rad", "2π rad"],
+        ans: 1,
+        exp: "For the same particle (Δx = 0), Δφ = ωΔt = 20π × 0.025 = 0.5π = π/2 rad."
+      },
+      {
+        id: 4,
+        section: "PHYSICS",
+        chapter: "Physics - Waves",
+        q: "If the maximum particle velocity of a transverse simple harmonic wave is 4 times the wave velocity, the wavelength λ in terms of the wave amplitude A is:",
+        options: ["πA", "πA / 2", "2πA", "πA / 4"],
+        ans: 1,
+        exp: "ωA = 4(ω/k) ⇒ kA = 4 ⇒ (2π/λ)A = 4 ⇒ λ = πA / 2."
+      },
+      {
+        id: 5,
+        section: "PHYSICS",
+        chapter: "Physics - Waves",
+        q: "A transverse progressive wave travels along the positive x-axis on a string with speed 25 m/s. At a given instant, the slope (∂y/∂x) of the string at a point P is −1/50. The instantaneous transverse velocity of the particle at P is:",
+        options: ["+0.5 m/s", "−0.5 m/s", "+2.0 m/s", "−2.0 m/s"],
+        ans: 0,
+        exp: "v_p = −v(∂y/∂x) = −25 × (−1/50) = +0.5 m/s."
+      },
+      {
+        id: 6,
+        section: "PHYSICS",
+        chapter: "Physics - Waves",
+        q: "Which of the following equations represents a physically valid travelling wave pulse?",
+        options: ["y = (x − vt)²", "y = ln(x + vt)", "y = e<sup>−(x − vt)²</sup>", "y = 1 / (x + vt)"],
+        ans: 2,
+        exp: "A valid wave pulse must remain finite and bounded for all x and t. Only y = e^−(x − vt)² stays finite everywhere."
+      },
+      {
+        id: 7,
+        section: "PHYSICS",
+        chapter: "Physics - Waves",
+        q: "A wave pulse is described in SI units by y(x, t) = 2 / [(2x + 6t)² + 1]. The pulse is propagating along the:",
+        options: ["+x direction with speed 3 m/s", "−x direction with speed 3 m/s", "+x direction with speed 6 m/s", "−x direction with speed 1/3 m/s"],
+        ans: 1,
+        exp: "2x + 6t = 2(x + 3t). Same signs on x and t indicate propagation along −x with speed v = 6/2 = 3 m/s."
+      },
+      {
+        id: 8,
+        section: "PHYSICS",
+        chapter: "Physics - Waves",
+        q: "A uniform wire of length 2 m and mass 20 g is stretched under a tension of 100 N. The speed of a transverse wave along this wire is:",
+        options: ["50 m/s", "100 m/s", "141.4 m/s", "200 m/s"],
+        ans: 1,
+        exp: "μ = 0.02 kg / 2 m = 0.01 kg/m; v = √(T/μ) = √(100 / 0.01) = 100 m/s."
+      },
+      {
+        id: 9,
+        section: "PHYSICS",
+        chapter: "Physics - Waves",
+        q: "Two wires made of the same material have radii in the ratio 1:2 and are stretched under tensions in the ratio 1:4. The ratio of the speeds of transverse waves in the two wires (v₁ : v₂) is:",
+        options: ["1:1", "1:2", "2:1", "1:4"],
+        ans: 0,
+        exp: "v = √(T / ρπr²) ∝ √T / r. Thus v₁/v₂ = √(1/4) / (1/2) = 1:1."
+      },
+      {
+        id: 10,
+        section: "PHYSICS",
+        chapter: "Physics - Waves",
+        q: "A uniform rope of mass M and length 10 m hangs vertically from a rigid support. Taking g = 10 m/s², the time taken by a transverse pulse generated at the bottom end to reach the top end of the rope is:",
+        options: ["1 s", "2 s", "√2 s", "4 s"],
+        ans: 1,
+        exp: "At height y from bottom, v(y) = √(gy). Integrating gives t = 2√(L/g) = 2√(10/10) = 2 s."
+      },
+      {
+        id: 11,
+        section: "PHYSICS",
+        chapter: "Physics - Waves",
+        q: "Assertion (A): Transverse mechanical waves can propagate through solids and on liquid surfaces, whereas longitudinal mechanical waves can propagate through solids, liquids, and gases.<br>Reason (R): Propagation of transverse mechanical waves through the bulk of a medium requires shear elasticity (modulus of rigidity), which fluids do not possess.",
+        options: [
+          "Both (A) and (R) are true, and (R) is the correct explanation of (A).",
+          "Both (A) and (R) are true, but (R) is not the correct explanation of (A).",
+          "(A) is true, but (R) is false.",
+          "(A) is false, but (R) is true."
+        ],
+        ans: 0,
+        exp: "Transverse bulk waves require modulus of rigidity (η), which liquids and gases lack; surface ripples rely on gravity and surface tension instead."
+      },
+      {
+        id: 12,
+        section: "PHYSICS",
+        chapter: "Physics - Waves",
+        q: "Laplace corrected Newton's formula for the speed of sound in a gas by assuming that sound propagation in air is:",
+        options: [
+          "an isothermal process because air conducts heat rapidly",
+          "an adiabatic process because compressions and rarefactions occur rapidly and air is a poor conductor of heat",
+          "an isobaric process governed by bulk modulus B = γV",
+          "an isochoric process independent of temperature"
+        ],
+        ans: 1,
+        exp: "Rapid compressions and rarefactions in a poor thermal conductor allow negligible heat exchange, making sound propagation adiabatic (v = √(γP/ρ))."
+      },
+      {
+        id: 13,
+        section: "PHYSICS",
+        chapter: "Physics - Waves",
+        q: "At a fixed temperature, the speed of sound in hydrogen (H₂) gas is 1200 m/s. What is the speed of sound in oxygen (O₂) gas at the same temperature?",
+        options: ["150 m/s", "300 m/s", "600 m/s", "4800 m/s"],
+        ans: 1,
+        exp: "Both H₂ (M=2) and O₂ (M=32) are diatomic (γ = 7/5). At equal T, v(O₂)/v(H₂) = √(2/32) = 1/4 ⇒ 300 m/s."
+      },
+      {
+        id: 14,
+        section: "PHYSICS",
+        chapter: "Physics - Waves",
+        q: "At what temperature will the speed of sound in air be double its value at 0°C?",
+        options: ["273°C", "546°C", "819°C", "1092°C"],
+        ans: 2,
+        exp: "v ∝ √T(K). Doubling speed requires T₂ = 4T₁ = 4 × 273 = 1092 K = 819°C."
+      },
+      {
+        id: 15,
+        section: "PHYSICS",
+        chapter: "Physics - Waves",
+        q: "Statement I: At constant temperature, doubling the pressure of an ideal gas increases the speed of sound in it by a factor of √2.<br>Statement II: At constant temperature and atmospheric pressure, the speed of sound in humid air is greater than that in dry air.",
+        options: [
+          "Both Statement I and Statement II are correct.",
+          "Both Statement I and Statement II are incorrect.",
+          "Statement I is correct, but Statement II is incorrect.",
+          "Statement I is incorrect, but Statement II is correct."
+        ],
+        ans: 3,
+        exp: "At constant T, P/ρ = RT/M is constant so sound speed is independent of pressure. Humidity lowers air density, increasing sound speed."
+      },
+      {
+        id: 16,
+        section: "PHYSICS",
+        chapter: "Physics - Waves",
+        q: "A sinusoidal transverse progressive wave travels along a taut string. At the instant a small string element reaches its positive extreme displacement (y = +A), its kinetic energy and elastic potential energy are, respectively:",
+        options: ["zero, maximum", "maximum, zero", "zero, zero", "maximum, maximum"],
+        ans: 2,
+        exp: "In a progressive wave, KE density and PE density are equal at every instant. At y = +A, both particle speed and string slope are zero, so both energies are zero."
+      },
+      {
+        id: 17,
+        section: "PHYSICS",
+        chapter: "Physics - Waves",
+        q: "A progressive transverse wave of amplitude A and frequency f propagates with speed v along a string of linear mass density μ. The total mechanical energy contained in a string segment of length equal to one wavelength λ is:",
+        options: ["2π²μfA²v", "π²μf²A²v", "2π²μf²A²v", "½π²μfA²v"],
+        ans: 0,
+        exp: "Energy per unit length = 2π²μf²A². Over one wavelength λ = v/f, E_λ = (2π²μf²A²)(v/f) = 2π²μfA²v."
+      },
+      {
+        id: 18,
+        section: "PHYSICS",
+        chapter: "Physics - Waves",
+        q: "A stretched string of linear mass density 0.02 kg/m carries a sinusoidal wave of frequency 50 Hz, amplitude 1 cm, and wave speed 10 m/s. The average power transmitted along the string is:",
+        options: ["0.05π² W", "0.1π² W", "0.2π² W", "1.0π² W"],
+        ans: 1,
+        exp: "P = 2π²f²A²μv = 2π²(50)²(0.01)²(0.02)(10) = 0.1π² W."
+      },
+      {
+        id: 19,
+        section: "PHYSICS",
+        chapter: "Physics - Waves",
+        q: "A longitudinal sound wave travels through a uniform medium. If the amplitude of oscillation is tripled and the frequency is halved, the intensity of the sound wave becomes:",
+        options: ["1.5 times", "2.25 times", "4.5 times", "9 times"],
+        ans: 1,
+        exp: "I = 2π²f²A²ρv ∝ f²A². Ratio = (1/2)² × 3² = 9/4 = 2.25."
+      },
+      {
+        id: 20,
+        section: "PHYSICS",
+        chapter: "Physics - Waves",
+        q: "A point source emits sound waves isotropically with an acoustic power of 40π W. Taking the threshold of hearing as I₀ = 10⁻¹² W/m², the sound intensity level at a distance of 10 m from the source is:",
+        options: ["90 dB", "100 dB", "110 dB", "120 dB"],
+        ans: 2,
+        exp: "I = P/(4πr²) = 40π/(4π × 100) = 0.1 W/m². β = 10 log₁₀(0.1 / 10⁻¹²) = 110 dB."
+      },
+
+      // Physics-II: Fluid Mechanics (Q21–Q45)
+      {
+        id: 21,
+        section: "PHYSICS",
+        chapter: "Physics - Fluid Mechanics",
+        q: "In a hydraulic lift, the radii of the smaller and larger cylindrical pistons are 2 cm and 20 cm, respectively. Taking g = 10 m/s², the minimum force that must be applied on the smaller piston to support a car of mass 1000 kg on the larger piston is:",
+        options: ["10 N", "100 N", "500 N", "1000 N"],
+        ans: 1,
+        exp: "F₁ = F₂(r₁/r₂)² = (1000 × 10)(2/20)² = 100 N."
+      },
+      {
+        id: 22,
+        section: "PHYSICS",
+        chapter: "Physics - Fluid Mechanics",
+        q: "A vertical U-tube of uniform cross-section contains water (density 1.0 g/cm³). An immiscible oil of density 0.8 g/cm³ is poured into one arm until the oil column has a height of 10 cm. At equilibrium, the difference in the free surface levels of the liquids in the two arms is:",
+        options: ["1 cm", "2 cm", "4 cm", "8 cm"],
+        ans: 1,
+        exp: "h_w(1.0) = 10(0.8) ⇒ h_w = 8 cm. Level difference = 10 − 8 = 2 cm."
+      },
+      {
+        id: 23,
+        section: "PHYSICS",
+        chapter: "Physics - Fluid Mechanics",
+        q: "An open rectangular tank partially filled with water moves horizontally to the right with a uniform acceleration a. At steady state, the free surface of water inclines to the horizontal at an angle θ given by:",
+        options: [
+          "tan⁻¹(a/g), rising towards the rear end",
+          "tan⁻¹(a/g), rising towards the front end",
+          "tan⁻¹(g/a), rising towards the rear end",
+          "sin⁻¹(a/g), rising towards the front end"
+        ],
+        ans: 0,
+        exp: "Pseudo-force pushes fluid backward, tilting the surface upward towards the rear at tan θ = a/g."
+      },
+      {
+        id: 24,
+        section: "PHYSICS",
+        chapter: "Physics - Fluid Mechanics",
+        q: "A uniform wooden block floats in pure water with 2/3 of its volume submerged. When placed in an oil of specific gravity 0.8, the fraction of the block's volume submerged in the oil is:",
+        options: ["4/5", "5/6", "8/15", "3/4"],
+        ans: 1,
+        exp: "ρ_block = (2/3)ρ_w. In oil (0.8ρ_w), submerged fraction = (2/3)/0.8 = 5/6."
+      },
+      {
+        id: 25,
+        section: "PHYSICS",
+        chapter: "Physics - Fluid Mechanics",
+        q: "A block of ice with a solid iron coin embedded inside floats in a beaker filled with water at 0°C. After the ice melts completely at 0°C, the water level in the beaker:",
+        options: ["rises", "falls", "remains unchanged", "rises or falls depending on the ratio of ice to iron mass"],
+        ans: 1,
+        exp: "While floating in ice, iron displaces m_Fe/ρ_w, which exceeds its actual sunken volume m_Fe/ρ_Fe; hence total displaced volume decreases and water level falls."
+      },
+      {
+        id: 26,
+        section: "PHYSICS",
+        chapter: "Physics - Fluid Mechanics",
+        q: "A solid sphere of volume V and density ρ is suspended from a spring balance and lowered until it is completely immersed (without touching the bottom) in a liquid of density σ (σ < ρ) held in a beaker resting on a digital weighing pan. Compared to their readings before immersion:",
+        options: [
+          "the spring balance reading decreases by Vσg and the pan reading increases by Vσg",
+          "the spring balance reading decreases by Vρg and the pan reading increases by Vσg",
+          "the spring balance reading decreases by Vσg and the pan reading remains unchanged",
+          "the spring balance reading increases by Vσg and the pan reading decreases by Vσg"
+        ],
+        ans: 0,
+        exp: "Upthrust U = Vσg reduces the spring balance reading by Vσg and exerts an equal downward reaction on the liquid, increasing the pan reading by Vσg."
+      },
+      {
+        id: 27,
+        section: "PHYSICS",
+        chapter: "Physics - Fluid Mechanics",
+        q: "Water flows steadily through a horizontal pipe of circular cross-section. At a section where the internal diameter is 4 cm, the flow speed is 2 m/s. At another section where the internal diameter is 2 cm, the flow speed is:",
+        options: ["4 m/s", "8 m/s", "1 m/s", "16 m/s"],
+        ans: 1,
+        exp: "Continuity d₁²v₁ = d₂²v₂ ⇒ 16(2) = 4v₂ ⇒ v₂ = 8 m/s."
+      },
+      {
+        id: 28,
+        section: "PHYSICS",
+        chapter: "Physics - Fluid Mechanics",
+        q: "Water (density 1000 kg/m³) flows through a horizontal pipe of varying cross-section. At a wider section, the speed is 2 m/s and the pressure is 1.5 × 10⁴ Pa. At a constriction where the flow speed is 4 m/s, the static pressure is:",
+        options: ["3.0 × 10³ Pa", "9.0 × 10³ Pa", "1.2 × 10⁴ Pa", "2.1 × 10⁴ Pa"],
+        ans: 1,
+        exp: "Bernoulli: P₂ = 15000 + ½(1000)(2² − 4²) = 15000 − 6000 = 9.0 × 10³ Pa."
+      },
+      {
+        id: 29,
+        section: "PHYSICS",
+        chapter: "Physics - Fluid Mechanics",
+        q: "A large open cylindrical tank resting on the ground is filled with water up to a height of 25 m. A small orifice is drilled in its vertical wall at a depth of 5 m below the free water surface. Taking g = 10 m/s², the speed of efflux and the horizontal range of the jet on the ground are, respectively:",
+        options: ["10 m/s, 10 m", "10 m/s, 20 m", "20 m/s, 20 m", "10 m/s, 40 m"],
+        ans: 1,
+        exp: "v = √(2gh) = √(2×10×5) = 10 m/s; R = 2√[h(H−h)] = 2√(5×20) = 20 m."
+      },
+      {
+        id: 30,
+        section: "PHYSICS",
+        chapter: "Physics - Fluid Mechanics",
+        q: "A large open tank is filled with water to a height H. Two small holes are punched in its vertical side wall at heights h₁ and h₂ (h₁ ≠ h₂) above the horizontal ground. Both water jets strike the ground at the same horizontal distance from the tank if:",
+        options: ["h₁h₂ = H²", "h₁ + h₂ = H", "h₁ + h₂ = 2H", "h₁ − h₂ = H/2"],
+        ans: 1,
+        exp: "Equal ranges require h₁(H − h₁) = h₂(H − h₂), giving h₁ + h₂ = H for h₁ ≠ h₂."
+      },
+      {
+        id: 31,
+        section: "PHYSICS",
+        chapter: "Physics - Fluid Mechanics",
+        q: "A horizontal Venturimeter has a main pipe cross-sectional area of 20 cm² and a throat area of 10 cm². When water flows through it, the pressure difference between the main pipe and the throat balances a 15 cm water column. Taking g = 10 m/s², the volume flow rate of water is:",
+        options: ["1.0 L/s", "2.0 L/s", "3.0 L/s", "4.0 L/s"],
+        ans: 1,
+        exp: "v₁ = √[2gh / ((A₁/A₂)² − 1)] = √[3 / (4 − 1)] = 1 m/s; Q = A₁v₁ = 20 × 10⁻⁴ × 1 = 2.0 × 10⁻³ m³/s = 2.0 L/s."
+      },
+      {
+        id: 32,
+        section: "PHYSICS",
+        chapter: "Physics - Fluid Mechanics",
+        q: "Assertion (A): During a severe windstorm, the light roofs of huts are often lifted and blown away without damaging the walls.<br>Reason (R): High-speed wind blowing over the roof reduces the air pressure above it compared to the static air pressure beneath the roof, creating a net upward lift.",
+        options: [
+          "Both (A) and (R) are true, and (R) is the correct explanation of (A).",
+          "Both (A) and (R) are true, but (R) is not the correct explanation of (A).",
+          "(A) is true, but (R) is false.",
+          "(A) is false, but (R) is true."
+        ],
+        ans: 0,
+        exp: "High-speed air over the roof lowers pressure per Bernoulli's principle, creating an upward pressure difference."
+      },
+      {
+        id: 33,
+        section: "PHYSICS",
+        chapter: "Physics - Fluid Mechanics",
+        q: "A flat metal plate of area 0.1 m² slides over a 2 mm thick horizontal oil film of coefficient of viscosity 0.4 Pa·s. The horizontal force required to move the plate at a steady speed of 5 cm/s is:",
+        options: ["0.2 N", "0.5 N", "1.0 N", "2.0 N"],
+        ans: 2,
+        exp: "F = ηA(v/d) = 0.4 × 0.1 × (0.05 / 0.002) = 1.0 N."
+      },
+      {
+        id: 34,
+        section: "PHYSICS",
+        chapter: "Physics - Fluid Mechanics",
+        q: "Statement I: With an increase in temperature, the viscosity of liquids generally decreases.<br>Statement II: With an increase in temperature, the viscosity of gases decreases because intermolecular cohesive forces weaken.",
+        options: [
+          "Both Statement I and Statement II are correct.",
+          "Both Statement I and Statement II are incorrect.",
+          "Statement I is correct, but Statement II is incorrect.",
+          "Statement I is incorrect, but Statement II is correct."
+        ],
+        ans: 2,
+        exp: "Liquid viscosity decreases with temperature, whereas gas viscosity increases with temperature due to faster molecular momentum exchange."
+      },
+      {
+        id: 35,
+        section: "PHYSICS",
+        chapter: "Physics - Fluid Mechanics",
+        q: "Eight identical spherical raindrops, each falling through air with a steady terminal velocity of 5 cm/s, coalesce to form a single larger spherical drop. The terminal velocity of the combined drop is:",
+        options: ["10 cm/s", "20 cm/s", "40 cm/s", "80 cm/s"],
+        ans: 1,
+        exp: "R = 8^(1/3)r = 2r. Since v_T ∝ r², v_T' = 4 × 5 = 20 cm/s."
+      },
+      {
+        id: 36,
+        section: "PHYSICS",
+        chapter: "Physics - Fluid Mechanics",
+        q: "A small spherical metal ball of density 8 g/cm³ attains a terminal velocity v₁ in a liquid of density 2 g/cm³ and viscosity η. When dropped in a second liquid of density 4 g/cm³ and viscosity 2η, its new terminal velocity v₂ will be:",
+        options: ["v₁ / 2", "v₁ / 3", "2v₁ / 3", "v₁ / 4"],
+        ans: 1,
+        exp: "v₂/v₁ = [(8−4)/(8−2)] × (η/2η) = (4/6) × (1/2) = 1/3."
+      },
+      {
+        id: 37,
+        section: "PHYSICS",
+        chapter: "Physics - Fluid Mechanics",
+        q: "According to NCERT, fluid flow through a cylindrical pipe is generally streamline (laminar) when the Reynolds number Rₑ is:",
+        options: ["less than 1000", "between 1000 and 2000", "greater than 2000", "equal to 4000"],
+        ans: 0,
+        exp: "Per NCERT, flow is streamline for Rₑ < 1000, unsteady for 1000–2000, and turbulent for Rₑ > 2000."
+      },
+      {
+        id: 38,
+        section: "PHYSICS",
+        chapter: "Physics - Fluid Mechanics",
+        q: "A U-shaped wire frame dipped in a soap solution of surface tension 0.03 N/m supports a thin soap film using a light horizontal sliding wire of length 10 cm. The maximum weight that the sliding wire can support in equilibrium is:",
+        options: ["3 × 10⁻³ N", "6 × 10⁻³ N", "1.5 × 10⁻³ N", "1.2 × 10⁻² N"],
+        ans: 1,
+        exp: "A soap film has two surfaces: F = 2TL = 2 × 0.03 × 0.1 = 6 × 10⁻³ N."
+      },
+      {
+        id: 39,
+        section: "PHYSICS",
+        chapter: "Physics - Fluid Mechanics",
+        q: "Taking π = 22/7, the work done in blowing a soap bubble of radius 7 cm from a soap solution of surface tension 0.05 N/m is:",
+        options: ["3.08 × 10⁻³ J", "6.16 × 10⁻³ J", "1.23 × 10⁻² J", "4.40 × 10⁻³ J"],
+        ans: 1,
+        exp: "W = 8πR²T = 8 × (22/7) × (0.07)² × 0.05 = 6.16 × 10⁻³ J."
+      },
+      {
+        id: 40,
+        section: "PHYSICS",
+        chapter: "Physics - Fluid Mechanics",
+        q: "A spherical water drop of radius 1 mm is sprayed into 1000 identical tiny droplets. Taking surface tension of water T = 0.07 N/m and π = 22/7, the work done in splitting the drop is:",
+        options: ["7.92 × 10⁻⁷ J", "7.92 × 10⁻⁶ J", "8.80 × 10⁻⁶ J", "1.58 × 10⁻⁵ J"],
+        ans: 1,
+        exp: "W = 4πR²T(n^(1/3) − 1) = 4 × (22/7) × 10⁻⁶ × 0.07 × (10 − 1) = 7.92 × 10⁻⁶ J."
+      },
+      {
+        id: 41,
+        section: "PHYSICS",
+        chapter: "Physics - Fluid Mechanics",
+        q: "Two soap bubbles of radii 3 cm and 4 cm coalesce in vacuum under isothermal conditions to form a single soap bubble. The radius of the resulting bubble is:",
+        options: ["3.5 cm", "5.0 cm", "7.0 cm", "2.4 cm"],
+        ans: 1,
+        exp: "Isothermal coalescence in vacuum conserves surface area: R = √(3² + 4²) = 5.0 cm."
+      },
+      {
+        id: 42,
+        section: "PHYSICS",
+        chapter: "Physics - Fluid Mechanics",
+        q: "A soap bubble in air has radius 1 cm and surface tension 0.03 N/m. What is the excess pressure inside this soap bubble, and what would be the excess pressure inside an air bubble of the same radius submerged inside the same soap solution?",
+        options: ["12 Pa, 6 Pa", "6 Pa, 12 Pa", "12 Pa, 12 Pa", "6 Pa, 3 Pa"],
+        ans: 0,
+        exp: "Soap bubble in air (2 surfaces): ΔP = 4T/r = 12 Pa. Air bubble inside liquid (1 surface): ΔP = 2T/r = 6 Pa."
+      },
+      {
+        id: 43,
+        section: "PHYSICS",
+        chapter: "Physics - Fluid Mechanics",
+        q: "Which of the following statements regarding angle of contact (θ) and surface tension is <strong>incorrect</strong>?",
+        options: [
+          "For pure water in contact with clean glass, θ is acute and the meniscus is concave upwards.",
+          "For mercury in contact with glass, θ is obtuse and the liquid depresses in a glass capillary.",
+          "Adding detergent to water increases its surface tension and increases the angle of contact with fabric.",
+          "An obtuse angle of contact indicates that cohesive forces among liquid molecules exceed adhesive forces with the solid."
+        ],
+        ans: 2,
+        exp: "Detergents/surfactants lower the surface tension and angle of contact of water so it wets surfaces effectively."
+      },
+      {
+        id: 44,
+        section: "PHYSICS",
+        chapter: "Physics - Fluid Mechanics",
+        q: "Water rises to a vertical height of 6 cm in a clean vertical glass capillary tube of narrow radius r. If the capillary tube is tilted at an angle of 60° to the vertical while keeping its lower end dipped in water, the length of the water column inside the tilted tube becomes:",
+        options: ["3 cm", "6 cm", "6√3 cm", "12 cm"],
+        ans: 3,
+        exp: "Vertical rise h = 6 cm remains constant; column length l = h / cos 60° = 6 / 0.5 = 12 cm."
+      },
+      {
+        id: 45,
+        section: "PHYSICS",
+        chapter: "Physics - Fluid Mechanics",
+        q: "A vertical glass capillary tube, in which water normally rises to a height of 10 cm, is cut so that only 6 cm of the tube projects above the free water surface in a beaker. When dipped in water, the water:",
+        options: [
+          "overflows continuously like a fountain",
+          "rises up to 6 cm and stops with a flatter meniscus of larger radius of curvature",
+          "rises only up to 3.6 cm inside the tube",
+          "rises up to 6 cm and forms a convex meniscus"
+        ],
+        ans: 1,
+        exp: "Water never overflows; it rises to 6 cm and forms a flatter meniscus with larger radius of curvature R' = 10R/6."
+      },
+
+      // ==================== PART B: CHEMISTRY (Q46–Q90) ====================
+      // Chemistry-I: Some Basic Concepts of Chemistry (Q46–Q68)
+      {
+        id: 46,
+        section: "CHEMISTRY",
+        chapter: "Chemistry - Basic Concepts",
+        q: "Which of the following pairs of compounds illustrates the Law of Multiple Proportions?",
+        options: ["H₂O and D₂O", "NaCl and NaBr", "CO and CO₂", "H₂O and H₂S"],
+        ans: 2,
+        exp: "CO and CO₂ contain the same two elements (C and O) combining in a 1:2 mass ratio of O per fixed mass of C."
+      },
+      {
+        id: 47,
+        section: "CHEMISTRY",
+        chapter: "Chemistry - Basic Concepts",
+        q: "The sum of 2.345 + 1.2 + 0.08, reported to the correct number of significant figures, is:",
+        options: ["3.625", "3.63", "3.6", "3.62"],
+        ans: 2,
+        exp: "2.345 + 1.2 + 0.08 = 3.625; round to fewest decimal places (1 decimal place in 1.2) ⇒ 3.6."
+      },
+      {
+        id: 48,
+        section: "CHEMISTRY",
+        chapter: "Chemistry - Basic Concepts",
+        q: "Naturally occurring boron consists of two stable isotopes, ¹⁰B (20% abundance) and ¹¹B (80% abundance). The average atomic mass of boron is:",
+        options: ["10.2 u", "10.5 u", "10.8 u", "10.9 u"],
+        ans: 2,
+        exp: "Average atomic mass = 10(0.20) + 11(0.80) = 10.8 u."
+      },
+      {
+        id: 49,
+        section: "CHEMISTRY",
+        chapter: "Chemistry - Basic Concepts",
+        q: "The total number of atoms present in 4.25 g of NH₃ (molar mass = 17 g/mol) is:",
+        options: ["0.25 N<sub>A</sub>", "0.50 N<sub>A</sub>", "1.0 N<sub>A</sub>", "4.0 N<sub>A</sub>"],
+        ans: 2,
+        exp: "Moles of NH₃ = 4.25/17 = 0.25 mol; 4 atoms/molecule ⇒ 4 × 0.25 N_A = 1.0 N_A atoms."
+      },
+      {
+        id: 50,
+        section: "CHEMISTRY",
+        chapter: "Chemistry - Basic Concepts",
+        q: "Which of the following samples contains the maximum number of molecules?",
+        options: ["1 g H₂", "4 g CH₄", "7 g N₂", "8 g O₂"],
+        ans: 0,
+        exp: "Moles: 1/2 = 0.5 mol (H₂), vs. 0.25 mol each for the other three options."
+      },
+      {
+        id: 51,
+        section: "CHEMISTRY",
+        chapter: "Chemistry - Basic Concepts",
+        q: "What is the total number of electrons present in 1.8 mL of liquid water (density = 1.0 g/mL)?",
+        options: ["6.022 × 10²²", "6.022 × 10²³", "1.8 × 10²³", "6.022 × 10²⁴"],
+        ans: 1,
+        exp: "1.8 mL = 1.8 g = 0.1 mol H₂O. With 10 electrons/molecule, electrons = 0.1 × 10 N_A = 6.022 × 10²³."
+      },
+      {
+        id: 52,
+        section: "CHEMISTRY",
+        chapter: "Chemistry - Basic Concepts",
+        q: "An organic compound contains 40% carbon, 6.67% hydrogen, and 53.33% oxygen by mass. If its vapour density is 90, its molecular formula is:",
+        options: ["CH₂O", "C₂H₄O₂", "C₃H₆O₃", "C₆H₁₂O₆"],
+        ans: 3,
+        exp: "Empirical formula = CH₂O (30); Molar mass = 2 × 90 = 180 g/mol ⇒ n = 6 ⇒ C₆H₁₂O₆."
+      },
+      {
+        id: 53,
+        section: "CHEMISTRY",
+        chapter: "Chemistry - Basic Concepts",
+        q: "A metalloprotein contains 0.56% iron by mass (atomic mass of Fe = 56 u). The minimum molar mass of this protein is:",
+        options: ["5600 g/mol", "10000 g/mol", "20000 g/mol", "56000 g/mol"],
+        ans: 1,
+        exp: "Minimum 1 Fe atom/molecule: M_min = (56 × 100)/0.56 = 10000 g/mol."
+      },
+      {
+        id: 54,
+        section: "CHEMISTRY",
+        chapter: "Chemistry - Basic Concepts",
+        q: "When 10 g of H₂ and 64 g of O₂ are reacted in a closed vessel to form water (2H₂ + O₂ → 2H₂O), the mass of water formed and the reactant remaining unreacted are, respectively:",
+        options: [
+          "72 g H₂O, 2 g H₂ unreacted",
+          "74 g H₂O, none unreacted",
+          "36 g H₂O, 32 g O₂ unreacted",
+          "72 g H₂O, 16 g O₂ unreacted"
+        ],
+        ans: 0,
+        exp: "n(H₂) = 5, n(O₂) = 2. O₂ is limiting, consuming 4 mol H₂ to form 4 mol H₂O (72 g) and leaving 1 mol H₂ (2 g)."
+      },
+      {
+        id: 55,
+        section: "CHEMISTRY",
+        chapter: "Chemistry - Basic Concepts",
+        q: "A 20 g sample of limestone (CaCO₃, molar mass = 100 g/mol) with 80% purity is treated with excess dilute HCl. Taking molar volume at STP as 22.4 L, the volume of CO₂ gas evolved at STP is:",
+        options: ["2.24 L", "3.584 L", "4.48 L", "3.84 L"],
+        ans: 1,
+        exp: "Pure CaCO₃ = 0.8 × 20 = 16 g = 0.16 mol ⇒ V = 0.16 × 22.4 = 3.584 L."
+      },
+      {
+        id: 56,
+        section: "CHEMISTRY",
+        chapter: "Chemistry - Basic Concepts",
+        q: "An aqueous solution of NaOH (molar mass = 40 g/mol) is 20% (w/w) and has a density of 1.2 g/mL. Its molarity and molality are, respectively:",
+        options: ["6.0 M, 6.25 m", "6.25 M, 6.0 m", "5.0 M, 6.25 m", "6.0 M, 5.0 m"],
+        ans: 0,
+        exp: "M = (10 × 20 × 1.2)/40 = 6.0 M; m = (20/40)/(80/1000) = 6.25 m."
+      },
+      {
+        id: 57,
+        section: "CHEMISTRY",
+        chapter: "Chemistry - Basic Concepts",
+        q: "If 100 mL of 0.2 M H₂SO₄ is mixed with 100 mL of 0.2 M NaOH, the resulting mixture is:",
+        options: ["neutral", "acidic with [H⁺] = 0.1 M", "acidic with [H⁺] = 0.2 M", "basic with [OH⁻] = 0.1 M"],
+        ans: 1,
+        exp: "n(H⁺) = 0.04 mol, n(OH⁻) = 0.02 mol. Excess H⁺ = 0.02 mol in 0.2 L ⇒ [H⁺] = 0.1 M."
+      },
+      {
+        id: 58,
+        section: "CHEMISTRY",
+        chapter: "Chemistry - Basic Concepts",
+        q: "What volume of 0.5 M HCl solution is required to react completely with 2.12 g of anhydrous Na₂CO₃ (molar mass = 106 g/mol)?",
+        options: ["40 mL", "60 mL", "80 mL", "100 mL"],
+        ans: 2,
+        exp: "n(Na₂CO₃) = 2.12/106 = 0.02 mol, needing 0.04 mol HCl ⇒ V = 0.04/0.5 = 80 mL."
+      },
+      {
+        id: 59,
+        section: "CHEMISTRY",
+        chapter: "Chemistry - Basic Concepts",
+        q: "Which of the following concentration terms changes with a change in temperature?",
+        options: ["Molality", "Mole fraction", "Mass percentage (w/w)", "Molarity"],
+        ans: 3,
+        exp: "Molarity involves solution volume, which varies with temperature."
+      },
+      {
+        id: 60,
+        section: "CHEMISTRY",
+        chapter: "Chemistry - Basic Concepts",
+        q: "What is the mole fraction of the solute in a 1.00 molal aqueous solution?",
+        options: ["0.0177", "0.0344", "0.177", "0.0555"],
+        ans: 0,
+        exp: "1 mol solute in 1000 g (55.55 mol) water ⇒ X = 1/(1 + 55.55) = 0.0177."
+      },
+      {
+        id: 61,
+        section: "CHEMISTRY",
+        chapter: "Chemistry - Basic Concepts",
+        q: "The normality of a 0.3 M aqueous solution of orthophosphorous acid (H₃PO₃) in a complete acid–base neutralisation reaction is:",
+        options: ["0.3 N", "0.6 N", "0.9 N", "0.15 N"],
+        ans: 1,
+        exp: "H₃PO₃ is dibasic (n-factor = 2), so N = 0.3 × 2 = 0.6 N."
+      },
+      {
+        id: 62,
+        section: "CHEMISTRY",
+        chapter: "Chemistry - Basic Concepts",
+        q: "At constant temperature and pressure, 10 mL of a gaseous hydrocarbon requires 50 mL of O₂ for complete combustion and produces 30 mL of CO₂ gas. The molecular formula of the hydrocarbon is:",
+        options: ["C₃H₄", "C₃H₆", "C₃H₈", "C₄H₈"],
+        ans: 2,
+        exp: "x = 30/10 = 3; x + y/4 = 50/10 = 5 ⇒ y = 8 ⇒ C₃H₈."
+      },
+      {
+        id: 63,
+        section: "CHEMISTRY",
+        chapter: "Chemistry - Basic Concepts",
+        q: "In the Haber synthesis N₂(g) + 3H₂(g) → 2NH₃(g), 28 g of N₂ is reacted with excess H₂. If the percentage yield of the reaction is 50%, the actual mass of NH₃ produced is:",
+        options: ["8.5 g", "17 g", "34 g", "51 g"],
+        ans: 1,
+        exp: "1 mol N₂ (28 g) yields 34 g NH₃ theoretically; at 50% yield, actual = 17 g."
+      },
+      {
+        id: 64,
+        section: "CHEMISTRY",
+        chapter: "Chemistry - Basic Concepts",
+        q: "A gaseous mixture contains CH₄ and O₂ in a 1:1 molar ratio. The average molar mass and vapour density of the mixture are, respectively:",
+        options: ["24 g/mol, 12", "24 g/mol, 48", "22 g/mol, 11", "48 g/mol, 24"],
+        ans: 0,
+        exp: "M_avg = (16 + 32)/2 = 24 g/mol; VD = M_avg/2 = 12."
+      },
+      {
+        id: 65,
+        section: "CHEMISTRY",
+        chapter: "Chemistry - Basic Concepts",
+        q: "Statement I: According to Dalton's atomic theory, all atoms of a given element have identical properties including identical mass.<br>Statement II: Dalton's atomic theory explains the laws of chemical combination by mass, but fails to explain Gay-Lussac's law of gaseous volumes.",
+        options: [
+          "Both Statement I and Statement II are correct.",
+          "Both Statement I and Statement II are incorrect.",
+          "Statement I is correct, but Statement II is incorrect.",
+          "Statement I is incorrect, but Statement II is correct."
+        ],
+        ans: 0,
+        exp: "Both statements reflect NCERT Class 11 Chapter 1 coverage of Dalton's atomic theory."
+      },
+      {
+        id: 66,
+        section: "CHEMISTRY",
+        chapter: "Chemistry - Basic Concepts",
+        q: "What volume of water must be added to 250 mL of 2.0 M HCl solution to dilute it to 0.5 M?",
+        options: ["250 mL", "500 mL", "750 mL", "1000 mL"],
+        ans: 2,
+        exp: "V₂ = (2.0 × 250)/0.5 = 1000 mL. Water added = 1000 − 250 = 750 mL."
+      },
+      {
+        id: 67,
+        section: "CHEMISTRY",
+        chapter: "Chemistry - Basic Concepts",
+        q: "Assertion (A): Molality is preferred over molarity when reporting solution concentrations across varying temperatures.<br>Reason (R): Molality depends only on the masses of solute and solvent, which remain invariant with temperature, whereas molarity depends on solution volume.",
+        options: [
+          "Both (A) and (R) are true, and (R) is the correct explanation of (A).",
+          "Both (A) and (R) are true, but (R) is not the correct explanation of (A).",
+          "(A) is true, but (R) is false.",
+          "(A) is false, but (R) is true."
+        ],
+        ans: 0,
+        exp: "Masses do not change with temperature, whereas liquid volume expands with temperature."
+      },
+      {
+        id: 68,
+        section: "CHEMISTRY",
+        chapter: "Chemistry - Basic Concepts",
+        q: "On strong heating, 2.46 g of hydrated magnesium sulphate (MgSO₄·xH₂O) loses 1.26 g of water completely to leave anhydrous MgSO₄ (molar mass = 120 g/mol). The value of x is:",
+        options: ["5", "6", "7", "8"],
+        ans: 2,
+        exp: "MgSO₄ = 1.20 g = 0.01 mol; H₂O = 1.26/18 = 0.07 mol ⇒ x = 7."
+      },
+
+      // Chemistry-II: IUPAC + Geometrical Isomerism (Q69–Q90)
+      {
+        id: 69,
+        section: "CHEMISTRY",
+        chapter: "Chemistry - IUPAC & GI",
+        q: "What is the correct IUPAC name of CH₃−CH(Cl)−CH₂−CH(Br)−CH₃?",
+        options: ["4-bromo-2-chloropentane", "2-bromo-4-chloropentane", "2-chloro-4-bromopentane", "4-chloro-2-bromopentane"],
+        ans: 1,
+        exp: "Locant set (2, 4) is symmetric; alphabetically bromo precedes chloro: 2-bromo-4-chloropentane."
+      },
+      {
+        id: 70,
+        section: "CHEMISTRY",
+        chapter: "Chemistry - IUPAC & GI",
+        q: "What is the correct IUPAC name of HC≡C−CH₂−CH=CH₂?",
+        options: ["pent-4-en-1-yne", "pent-1-en-4-yne", "pent-1-yn-4-ene", "4-penten-1-yne"],
+        ans: 1,
+        exp: "On a locant tie (1, 4), the double bond gets the lower locant: pent-1-en-4-yne."
+      },
+      {
+        id: 71,
+        section: "CHEMISTRY",
+        chapter: "Chemistry - IUPAC & GI",
+        q: "What is the correct IUPAC name of HOOC−CH₂−CH(OH)−CH₂−CO−CH₃?",
+        options: ["3-hydroxy-5-oxohexanoic acid", "4-hydroxy-2-oxohexanoic acid", "5-oxo-3-hydroxyhexanoic acid", "2-oxo-4-hydroxyhexanoic acid"],
+        ans: 0,
+        exp: "−COOH is C-1; C-3 carries hydroxy and C-5 carries oxo: 3-hydroxy-5-oxohexanoic acid."
+      },
+      {
+        id: 72,
+        section: "CHEMISTRY",
+        chapter: "Chemistry - IUPAC & GI",
+        q: "What is the correct IUPAC name of CH₃−O−CO−CH₂−CH(CN)−CH₃?",
+        options: [
+          "3-cyano-1-methoxybutan-1-one",
+          "2-methyl-3-(methoxycarbonyl)propanenitrile",
+          "methyl 3-cyanobutanoate",
+          "methyl 2-cyanobutanoate"
+        ],
+        ans: 2,
+        exp: "Ester outranks nitrile: methyl 3-cyanobutanoate."
+      },
+      {
+        id: 73,
+        section: "CHEMISTRY",
+        chapter: "Chemistry - IUPAC & GI",
+        q: "A cyclohexene ring bears a keto (=O) group at one carbon, a double bond adjacent to that carbonyl between the second and third carbons, and a methyl group on the third carbon. Its IUPAC name is:",
+        options: ["1-methylcyclohex-1-en-3-one", "3-methylcyclohex-2-en-1-one", "2-methylcyclohex-1-en-3-one", "3-methylcyclohex-3-en-1-one"],
+        ans: 1,
+        exp: "Keto takes C-1; numbering through C=C (C-2 to C-3) places methyl at C-3: 3-methylcyclohex-2-en-1-one."
+      },
+      {
+        id: 74,
+        section: "CHEMISTRY",
+        chapter: "Chemistry - IUPAC & GI",
+        q: "According to IUPAC rules, the correct name of HOOC−CH₂−CH(COOH)−CH₂−COOH is:",
+        options: [
+          "3-carboxypentane-1,5-dioic acid",
+          "2-(carboxymethyl)butane-1,4-dioic acid",
+          "propane-1,2,3-tricarboxylic acid",
+          "hexane-1,3,6-trioic acid"
+        ],
+        ans: 2,
+        exp: "Three identical −COOH groups on an unbranched chain use the suffix -tricarboxylic acid: propane-1,2,3-tricarboxylic acid."
+      },
+      {
+        id: 75,
+        section: "CHEMISTRY",
+        chapter: "Chemistry - IUPAC & GI",
+        q: "A benzene ring carries an −OH group at C-1, an −NO₂ group at C-2, and a −CH₃ group at C-4. Its IUPAC name is:",
+        options: ["2-nitro-4-methylphenol", "4-methyl-2-nitrophenol", "2-hydroxy-5-methylnitrobenzene", "4-methyl-6-nitrophenol"],
+        ans: 1,
+        exp: "Parent is phenol (C-1 = −OH); lowest locants give 2-nitro and 4-methyl, listed alphabetically: 4-methyl-2-nitrophenol."
+      },
+      {
+        id: 76,
+        section: "CHEMISTRY",
+        chapter: "Chemistry - IUPAC & GI",
+        q: "What is the correct IUPAC name of CH₃−CO−N(CH₃)(C₂H₅)?",
+        options: ["N-methyl-N-ethylethanamide", "N-ethyl-N-methylethanamide", "N,N-ethylmethylacetamide", "1-(ethylmethylamino)ethanone"],
+        ans: 1,
+        exp: "Alphabetical N-substituents precede ethanamide: N-ethyl-N-methylethanamide."
+      },
+      {
+        id: 77,
+        section: "CHEMISTRY",
+        chapter: "Chemistry - IUPAC & GI",
+        q: "What is the correct IUPAC name of cinnamic acid, C₆H₅−CH=CH−COOH?",
+        options: ["1-phenylprop-1-en-3-oic acid", "3-phenylprop-2-enoic acid", "3-benzylprop-2-enoic acid", "2-phenylethene-1-carboxylic acid"],
+        ans: 1,
+        exp: "Phenyl at C-3 of prop-2-enoic acid: 3-phenylprop-2-enoic acid."
+      },
+      {
+        id: 78,
+        section: "CHEMISTRY",
+        chapter: "Chemistry - IUPAC & GI",
+        q: "A cyclohexane ring has two methyl groups attached to one ring carbon and one ethyl group attached to an adjacent ring carbon. Its correct IUPAC name is:",
+        options: [
+          "1-ethyl-2,2-dimethylcyclohexane",
+          "2-ethyl-1,1-dimethylcyclohexane",
+          "1,1-dimethyl-2-ethylcyclohexane",
+          "2,2-dimethyl-1-ethylcyclohexane"
+        ],
+        ans: 1,
+        exp: "Lowest locant set (1, 1, 2) beats (1, 2, 2); alphabetical listing gives 2-ethyl-1,1-dimethylcyclohexane."
+      },
+      {
+        id: 79,
+        section: "CHEMISTRY",
+        chapter: "Chemistry - IUPAC & GI",
+        q: "What is the correct IUPAC name of CH₃−CH(OCH₃)−CH₂−CH₃?",
+        options: ["2-methoxybutane", "3-methoxybutane", "sec-butyl methyl ether", "1-methyl-1-methoxypropane"],
+        ans: 0,
+        exp: "Alkoxy groups are always prefixes: 2-methoxybutane."
+      },
+      {
+        id: 80,
+        section: "CHEMISTRY",
+        chapter: "Chemistry - IUPAC & GI",
+        q: "Which of the following alkenes exhibits geometrical (cis-trans) isomerism?",
+        options: ["Propene", "2-Methylpropene", "2-Methylbut-2-ene", "Pent-2-ene"],
+        ans: 3,
+        exp: "Only pent-2-ene has two distinct groups on each sp² carbon."
+      },
+      {
+        id: 81,
+        section: "CHEMISTRY",
+        chapter: "Chemistry - IUPAC & GI",
+        q: "Which is the smallest monocyclic cycloalkene that can exist stably in both cis and trans isomeric forms at room temperature?",
+        options: ["Cyclohexene", "Cycloheptene", "Cyclooctene", "Cyclobutene"],
+        ans: 2,
+        exp: "Cyclooctene is the smallest monocyclic cycloalkene capable of stable cis–trans isolation at room temperature."
+      },
+      {
+        id: 82,
+        section: "CHEMISTRY",
+        chapter: "Chemistry - IUPAC & GI",
+        q: "Which of the following cumulated polyenes can exhibit geometrical isomerism?",
+        options: ["CH₃−CH=C=CH−CH₃", "CH₃−CH=C=C=CH−CH₃", "CH₂=C=CH₂", "(CH₃)₂C=C=C=CH−CH₃"],
+        ans: 1,
+        exp: "An odd number of cumulative double bonds (3) keeps terminal groups coplanar, allowing GI when each end has two different groups."
+      },
+      {
+        id: 83,
+        section: "CHEMISTRY",
+        chapter: "Chemistry - IUPAC & GI",
+        q: "According to the Cahn–Ingold–Prelog (CIP) sequence rules, the decreasing order of priority among the four groups −COOH, −CHO, −CH₂OH, and −C≡CH is:",
+        options: [
+          "−COOH > −CHO > −C≡CH > −CH₂OH",
+          "−COOH > −CHO > −CH₂OH > −C≡CH",
+          "−C≡CH > −COOH > −CHO > −CH₂OH",
+          "−CHO > −COOH > −CH₂OH > −C≡CH"
+        ],
+        ans: 1,
+        exp: "Bonded atoms at C: (O,O,O) > (O,O,H) > (O,H,H) > (C,C,C)."
+      },
+      {
+        id: 84,
+        section: "CHEMISTRY",
+        chapter: "Chemistry - IUPAC & GI",
+        q: "In the substituted alkene D−CH=C(CH₃)(CH₂CH₃) (where D is deuterium, ²H), the deuterium atom (D) and the ethyl group (−CH₂CH₃) lie on the same side of the double bond. Its correct stereochemical descriptor is:",
+        options: ["cis-isomer", "trans-isomer", "(Z)-isomer", "(E)-isomer"],
+        ans: 2,
+        exp: "CIP priority: D (²H) > H (¹H) and −CH₂CH₃ > −CH₃. Same side gives (Z)."
+      },
+      {
+        id: 85,
+        section: "CHEMISTRY",
+        chapter: "Chemistry - IUPAC & GI",
+        q: "In 2-bromo-1-chloroprop-1-ene, the −Br and −Cl atoms lie on opposite sides of the double bond. Its correct IUPAC stereochemical name is:",
+        options: [
+          "(E)-2-bromo-1-chloroprop-1-ene",
+          "(Z)-2-bromo-1-chloroprop-1-ene",
+          "cis-2-bromo-1-chloroprop-1-ene",
+          "(E)-1-bromo-2-chloroprop-1-ene"
+        ],
+        ans: 0,
+        exp: "On C-1, Cl > H; on C-2, Br > CH₃. Opposite sides give (E)-2-bromo-1-chloroprop-1-ene."
+      },
+      {
+        id: 86,
+        section: "CHEMISTRY",
+        chapter: "Chemistry - IUPAC & GI",
+        q: "Which of the following oximes does <strong>not</strong> exhibit geometrical (syn-anti) isomerism?",
+        options: ["Acetaldoxime", "Benzaldoxime", "Acetone oxime", "Acetophenone oxime"],
+        ans: 2,
+        exp: "Acetone oxime ((CH₃)₂C=NOH) has two identical methyl groups on the C=N carbon."
+      },
+      {
+        id: 87,
+        section: "CHEMISTRY",
+        chapter: "Chemistry - IUPAC & GI",
+        q: "Which of the following substituted cycloalkanes exhibits geometrical isomerism?",
+        options: ["1,1-Dimethylcyclopropane", "Methylcyclopropane", "1,2-Dimethylcyclopropane", "1,1,2-Trimethylcyclopropane"],
+        ans: 2,
+        exp: "Only 1,2-dimethylcyclopropane has two ring carbons each bearing two distinct groups (H and CH₃)."
+      },
+      {
+        id: 88,
+        section: "CHEMISTRY",
+        chapter: "Chemistry - IUPAC & GI",
+        q: "The total number of geometrical isomers possible for hexa-2,4-diene (CH₃−CH=CH−CH=CH−CH₃) and hepta-2,4-diene (CH₃−CH=CH−CH=CH−C₂H₅) are, respectively:",
+        options: ["4 and 4", "3 and 4", "2 and 4", "3 and 3"],
+        ans: 1,
+        exp: "Symmetrical hexa-2,4-diene: 2^(2−1) + 2^0 = 3; unsymmetrical hepta-2,4-diene: 2² = 4."
+      },
+      {
+        id: 89,
+        section: "CHEMISTRY",
+        chapter: "Chemistry - IUPAC & GI",
+        q: "Statement I: cis-But-2-ene has a higher dipole moment and a higher boiling point than trans-but-2-ene.<br>Statement II: trans-But-2-ene has a higher melting point than cis-but-2-ene.",
+        options: [
+          "Both Statement I and Statement II are correct.",
+          "Both Statement I and Statement II are incorrect.",
+          "Statement I is correct, but Statement II is incorrect.",
+          "Statement I is incorrect, but Statement II is correct."
+        ],
+        ans: 0,
+        exp: "cis has higher dipole moment (higher BP); symmetric trans packs tighter in crystals (higher MP)."
+      },
+      {
+        id: 90,
+        section: "CHEMISTRY",
+        chapter: "Chemistry - IUPAC & GI",
+        q: "Consider the following five compounds:<br>(i) Azobenzene (C₆H₅−N=N−C₆H₅)<br>(ii) Maleic acid (HOOC−CH=CH−COOH)<br>(iii) But-1-ene (CH₂=CH−CH₂−CH₃)<br>(iv) 1,4-Dimethylcyclohexane<br>(v) 2,3-Dimethylbut-2-ene<br>How many of these compounds exhibit geometrical isomerism?",
+        options: ["2", "3", "4", "5"],
+        ans: 1,
+        exp: "(i), (ii), and (iv) exhibit GI; (iii) and (v) do not. Total = 3."
+      },
+
+      // ==================== PART C: BOTANY (Q91–Q135) ====================
+      // Biological Classification (Q91–Q105)
+      {
+        id: 91,
+        section: "BOTANY",
+        chapter: "Botany - Biological Classification",
+        q: "Which set of criteria was used by R.H. Whittaker (1969) for proposing the Five Kingdom Classification?",
+        options: [
+          "Cell structure, body organisation, mode of nutrition, reproduction, and phylogenetic relationships",
+          "Habitat, locomotion, chlorophyll presence, and flower morphology",
+          "Cell wall thickness, nuclear pore count, and mode of respiration only",
+          "Gross morphology, stem branching, and blood colour"
+        ],
+        ans: 0,
+        exp: "Whittaker's five criteria are cell structure, body organisation, mode of nutrition, reproduction, and phylogenetic relationships."
+      },
+      {
+        id: 92,
+        section: "BOTANY",
+        chapter: "Botany - Biological Classification",
+        q: "Statement I: Linnaeus's Two Kingdom system brought together prokaryotic bacteria and blue-green algae with eukaryotic plants under Kingdom Plantae.<br>Statement II: It successfully separated heterotrophic fungi from autotrophic green plants based on chitinous cell walls.",
+        options: [
+          "Both Statement I and Statement II are correct.",
+          "Both Statement I and Statement II are incorrect.",
+          "Statement I is correct, but Statement II is incorrect.",
+          "Statement I is incorrect, but Statement II is correct."
+        ],
+        ans: 2,
+        exp: "Two-kingdom classification lumped heterotrophic chitin-walled fungi together with cellulose-walled green plants."
+      },
+      {
+        id: 93,
+        section: "BOTANY",
+        chapter: "Botany - Biological Classification",
+        q: "Match List I with List II for Archaebacteria:<br><table><tr><th>List I</th><th>List II</th></tr><tr><td>A. Halophiles</td><td>I. Gut of ruminant animals; produce biogas</td></tr><tr><td>B. Thermoacidophiles</td><td>II. Extreme salty areas</td></tr><tr><td>C. Methanogens</td><td>III. Hot springs</td></tr><tr><td>D. Archaebacterial survival key</td><td>IV. Different cell wall structure</td></tr></table>",
+        options: ["A-II, B-III, C-I, D-IV", "A-III, B-II, C-I, D-IV", "A-II, B-I, C-III, D-IV", "A-I, B-III, C-II, D-IV"],
+        ans: 0,
+        exp: "Halophiles (salt), thermoacidophiles (hot springs), methanogens (ruminant gut/biogas), enabled by a distinct cell wall structure."
+      },
+      {
+        id: 94,
+        section: "BOTANY",
+        chapter: "Botany - Biological Classification",
+        q: "Specialised cells called heterocysts, capable of fixing atmospheric nitrogen in cyanobacteria such as <em>Nostoc</em> and <em>Anabaena</em>, are found in organisms that possess which photosynthetic pigment similar to green plants?",
+        options: ["Chlorophyll b", "Chlorophyll a", "Bacteriochlorophyll only", "Phycoerythrin only"],
+        ans: 1,
+        exp: "Cyanobacteria possess chlorophyll a similar to green plants and fix nitrogen in heterocysts."
+      },
+      {
+        id: 95,
+        section: "BOTANY",
+        chapter: "Botany - Biological Classification",
+        q: "Which of the following statements about <em>Mycoplasma</em> is <strong>incorrect</strong>?",
+        options: [
+          "They completely lack a cell wall.",
+          "They are the smallest living cells known.",
+          "They cannot survive without oxygen.",
+          "Many Mycoplasma species are pathogenic in animals and plants."
+        ],
+        ans: 2,
+        exp: "Mycoplasma can survive without oxygen."
+      },
+      {
+        id: 96,
+        section: "BOTANY",
+        chapter: "Botany - Biological Classification",
+        q: "Statement I: In diatoms, the cell walls form two thin overlapping shells that fit together like a soap box and are embedded with silica.<br>Statement II: Diatoms are the chief producers in the oceans, and their indestructible wall deposits form diatomaceous earth.",
+        options: [
+          "Both Statement I and Statement II are correct.",
+          "Both Statement I and Statement II are incorrect.",
+          "Statement I is correct, but Statement II is incorrect.",
+          "Statement I is incorrect, but Statement II is correct."
+        ],
+        ans: 0,
+        exp: "Diatoms have silica-impregnated soap-box walls forming diatomaceous earth and are chief oceanic producers."
+      },
+      {
+        id: 97,
+        section: "BOTANY",
+        chapter: "Botany - Biological Classification",
+        q: "Which of the following statements regarding Protista is <strong>incorrect</strong>?",
+        options: [
+          "Dinoflagellates have stiff cellulose plates on the outer surface of their cell wall and two flagella (one longitudinal, one transverse).",
+          "Red dinoflagellates such as Gonyaulax undergo rapid multiplication causing red tides whose toxins can kill marine fishes.",
+          "Euglenoids possess a rigid cellulosic cell wall in addition to a protein-rich pellicle.",
+          "In the absence of sunlight, Euglena behaves like a heterotroph by predating on smaller organisms."
+        ],
+        ans: 2,
+        exp: "Euglenoids lack a cell wall; they possess only a flexible protein-rich pellicle."
+      },
+      {
+        id: 98,
+        section: "BOTANY",
+        chapter: "Botany - Biological Classification",
+        q: "Match List I with List II for Kingdom Protista:<br><table><tr><th>List I</th><th>List II</th></tr><tr><td>A. Slime moulds</td><td>I. Trypanosoma (sleeping sickness)</td></tr><tr><td>B. Amoeboid protozoans</td><td>II. Paramoecium (coordinated cilia &amp; gullet)</td></tr><tr><td>C. Flagellated protozoans</td><td>III. Entamoeba / marine forms with silica shells</td></tr><tr><td>D. Ciliated protozoans</td><td>IV. Form plasmodium; spores with true walls</td></tr></table>",
+        options: ["A-IV, B-III, C-I, D-II", "A-IV, B-I, C-III, D-II", "A-III, B-IV, C-I, D-II", "A-II, B-III, C-I, D-IV"],
+        ans: 0,
+        exp: "Slime moulds (plasmodium), amoeboid (Entamoeba/silica shells), flagellated (Trypanosoma), ciliated (Paramoecium)."
+      },
+      {
+        id: 99,
+        section: "BOTANY",
+        chapter: "Botany - Biological Classification",
+        q: "In the sexual cycle of Kingdom Fungi, which is the correct chronological sequence of events, and which two fungal classes exhibit an intervening dikaryotic (n + n) phase?",
+        options: [
+          "Karyogamy → Plasmogamy → Meiosis; Phycomycetes and Deuteromycetes",
+          "Plasmogamy → Karyogamy → Meiosis; Ascomycetes and Basidiomycetes",
+          "Meiosis → Plasmogamy → Karyogamy; Ascomycetes and Phycomycetes",
+          "Plasmogamy → Meiosis → Karyogamy; Basidiomycetes and Deuteromycetes"
+        ],
+        ans: 1,
+        exp: "Sequence is Plasmogamy → Karyogamy → Meiosis, with a dikaryotic phase in Ascomycetes and Basidiomycetes."
+      },
+      {
+        id: 100,
+        section: "BOTANY",
+        chapter: "Botany - Biological Classification",
+        q: "Match List I (Fungal Class) with List II:<br><table><tr><th>List I</th><th>List II</th></tr><tr><td>A. Phycomycetes</td><td>I. Branched septate; asexual spores generally absent; Agaricus, Ustilago, Puccinia</td></tr><tr><td>B. Ascomycetes</td><td>II. Aseptate coenocytic; endogenous spores in sporangium; Mucor, Rhizopus, Albugo</td></tr><tr><td>C. Basidiomycetes</td><td>III. Septate branched; only asexual conidia known; Alternaria, Colletotrichum, Trichoderma</td></tr><tr><td>D. Deuteromycetes</td><td>IV. Branched septate; exogenous conidia, endogenous ascospores; Aspergillus, Claviceps, Neurospora</td></tr></table>",
+        options: ["A-II, B-IV, C-I, D-III", "A-II, B-I, C-IV, D-III", "A-IV, B-II, C-I, D-III", "A-III, B-IV, C-I, D-II"],
+        ans: 0,
+        exp: "Phycomycetes (II), Ascomycetes (IV), Basidiomycetes (I), Deuteromycetes (III)."
+      },
+      {
+        id: 101,
+        section: "BOTANY",
+        chapter: "Botany - Biological Classification",
+        q: "Which fungus is widely used in biochemical and genetic work, and which parasitic fungus causes white spots on mustard leaves?",
+        options: ["Penicillium and Puccinia", "Neurospora and Albugo", "Claviceps and Ustilago", "Trichoderma and Rhizopus"],
+        ans: 1,
+        exp: "Neurospora is used in genetics/biochemistry; Albugo causes white spots on mustard leaves."
+      },
+      {
+        id: 102,
+        section: "BOTANY",
+        chapter: "Botany - Biological Classification",
+        q: "Match the scientist in List I with their landmark discovery in List II:<br><table><tr><th>List I</th><th>List II</th></tr><tr><td>A. Dmitri Ivanowsky (1892)</td><td>I. Viruses could be crystallised; crystals consist largely of proteins</td></tr><tr><td>B. M.W. Beijerinck (1898)</td><td>II. Discovered viroids as free RNA causing potato spindle tuber disease</td></tr><tr><td>C. W.M. Stanley (1935)</td><td>III. Called infectious extract Contagium vivum fluidum</td></tr><tr><td>D. T.O. Diener (1971)</td><td>IV. Recognised microbes smaller than bacteria causing tobacco mosaic disease</td></tr></table>",
+        options: ["A-IV, B-III, C-I, D-II", "A-III, B-IV, C-I, D-II", "A-IV, B-I, C-III, D-II", "A-II, B-III, C-I, D-IV"],
+        ans: 0,
+        exp: "Ivanowsky (1892), Beijerinck (1898), Stanley (1935), Diener (1971)."
+      },
+      {
+        id: 103,
+        section: "BOTANY",
+        chapter: "Botany - Biological Classification",
+        q: "Statement I: A single virus particle can simultaneously contain both DNA and RNA as its genetic material.<br>Statement II: Generally, viruses that infect plants have single-stranded RNA, while bacteriophages are usually double-stranded DNA viruses.",
+        options: [
+          "Both Statement I and Statement II are correct.",
+          "Both Statement I and Statement II are incorrect.",
+          "Statement I is correct, but Statement II is incorrect.",
+          "Statement I is incorrect, but Statement II is correct."
+        ],
+        ans: 3,
+        exp: "No virus contains both DNA and RNA simultaneously."
+      },
+      {
+        id: 104,
+        section: "BOTANY",
+        chapter: "Botany - Biological Classification",
+        q: "Prions, which cause bovine spongiform encephalopathy (BSE) in cattle and its analogous variant Cr–Jacob disease (CJD) in humans, consist of:",
+        options: [
+          "low molecular weight free RNA without a protein coat",
+          "double-stranded DNA enclosed in a lipid envelope",
+          "abnormally folded infectious proteins without nucleic acid",
+          "circular single-stranded DNA with a capsid"
+        ],
+        ans: 2,
+        exp: "Prions are abnormally folded infectious proteins lacking nucleic acid."
+      },
+      {
+        id: 105,
+        section: "BOTANY",
+        chapter: "Botany - Biological Classification",
+        q: "Assertion (A): Lichens are very good pollution indicators and do not grow in polluted areas.<br>Reason (R): Lichens are mutually useful symbiotic associations between an autotrophic phycobiont (alga) and a heterotrophic mycobiont (fungus) that are highly sensitive to air pollutants such as sulphur dioxide.",
+        options: [
+          "Both (A) and (R) are true, and (R) is the correct explanation of (A).",
+          "Both (A) and (R) are true, but (R) is not the correct explanation of (A).",
+          "(A) is true, but (R) is false.",
+          "(A) is false, but (R) is true."
+        ],
+        ans: 0,
+        exp: "Lichens are highly sensitive to SO₂ and fail to grow in polluted areas."
+      },
+
+      // Morphology of Flowering Plants (Q106–Q121)
+      {
+        id: 106,
+        section: "BOTANY",
+        chapter: "Botany - Morphology",
+        q: "In a typical growing root, root hairs arise as tubular elongations of epidermal cells from which region, and which modification helps <em>Rhizophora</em> obtain oxygen for respiration in swampy areas?",
+        options: [
+          "Region of elongation; prop roots",
+          "Region of maturation; pneumatophores",
+          "Region of meristematic activity; stilt roots",
+          "Root cap region; pneumatophores"
+        ],
+        ans: 1,
+        exp: "Root hairs arise from the region of maturation; Rhizophora develops negatively geotropic pneumatophores."
+      },
+      {
+        id: 107,
+        section: "BOTANY",
+        chapter: "Botany - Morphology",
+        q: "Match List I (Plant Example) with List II (Stem Modification):<br><table><tr><th>List I</th><th>List II</th></tr><tr><td>A. Citrus and Bougainvillea</td><td>I. Flattened photosynthetic stem (phylloclade)</td></tr><tr><td>B. Opuntia</td><td>II. Woody, straight and pointed thorns</td></tr><tr><td>C. Cucumber and grapevine</td><td>III. Underground food storage stem</td></tr><tr><td>D. Potato, ginger, zaminkand</td><td>IV. Axillary stem tendrils for climbing</td></tr></table>",
+        options: ["A-II, B-I, C-IV, D-III", "A-I, B-II, C-IV, D-III", "A-II, B-IV, C-I, D-III", "A-III, B-I, C-IV, D-II"],
+        ans: 0,
+        exp: "Citrus/Bougainvillea (thorns), Opuntia (flattened stem), cucumber/grapevine (tendrils), potato/ginger/zaminkand (underground stems)."
+      },
+      {
+        id: 108,
+        section: "BOTANY",
+        chapter: "Botany - Morphology",
+        q: "Identify the correct set of examples for palmately compound leaf, opposite phyllotaxy, and whorled phyllotaxy, respectively:",
+        options: [
+          "Neem, china rose, Alstonia",
+          "Silk cotton, Calotropis, Alstonia",
+          "Silk cotton, mustard, guava",
+          "Neem, guava, sunflower"
+        ],
+        ans: 1,
+        exp: "Silk cotton (palmately compound), Calotropis/guava (opposite), Alstonia (whorled)."
+      },
+      {
+        id: 109,
+        section: "BOTANY",
+        chapter: "Botany - Morphology",
+        q: "Statement I: In racemose inflorescence, the main axis continues to grow and flowers are borne laterally in an acropetal succession.<br>Statement II: In cymose inflorescence, the main axis terminates in a flower and flowers are borne in a basipetal order.",
+        options: [
+          "Both Statement I and Statement II are correct.",
+          "Both Statement I and Statement II are incorrect.",
+          "Statement I is correct, but Statement II is incorrect.",
+          "Statement I is incorrect, but Statement II is correct."
+        ],
+        ans: 0,
+        exp: "Racemose has indefinite growth with acropetal flowers; cymose terminates in a flower with basipetal order."
+      },
+      {
+        id: 110,
+        section: "BOTANY",
+        chapter: "Botany - Morphology",
+        q: "Match List I (Floral Feature) with List II:<br><table><tr><th>List I</th><th>List II</th></tr><tr><td>A. Zygomorphic flower</td><td>I. Guava, cucumber, ray florets of sunflower</td></tr><tr><td>B. Asymmetric flower</td><td>II. Plum, rose, peach</td></tr><tr><td>C. Perigynous (half-inferior ovary)</td><td>III. Pea, gulmohar, bean, Cassia</td></tr><tr><td>D. Epigynous (inferior ovary)</td><td>IV. Canna</td></tr></table>",
+        options: ["A-III, B-IV, C-II, D-I", "A-III, B-II, C-IV, D-I", "A-IV, B-III, C-II, D-I", "A-I, B-IV, C-II, D-III"],
+        ans: 0,
+        exp: "Zygomorphic (III), Asymmetric (IV), Perigynous (II), Epigynous (I)."
+      },
+      {
+        id: 111,
+        section: "BOTANY",
+        chapter: "Botany - Morphology",
+        q: "Which of the following combinations of aestivation and stamen condition is <strong>incorrectly</strong> matched with its NCERT example?",
+        options: [
+          "Twisted aestivation — china rose, lady's finger, cotton",
+          "Vexillary aestivation — pea, bean",
+          "Epiphyllous stamens — brinjal",
+          "Diadelphous stamens — pea"
+        ],
+        ans: 2,
+        exp: "Epiphyllous stamens occur in lily; brinjal has epipetalous stamens."
+      },
+      {
+        id: 112,
+        section: "BOTANY",
+        chapter: "Botany - Morphology",
+        q: "Match List I (Type of Placentation) with List II:<br><table><tr><th>List I</th><th>List II</th></tr><tr><td>A. Parietal</td><td>I. Ovules on central axis, septa absent; Dianthus, primrose</td></tr><tr><td>B. Free central</td><td>II. Placenta at base with single ovule; sunflower, marigold</td></tr><tr><td>C. Basal</td><td>III. Ovules on inner wall; false septum makes it two-chambered; mustard, Argemone</td></tr><tr><td>D. Axile</td><td>IV. Ovules attached to multilocular ovary; china rose, tomato, lemon</td></tr></table>",
+        options: ["A-III, B-I, C-II, D-IV", "A-I, B-III, C-II, D-IV", "A-III, B-II, C-I, D-IV", "A-IV, B-I, C-II, D-III"],
+        ans: 0,
+        exp: "Parietal (III), Free central (I), Basal (II), Axile (IV)."
+      },
+      {
+        id: 113,
+        section: "BOTANY",
+        chapter: "Botany - Morphology",
+        q: "Which of the following statements about fruits and seeds is <strong>incorrect</strong>?",
+        options: [
+          "Mango and coconut are drupes developing from monocarpellary superior ovaries.",
+          "In coconut, the mesocarp is fibrous, whereas in mango it is fleshy and edible.",
+          "In monocotyledonous seeds like maize, the single large shield-shaped cotyledon is called the scutellum, and the outer covering of endosperm is the proteinaceous aleurone layer.",
+          "The plumule in monocot seeds is enclosed in a sheath called coleorhiza, while the radicle is enclosed in coleoptile."
+        ],
+        ans: 3,
+        exp: "Coleoptile encloses the plumule, whereas coleorhiza encloses the radicle."
+      },
+      {
+        id: 114,
+        section: "BOTANY",
+        chapter: "Botany - Morphology",
+        q: "Pentamerous actinomorphic flowers with a green epicalyx of 3–7 bracteoles, numerous monoadelphous stamens forming a staminal tube with reniform monothecous anthers, and pentacarpellary syncarpous superior ovary with axile placentation characterise which family?",
+        options: ["Solanaceae", "Malvaceae", "Cruciferae", "Compositae"],
+        ans: 1,
+        exp: "Epicalyx, monoadelphous staminal tube with reniform monothecous anthers, and pentacarpellary axile gynoecium define Malvaceae."
+      },
+      {
+        id: 115,
+        section: "BOTANY",
+        chapter: "Botany - Morphology",
+        q: "Which set of diagnostic features belongs to Family Cruciferae (Brassicaceae)?",
+        options: [
+          "Cruciform corolla of 4 free petals, tetradynamous (2 + 4) stamens, parietal placentation with false septum (replum), siliqua fruit",
+          "Papilionaceous corolla, diadelphous (9) + 1 stamens, marginal placentation, legume fruit",
+          "Capitulum inflorescence, syngenesious stamens, basal placentation, cypsela fruit",
+          "Persistent valvate calyx, 5 epipetalous stamens, oblique ovary, berry fruit"
+        ],
+        ans: 0,
+        exp: "Cruciform corolla, tetradynamous stamens, replum, and siliqua fruit characterise Cruciferae."
+      },
+      {
+        id: 116,
+        section: "BOTANY",
+        chapter: "Botany - Morphology",
+        q: "Which of the following plants does <strong>not</strong> belong to Family Leguminosae (Fabaceae)?",
+        options: [
+          "Indigofera (dye) and sunhemp (fibre)",
+          "Sesbania and Trifolium (fodder)",
+          "Allium cepa and Asparagus",
+          "Lupinus (ornamental) and muliathi (medicine)"
+        ],
+        ans: 2,
+        exp: "Allium cepa and Asparagus belong to Liliaceae, not Leguminosae."
+      },
+      {
+        id: 117,
+        section: "BOTANY",
+        chapter: "Botany - Morphology",
+        q: "Identify the correct set of floral characters for Family Compositae (Asteraceae):",
+        options: [
+          "Spike of spikelets, 2 lodicules, versatile anthers, caryopsis fruit",
+          "Capitulum (head) inflorescence with ray and disc florets, calyx modified into pappus, syngenesious stamens, inferior ovary, cypsela fruit",
+          "Epicalyx present, twisted corolla, monoadelphous stamens, capsule fruit",
+          "Actinomorphic flowers, tetradynamous androecium, replum, siliqua fruit"
+        ],
+        ans: 1,
+        exp: "Capitulum with ray/disc florets, pappus, syngenesious stamens, inferior ovary, and cypsela define Compositae."
+      },
+      {
+        id: 118,
+        section: "BOTANY",
+        chapter: "Botany - Morphology",
+        q: "In Family Gramineae (Poaceae), the perianth is highly reduced and represented by two small structures called ____, the anthers are ____, the stigma is ____ (wind-pollinated), and the characteristic single-seeded fruit with pericarp fused to testa is ____.",
+        options: [
+          "bracteoles, monothecous, bifid, siliqua",
+          "lodicules, versatile, feathery, caryopsis",
+          "pappus, syngenesious, capitate, cypsela",
+          "glumes, tetradynamous, plumose, berry"
+        ],
+        ans: 1,
+        exp: "Gramineae features 2 lodicules, versatile anthers, feathery stigmas, and caryopsis fruit."
+      },
+      {
+        id: 119,
+        section: "BOTANY",
+        chapter: "Botany - Morphology",
+        q: "Statement I: In Solanaceae, the gynoecium is bicarpellary, obliquely placed, syncarpous, superior, and bilocular with a swollen placenta bearing many ovules on axile placentation.<br>Statement II: Tomato, brinjal, potato, chilli, belladonna, ashwagandha, and tobacco belong to Solanaceae.",
+        options: [
+          "Both Statement I and Statement II are correct.",
+          "Both Statement I and Statement II are incorrect.",
+          "Statement I is correct, but Statement II is incorrect.",
+          "Statement I is incorrect, but Statement II is correct."
+        ],
+        ans: 0,
+        exp: "Both statements accurately describe Family Solanaceae."
+      },
+      {
+        id: 120,
+        section: "BOTANY",
+        chapter: "Botany - Morphology",
+        q: "Match the floral formula in List I with its family in List II:<br><table><tr><th>List I</th><th>List II</th></tr><tr><td>A. ⊕ K₂₊₂ C₄ A₂₊₄ G(₂) [superior]</td><td>I. Fabaceae (Leguminosae)</td></tr><tr><td>B. % K(₅) C₁₊₂₊(₂) A(₉)₊₁ G₁ [superior]</td><td>II. Solanaceae</td></tr><tr><td>C. ⊕ K(₅) C(₅) A₅ (epipetalous) G(₂) [superior]</td><td>III. Brassicaceae (Cruciferae)</td></tr><tr><td>D. ⊕ Epi₃₋₇ K(₅) C₅ A(∞) G(₅) [superior]</td><td>IV. Malvaceae</td></tr></table>",
+        options: ["A-III, B-I, C-II, D-IV", "A-III, B-II, C-I, D-IV", "A-IV, B-I, C-II, D-III", "A-I, B-III, C-II, D-IV"],
+        ans: 0,
+        exp: "A = Brassicaceae, B = Fabaceae, C = Solanaceae, D = Malvaceae."
+      },
+      {
+        id: 121,
+        section: "BOTANY",
+        chapter: "Botany - Morphology",
+        q: "How can a potato tuber be definitively distinguished morphologically as an underground modified stem rather than a swollen root like sweet potato?",
+        options: [
+          "Because it grows horizontally beneath the soil surface and stores starch",
+          "Because it bears nodes, internodes, scale leaves, and axillary buds ('eyes')",
+          "Because it lacks root hairs and contains chlorophyll throughout",
+          "Because it develops directly from the radicle of the embryo"
+        ],
+        ans: 1,
+        exp: "Presence of nodes, internodes, scale leaves, and axillary buds ('eyes') defines a stem."
+      },
+
+      // Anatomy of Flowering Plants (Q122–Q135)
+      {
+        id: 122,
+        section: "BOTANY",
+        chapter: "Botany - Anatomy",
+        q: "Statement I: In grasses, the guard cells enclosing the stomatal pore are dumb-bell shaped, whereas in most dicots they are bean-shaped.<br>Statement II: Root hairs are multicellular elongations of epidermal cells, whereas stem trichomes are always unicellular.",
+        options: [
+          "Both Statement I and Statement II are correct.",
+          "Both Statement I and Statement II are incorrect.",
+          "Statement I is correct, but Statement II is incorrect.",
+          "Statement I is incorrect, but Statement II is correct."
+        ],
+        ans: 2,
+        exp: "Root hairs are unicellular, whereas shoot trichomes are usually multicellular."
+      },
+      {
+        id: 123,
+        section: "BOTANY",
+        chapter: "Botany - Anatomy",
+        q: "Which of the following tissues does <strong>not</strong> belong to the ground tissue system?",
+        options: ["Cortex and pericycle", "Pith and medullary rays", "Mesophyll of leaves", "Xylem and phloem elements"],
+        ans: 3,
+        exp: "Xylem and phloem constitute the vascular tissue system."
+      },
+      {
+        id: 124,
+        section: "BOTANY",
+        chapter: "Botany - Anatomy",
+        q: "Match List I (Vascular Bundle Type) with List II:<br><table><tr><th>List I</th><th>List II</th></tr><tr><td>A. Radial</td><td>I. Xylem and phloem on same radius; cambium absent (monocots)</td></tr><tr><td>B. Conjoint open</td><td>II. Xylem and phloem on alternating radii (roots)</td></tr><tr><td>C. Conjoint closed</td><td>III. Xylem and phloem on same radius with cambium in between (dicot stems)</td></tr></table>",
+        options: ["A-II, B-III, C-I", "A-II, B-I, C-III", "A-III, B-II, C-I", "A-I, B-III, C-II"],
+        ans: 0,
+        exp: "Radial (roots), conjoint open (dicot stems), conjoint closed (monocots)."
+      },
+      {
+        id: 125,
+        section: "BOTANY",
+        chapter: "Botany - Anatomy",
+        q: "In a dicotyledonous root, all tissues located on the inner side of the endodermis—namely the pericycle, vascular bundles, and pith—collectively constitute the:",
+        options: ["cortex", "hypodermis", "stele", "conjunctive tissue"],
+        ans: 2,
+        exp: "All tissues on the inner side of the endodermis constitute the stele."
+      },
+      {
+        id: 126,
+        section: "BOTANY",
+        chapter: "Botany - Anatomy",
+        q: "Which set of features accurately differentiates a monocotyledonous root from a dicotyledonous root?",
+        options: [
+          "Usually 2–4 xylem patches and small/inconspicuous pith in monocot root; polyarch (>6) and large pith in dicot root",
+          "Usually more than six (polyarch) xylem bundles and a large, well-developed pith in monocot root; 2–4 xylem patches and small pith in dicot root",
+          "Presence of Casparian strips only in monocot roots and absence of endodermis in dicot roots",
+          "Endarch protoxylem in monocot roots and exarch protoxylem in dicot roots"
+        ],
+        ans: 1,
+        exp: "Monocot roots are polyarch (>6) with large pith; dicot roots have 2–4 xylem patches and small pith."
+      },
+      {
+        id: 127,
+        section: "BOTANY",
+        chapter: "Botany - Anatomy",
+        q: "Exarch arrangement of primary xylem (protoxylem towards the periphery and metaxylem towards the centre) and endarch arrangement (protoxylem towards the centre and metaxylem towards the periphery) are characteristic of, respectively:",
+        options: ["stems and roots", "roots and stems", "leaves and roots", "monocots and dicots"],
+        ans: 1,
+        exp: "Exarch xylem occurs in roots; endarch xylem occurs in stems."
+      },
+      {
+        id: 128,
+        section: "BOTANY",
+        chapter: "Botany - Anatomy",
+        q: "In a young dicotyledonous stem, the hypodermis consists of ____ cells providing mechanical strength, and the innermost layer of the cortex is called the ____ because its cells are rich in starch grains.",
+        options: [
+          "sclerenchymatous, pericycle",
+          "collenchymatous, starch sheath (endodermis)",
+          "parenchymatous, medullary rays",
+          "collenchymatous, stele"
+        ],
+        ans: 1,
+        exp: "Dicot stem has collenchymatous hypodermis and a starch-rich endodermis (starch sheath)."
+      },
+      {
+        id: 129,
+        section: "BOTANY",
+        chapter: "Botany - Anatomy",
+        q: "A transverse section of a plant organ reveals a sclerenchymatous hypodermis, numerous scattered conjoint and closed vascular bundles each surrounded by a sclerenchymatous bundle sheath, absence of phloem parenchyma, and presence of water-containing cavities within the vascular bundles. The specimen is a:",
+        options: ["dicotyledonous stem", "monocotyledonous stem", "dicotyledonous root", "monocotyledonous root"],
+        ans: 1,
+        exp: "These anatomical features uniquely identify a monocotyledonous stem."
+      },
+      {
+        id: 130,
+        section: "BOTANY",
+        chapter: "Botany - Anatomy",
+        q: "Which of the following statements about a dorsiventral (dicotyledonous) leaf is <strong>incorrect</strong>?",
+        options: [
+          "The abaxial (lower) epidermis generally bears more stomata than the adaxial (upper) epidermis.",
+          "Mesophyll is differentiated into adaxially placed elongated palisade parenchyma and loosely arranged spongy parenchyma.",
+          "Because of reticulate venation, all vascular bundles in the lamina are strictly uniform in size.",
+          "Vascular bundles are surrounded by a layer of thick-walled bundle sheath cells."
+        ],
+        ans: 2,
+        exp: "Due to reticulate venation, vein thickness varies, so vascular bundles differ in size."
+      },
+      {
+        id: 131,
+        section: "BOTANY",
+        chapter: "Botany - Anatomy",
+        q: "Statement I: In an isobilateral (monocot) leaf, stomata are present on both upper and lower epidermal surfaces, and the mesophyll is not differentiated into palisade and spongy parenchyma.<br>Statement II: In grasses, certain adaxial epidermal cells along the veins modify into large, empty, colourless bulliform cells that help minimise water loss by curling the leaves inwards during water stress.",
+        options: [
+          "Both Statement I and Statement II are correct.",
+          "Both Statement I and Statement II are incorrect.",
+          "Statement I is correct, but Statement II is incorrect.",
+          "Statement I is incorrect, but Statement II is correct."
+        ],
+        ans: 0,
+        exp: "Both statements accurately describe isobilateral monocot leaves."
+      },
+      {
+        id: 132,
+        section: "BOTANY",
+        chapter: "Botany - Anatomy",
+        q: "Assertion (A): Guard cells regulate the opening and closing of stomatal pores.<br>Reason (R): In guard cells, the outer walls (away from the stomatal pore) are thin and the inner walls (towards the stomatal pore) are highly thickened, with radially oriented cellulose microfibrils.",
+        options: [
+          "Both (A) and (R) are true, and (R) is the correct explanation of (A).",
+          "Both (A) and (R) are true, but (R) is not the correct explanation of (A).",
+          "(A) is true, but (R) is false.",
+          "(A) is false, but (R) is true."
+        ],
+        ans: 0,
+        exp: "Differential wall thickness and radial microfibrils drive stomatal opening upon turgor increase."
+      },
+      {
+        id: 133,
+        section: "BOTANY",
+        chapter: "Botany - Anatomy",
+        q: "Which of the following statements regarding plant epidermis is <strong>incorrect</strong>?",
+        options: [
+          "The epidermis is usually single-layered and composed of elongated, compactly arranged parenchymatous cells.",
+          "A waxy thick layer called cuticle covers the epidermis of stems and leaves to prevent water loss, and is absent in roots.",
+          "Trichomes on the shoot system are always unicellular, unbranched, and non-secretory.",
+          "Epidermal cells have a small amount of cytoplasm lining the cell wall and a large central vacuole."
+        ],
+        ans: 2,
+        exp: "Shoot trichomes are usually multicellular, may be branched or unbranched, and can be secretory."
+      },
+      {
+        id: 134,
+        section: "BOTANY",
+        chapter: "Botany - Anatomy",
+        q: "In a dicotyledonous root, the parenchymatous cells lying between the xylem and phloem patches are termed:",
+        options: ["medullary rays", "conjunctive tissue", "bulliform cells", "bundle sheath"],
+        ans: 1,
+        exp: "Parenchyma between xylem and phloem patches in roots is called conjunctive tissue."
+      },
+      {
+        id: 135,
+        section: "BOTANY",
+        chapter: "Botany - Anatomy",
+        q: "In a dicotyledonous root, the initiation of both lateral roots and the vascular cambium during secondary growth takes place in the cells of the:",
+        options: ["endodermis", "hypodermis", "pericycle", "cortex"],
+        ans: 2,
+        exp: "Both lateral roots and vascular cambium in dicot roots arise from the pericycle."
+      },
+
+      // ==================== PART D: ZOOLOGY (Q136–Q180) ====================
+      // Locomotion & Movement (Q136–Q150)
+      {
+        id: 136,
+        section: "ZOOLOGY",
+        chapter: "Zoology - Locomotion",
+        q: "Match List I (Human Cell / Structure) with List II:<br><table><tr><th>List I</th><th>List II</th></tr><tr><td>A. Macrophages and leucocytes</td><td>I. Flagellar movement</td></tr><tr><td>B. Trachea and female reproductive tract (ova passage)</td><td>II. Muscular movement</td></tr><tr><td>C. Spermatozoa</td><td>III. Ciliary movement</td></tr><tr><td>D. Limbs, jaws, and tongue</td><td>IV. Amoeboid movement</td></tr></table>",
+        options: ["A-IV, B-III, C-I, D-II", "A-III, B-IV, C-I, D-II", "A-IV, B-I, C-III, D-II", "A-II, B-III, C-I, D-IV"],
+        ans: 0,
+        exp: "Macrophages (amoeboid), trachea/oviduct (ciliary), sperm (flagellar), limbs/jaws (muscular)."
+      },
+      {
+        id: 137,
+        section: "ZOOLOGY",
+        chapter: "Zoology - Locomotion",
+        q: "Which organelle inside a skeletal muscle fibre acts as the storehouse of calcium ions (Ca²⁺) required for initiating contraction?",
+        options: ["Sarcolemma", "Sarcoplasmic reticulum", "Sarcosome (mitochondrion)", "Z-line"],
+        ans: 1,
+        exp: "Sarcoplasmic reticulum stores Ca²⁺ ions in skeletal muscle fibres."
+      },
+      {
+        id: 138,
+        section: "ZOOLOGY",
+        chapter: "Zoology - Locomotion",
+        q: "In a relaxed sarcomere (the functional unit of contraction between two successive Z-lines), which band contains only thin (actin) filaments, and what is the central non-overlapped region of thick (myosin) filaments called?",
+        options: ["A-band; M-line", "I-band; H-zone", "H-zone; I-band", "A-band; H-zone"],
+        ans: 1,
+        exp: "I-band contains only thin actin filaments; the central un-overlapped region of thick filaments is the H-zone."
+      },
+      {
+        id: 139,
+        section: "ZOOLOGY",
+        chapter: "Zoology - Locomotion",
+        q: "Statement I: In the resting state, a subunit of troponin masks the active binding sites for myosin on the actin filaments.<br>Statement II: Each meromyosin has a globular head with a short arm called heavy meromyosin (HMM), which acts as an active ATPase enzyme, and a tail called light meromyosin (LMM).",
+        options: [
+          "Both Statement I and Statement II are correct.",
+          "Both Statement I and Statement II are incorrect.",
+          "Statement I is correct, but Statement II is incorrect.",
+          "Statement I is incorrect, but Statement II is correct."
+        ],
+        ans: 0,
+        exp: "Both statements accurately reflect NCERT contractile protein structure."
+      },
+      {
+        id: 140,
+        section: "ZOOLOGY",
+        chapter: "Zoology - Locomotion",
+        q: "During maximal contraction of a skeletal muscle fibre according to the sliding filament theory, which of the following changes occurs?",
+        options: [
+          "Both the I-band and A-band shorten in length.",
+          "The I-band shortens and the H-zone narrows or disappears, while the A-band retains its length.",
+          "The A-band shortens while the I-band remains unchanged.",
+          "Both actin and myosin filaments decrease in physical length."
+        ],
+        ans: 1,
+        exp: "Filaments slide without changing length: I-band shortens, H-zone shrinks/disappears, and A-band stays constant."
+      },
+      {
+        id: 141,
+        section: "ZOOLOGY",
+        chapter: "Zoology - Locomotion",
+        q: "Muscle fatigue during repeated vigorous contraction is caused by the accumulation of ____ due to anaerobic breakdown of glycogen, and muscle relaxation occurs when ____ is actively pumped back into the sarcoplasmic cisternae.",
+        options: ["pyruvic acid, Na⁺", "lactic acid, Ca²⁺", "acetylcholine, K⁺", "lactic acid, Mg²⁺"],
+        ans: 1,
+        exp: "Lactic acid accumulation causes fatigue; active Ca²⁺ re-uptake into SR causes relaxation."
+      },
+      {
+        id: 142,
+        section: "ZOOLOGY",
+        chapter: "Zoology - Locomotion",
+        q: "Which statement correctly distinguishes white skeletal muscle fibres from red skeletal muscle fibres?",
+        options: [
+          "White fibres contain abundant myoglobin and numerous mitochondria, appearing reddish.",
+          "White fibres possess a high amount of sarcoplasmic reticulum and rely primarily on anaerobic processes for energy.",
+          "Red fibres lack mitochondria and fatigue faster than white fibres.",
+          "Red fibres depend exclusively on anaerobic glycolysis."
+        ],
+        ans: 1,
+        exp: "White fibres have low myoglobin/mitochondria but high sarcoplasmic reticulum and rely on anaerobic glycolysis."
+      },
+      {
+        id: 143,
+        section: "ZOOLOGY",
+        chapter: "Zoology - Locomotion",
+        q: "Of the 206 bones in the adult human skeleton, 80 form the axial skeleton. Identify the correct exact breakdown of the 80 axial bones:",
+        options: [
+          "Skull (22 cranial & facial) + 6 ear ossicles + 1 hyoid + 26 vertebral column + 1 sternum + 24 ribs",
+          "Skull (20 cranial & facial) + 6 ear ossicles + 2 hyoid + 26 vertebral column + 1 sternum + 25 ribs",
+          "Skull (22 cranial & facial) + 4 ear ossicles + 1 hyoid + 28 vertebral column + 1 sternum + 24 ribs",
+          "Skull (22 cranial & facial) + 6 ear ossicles + 1 hyoid + 33 vertebral column + 1 sternum + 17 ribs"
+        ],
+        ans: 0,
+        exp: "22 + 6 + 1 + 26 + 1 + 24 = 80 axial bones."
+      },
+      {
+        id: 144,
+        section: "ZOOLOGY",
+        chapter: "Zoology - Locomotion",
+        q: "Statement I: The first seven pairs of ribs are called true ribs because they are attached dorsally to thoracic vertebrae and ventrally to the sternum with the help of hyaline cartilage.<br>Statement II: The 8th, 9th, and 10th pairs of ribs do not articulate directly with the sternum but join the seventh rib with the help of hyaline cartilage and are called vertebrochondral (false) ribs.",
+        options: [
+          "Both Statement I and Statement II are correct.",
+          "Both Statement I and Statement II are incorrect.",
+          "Statement I is correct, but Statement II is incorrect.",
+          "Statement I is incorrect, but Statement II is correct."
+        ],
+        ans: 0,
+        exp: "Both true ribs (1–7) and false ribs (8–10) articulate via hyaline cartilage."
+      },
+      {
+        id: 145,
+        section: "ZOOLOGY",
+        chapter: "Zoology - Locomotion",
+        q: "The cavity in the pectoral girdle with which the head of the humerus articulates is the ____, whereas the cavity formed by the fusion of ilium, ischium, and pubis in the pelvic girdle that articulates with the femur is the ____.",
+        options: [
+          "acetabulum, glenoid cavity",
+          "glenoid cavity, acetabulum",
+          "acromion, pubic symphysis",
+          "olecranon fossa, glenoid cavity"
+        ],
+        ans: 1,
+        exp: "Glenoid cavity (scapula) receives humerus head; acetabulum (pelvic girdle) receives femur head."
+      },
+      {
+        id: 146,
+        section: "ZOOLOGY",
+        chapter: "Zoology - Locomotion",
+        q: "Match List I (Type of Joint) with List II:<br><table><tr><th>List I</th><th>List II</th></tr><tr><td>A. Fibrous joint</td><td>I. Between adjacent vertebrae</td></tr><tr><td>B. Cartilaginous joint</td><td>II. Between atlas and axis (pivot)</td></tr><tr><td>C. Synovial — Saddle joint</td><td>III. Flat skull bones (sutures)</td></tr><tr><td>D. Synovial — Pivot joint</td><td>IV. Between carpal and metacarpal of thumb</td></tr></table>",
+        options: ["A-III, B-I, C-IV, D-II", "A-III, B-IV, C-I, D-II", "A-I, B-III, C-IV, D-II", "A-II, B-I, C-IV, D-III"],
+        ans: 0,
+        exp: "Sutures (fibrous), intervertebral (cartilaginous), thumb carpometacarpal (saddle), atlas-axis (pivot)."
+      },
+      {
+        id: 147,
+        section: "ZOOLOGY",
+        chapter: "Zoology - Locomotion",
+        q: "In a single human upper limb and single human lower limb (30 bones each), the number of carpals, tarsals, and patella are, respectively:",
+        options: [
+          "7 carpals, 8 tarsals, 1 patella",
+          "8 carpals, 7 tarsals, 1 patella",
+          "8 carpals, 8 tarsals, 0 patella",
+          "5 carpals, 7 tarsals, 2 patellae"
+        ],
+        ans: 1,
+        exp: "Upper limb has 8 carpals; lower limb has 7 tarsals + 1 patella (30 bones each)."
+      },
+      {
+        id: 148,
+        section: "ZOOLOGY",
+        chapter: "Zoology - Locomotion",
+        q: "Match List I (Disorder) with List II:<br><table><tr><th>List I</th><th>List II</th></tr><tr><td>A. Myasthenia gravis</td><td>I. Accumulation of uric acid crystals in joints</td></tr><tr><td>B. Muscular dystrophy</td><td>II. Autoimmune disorder affecting neuromuscular junction</td></tr><tr><td>C. Tetany</td><td>III. Age-related decreased bone mass; common cause is decreased estrogen</td></tr><tr><td>D. Osteoporosis</td><td>IV. Progressive degeneration of skeletal muscle, mostly genetic</td></tr><tr><td>E. Gout</td><td>V. Rapid spasms in muscle due to low Ca²⁺ in body fluid</td></tr></table>",
+        options: [
+          "A-II, B-IV, C-V, D-III, E-I",
+          "A-IV, B-II, C-V, D-III, E-I",
+          "A-II, B-V, C-IV, D-III, E-I",
+          "A-II, B-IV, C-III, D-V, E-I"
+        ],
+        ans: 0,
+        exp: "A-II, B-IV, C-V, D-III, E-I per NCERT Class 11 Chapter 17."
+      },
+      {
+        id: 149,
+        section: "ZOOLOGY",
+        chapter: "Zoology - Locomotion",
+        q: "Assertion (A): Human ribs are described as bicephalic.<br>Reason (R): Each rib has two articulation surfaces on its dorsal end where it attaches to the vertebral column.",
+        options: [
+          "Both (A) and (R) are true, and (R) is the correct explanation of (A).",
+          "Both (A) and (R) are true, but (R) is not the correct explanation of (A).",
+          "(A) is true, but (R) is false.",
+          "(A) is false, but (R) is true."
+        ],
+        ans: 0,
+        exp: "Bicephalic means each rib has two dorsal articulation surfaces."
+      },
+      {
+        id: 150,
+        section: "ZOOLOGY",
+        chapter: "Zoology - Locomotion",
+        q: "Which of the following sequences accurately represents the initiation of skeletal muscle contraction after an action potential reaches the motor end plate?",
+        options: [
+          "Acetylcholine release → Sarcolemmal depolarisation → Ca²⁺ release from SR → Ca²⁺ binds troponin → Actin-myosin cross-bridge formation",
+          "Ca²⁺ release from SR → Acetylcholine release → Troponin masks actin → Cross-bridge formation",
+          "Acetylcholine release → K⁺ binds tropomyosin → ATP synthesis → Actin shortens",
+          "Acetylcholine breakdown → Ca²⁺ uptake into SR → Cross-bridge formation"
+        ],
+        ans: 0,
+        exp: "Correct excitation–contraction coupling sequence at the neuromuscular junction."
+      },
+
+      // Neural Control & Coordination (Q151–Q165)
+      {
+        id: 151,
+        section: "ZOOLOGY",
+        chapter: "Zoology - Neural Control",
+        q: "Which statement correctly classifies the divisions of the human neural system?",
+        options: [
+          "The visceral nervous system is a part of the central neural system (CNS).",
+          "The somatic neural system relays impulses from the CNS to involuntary organs and smooth muscles.",
+          "The autonomic neural system transmits impulses from the CNS to the involuntary organs and smooth muscles, while the somatic system relays impulses to skeletal muscles.",
+          "Afferent nerve fibres transmit regulatory impulses from the CNS to peripheral tissues."
+        ],
+        ans: 2,
+        exp: "Autonomic controls involuntary organs/smooth muscles; somatic controls skeletal muscles; visceral is part of PNS."
+      },
+      {
+        id: 152,
+        section: "ZOOLOGY",
+        chapter: "Zoology - Neural Control",
+        q: "Match List I (Neuron Type) with List II:<br><table><tr><th>List I</th><th>List II</th></tr><tr><td>A. Multipolar neuron</td><td>I. One axon only; usually found in embryonic stage</td></tr><tr><td>B. Bipolar neuron</td><td>II. One axon and two or more dendrites; found in cerebral cortex</td></tr><tr><td>C. Unipolar neuron</td><td>III. One axon and one dendrite; found in retina of eye</td></tr></table>",
+        options: ["A-II, B-III, C-I", "A-III, B-II, C-I", "A-II, B-I, C-III", "A-I, B-III, C-II"],
+        ans: 0,
+        exp: "Multipolar (cerebral cortex), bipolar (retina), unipolar (embryonic stage)."
+      },
+      {
+        id: 153,
+        section: "ZOOLOGY",
+        chapter: "Zoology - Neural Control",
+        q: "Which of the following statements regarding myelination and Schwann cells in the peripheral nervous system (PNS) is correct?",
+        options: [
+          "Unmyelinated nerve fibres in the PNS lack Schwann cells completely.",
+          "Unmyelinated nerve fibres are enclosed by a Schwann cell that does not form a myelin sheath around the axon.",
+          "Nissl's granules are abundantly present inside the axon but absent in the cell body and dendrites.",
+          "Nodes of Ranvier are present only in unmyelinated fibres."
+        ],
+        ans: 1,
+        exp: "Unmyelinated PNS fibres are enclosed by Schwann cells without forming a myelin sheath."
+      },
+      {
+        id: 154,
+        section: "ZOOLOGY",
+        chapter: "Zoology - Neural Control",
+        q: "In a resting neuron (resting membrane potential ≈ −70 mV), the axonal membrane is:",
+        options: [
+          "more permeable to Na⁺ than K⁺, while the Na⁺-K⁺ pump transports 2 Na⁺ out for 3 K⁺ in",
+          "more permeable to K⁺ and nearly impermeable to Na⁺, while the Na⁺-K⁺ pump actively transports 3 Na⁺ outwards for 2 K⁺ into the cell",
+          "equally permeable to Na⁺, K⁺, and negatively charged intracellular proteins",
+          "positively charged on the inner surface and negatively charged on the outer surface"
+        ],
+        ans: 1,
+        exp: "Resting membrane is permeable to K⁺, nearly impermeable to Na⁺, and pumps 3 Na⁺ out for 2 K⁺ in."
+      },
+      {
+        id: 155,
+        section: "ZOOLOGY",
+        chapter: "Zoology - Neural Control",
+        q: "During the generation of an action potential at a stimulated site on an axon:",
+        options: [
+          "depolarisation is caused by active pumping of 3 Na⁺ into the cell by the Na⁺-K⁺ pump",
+          "depolarisation is caused by a rapid passive influx of Na⁺ ions, reversing membrane polarity so the inner side becomes positively charged",
+          "repolarisation is caused by further influx of Na⁺ ions into the axoplasm",
+          "repolarisation restores resting potential through influx of K⁺ ions"
+        ],
+        ans: 1,
+        exp: "Depolarisation is driven by passive Na⁺ influx; repolarisation is driven by K⁺ efflux."
+      },
+      {
+        id: 156,
+        section: "ZOOLOGY",
+        chapter: "Zoology - Neural Control",
+        q: "Statement I: At an electrical synapse, the membranes of pre- and post-synaptic neurons are in very close proximity, allowing direct electrical current flow; such synapses are rare in the human system.<br>Statement II: At a chemical synapse, synaptic vesicles fuse with the pre-synaptic membrane to release neurotransmitters into the synaptic cleft, which bind to specific receptors on the post-synaptic membrane.",
+        options: [
+          "Both Statement I and Statement II are correct.",
+          "Both Statement I and Statement II are incorrect.",
+          "Statement I is correct, but Statement II is incorrect.",
+          "Statement I is incorrect, but Statement II is correct."
+        ],
+        ans: 0,
+        exp: "Both statements accurately describe electrical and chemical synapses."
+      },
+      {
+        id: 157,
+        section: "ZOOLOGY",
+        chapter: "Zoology - Neural Control",
+        q: "Identify the correct sequence of the three cranial meninges surrounding the human brain, proceeding from outermost to innermost:",
+        options: [
+          "Pia mater → Arachnoid → Dura mater",
+          "Dura mater → Pia mater → Arachnoid",
+          "Dura mater → Arachnoid → Pia mater",
+          "Arachnoid → Dura mater → Pia mater"
+        ],
+        ans: 2,
+        exp: "Outer to inner cranial meninges: Dura mater → Arachnoid → Pia mater."
+      },
+      {
+        id: 158,
+        section: "ZOOLOGY",
+        chapter: "Zoology - Neural Control",
+        q: "The two cerebral hemispheres are connected by a large tract of nerve fibres called the ____, and the regions of the cerebral cortex that are neither clearly sensory nor motor in function (responsible for memory, communication, and intersensory associations) are called ____.",
+        options: [
+          "corpus callosum, association areas",
+          "cerebral aqueduct, corpora quadrigemina",
+          "thalamus, limbic lobes",
+          "pons, basal ganglia"
+        ],
+        ans: 0,
+        exp: "Corpus callosum links hemispheres; association areas govern memory, communication, and intersensory associations."
+      },
+      {
+        id: 159,
+        section: "ZOOLOGY",
+        chapter: "Zoology - Neural Control",
+        q: "Match List I (Brain Region) with List II:<br><table><tr><th>List I</th><th>List II</th></tr><tr><td>A. Thalamus</td><td>I. Controls body temperature, urge for eating and drinking, and secretes hormones</td></tr><tr><td>B. Hypothalamus</td><td>II. Major coordinating centre for sensory and motor signaling</td></tr><tr><td>C. Medulla oblongata</td><td>III. Contains centres controlling respiration, cardiovascular reflexes, and gastric secretions</td></tr><tr><td>D. Cerebellum</td><td>IV. Maintains posture, balance, and precision of motor coordination</td></tr></table>",
+        options: ["A-II, B-I, C-III, D-IV", "A-I, B-II, C-III, D-IV", "A-II, B-III, C-I, D-IV", "A-IV, B-I, C-III, D-II"],
+        ans: 0,
+        exp: "Thalamus (II), Hypothalamus (I), Medulla (III), Cerebellum (IV)."
+      },
+      {
+        id: 160,
+        section: "ZOOLOGY",
+        chapter: "Zoology - Neural Control",
+        q: "Deep cerebral structures such as the amygdala and hippocampus form the limbic lobe or limbic system. Together with the hypothalamus, the limbic system is primarily involved in regulating:",
+        options: [
+          "respiration and gastric secretions",
+          "sexual behaviour, emotional reactions (excitement, pleasure, rage, fear), and motivation",
+          "visual and auditory reflex arcs exclusively",
+          "osmotic balance and erythropoiesis"
+        ],
+        ans: 1,
+        exp: "Limbic system + hypothalamus regulate sexual behaviour, emotions, and motivation."
+      },
+      {
+        id: 161,
+        section: "ZOOLOGY",
+        chapter: "Zoology - Neural Control",
+        q: "Which set of structures belongs specifically to the human midbrain?",
+        options: [
+          "Thalamus and corpus callosum",
+          "Cerebral aqueduct and corpora quadrigemina (four round swellings on the dorsal side)",
+          "Pons and cerebellum",
+          "Amygdala and hippocampus"
+        ],
+        ans: 1,
+        exp: "Midbrain contains the cerebral aqueduct and dorsal corpora quadrigemina."
+      },
+      {
+        id: 162,
+        section: "ZOOLOGY",
+        chapter: "Zoology - Neural Control",
+        q: "Which components collectively form the brain stem that establishes connections between the brain and the spinal cord?",
+        options: [
+          "Forebrain, midbrain, and cerebellum",
+          "Midbrain, pons, and medulla oblongata",
+          "Thalamus, hypothalamus, and medulla oblongata",
+          "Pons, cerebellum, and medulla oblongata"
+        ],
+        ans: 1,
+        exp: "Brain stem comprises midbrain, pons, and medulla oblongata (excluding cerebellum)."
+      },
+      {
+        id: 163,
+        section: "ZOOLOGY",
+        chapter: "Zoology - Neural Control",
+        q: "Assertion (A): The cerebellum has a very convoluted surface.<br>Reason (R): The highly convoluted surface provides additional space for accommodating many more neurons.",
+        options: [
+          "Both (A) and (R) are true, and (R) is the correct explanation of (A).",
+          "Both (A) and (R) are true, but (R) is not the correct explanation of (A).",
+          "(A) is true, but (R) is false.",
+          "(A) is false, but (R) is true."
+        ],
+        ans: 0,
+        exp: "Convoluted cerebellar cortex increases surface area for neurons."
+      },
+      {
+        id: 164,
+        section: "ZOOLOGY",
+        chapter: "Zoology - Neural Control",
+        q: "Why does impulse conduction occur much faster in myelinated nerve fibres than in unmyelinated nerve fibres of similar diameter?",
+        options: [
+          "Because myelin increases membrane capacitance and triggers continuous depolarisation along the entire axon",
+          "Because the myelin sheath acts as an insulator, forcing action potentials to jump between adjacent nodes of Ranvier (saltatory conduction)",
+          "Because myelinated axons lack Na⁺-K⁺ pumps completely",
+          "Because myelinated fibres conduct impulses exclusively via electrical synapses"
+        ],
+        ans: 1,
+        exp: "Saltatory conduction between nodes of Ranvier accelerates impulse transmission."
+      },
+      {
+        id: 165,
+        section: "ZOOLOGY",
+        chapter: "Zoology - Neural Control",
+        q: "Statement I: In <em>Hydra</em>, the neural system is composed of a network of neurons, whereas insects have a more organised neural system containing a brain along with a number of ganglia and neural tissues.<br>Statement II: The neural system provides point-to-point rapid coordination, whereas the endocrine system provides chemical integration through hormones.",
+        options: [
+          "Both Statement I and Statement II are correct.",
+          "Both Statement I and Statement II are incorrect.",
+          "Statement I is correct, but Statement II is incorrect.",
+          "Statement I is incorrect, but Statement II is correct."
+        ],
+        ans: 0,
+        exp: "Both statements reflect NCERT Class 11 Neural Control and Coordination."
+      },
+
+      // Chemical Coordination & Integration (Q166–Q180)
+      {
+        id: 166,
+        section: "ZOOLOGY",
+        chapter: "Zoology - Chemical Coordination",
+        q: "According to the current scientific definition in NCERT, hormones are best defined as:",
+        options: [
+          "nutrient chemicals acting as intracellular energy sources in large amounts",
+          "non-nutrient chemicals that act as intercellular messengers and are produced in trace amounts",
+          "exocrine secretions released through ducts into body cavities",
+          "enzymes that directly catalyse metabolic reactions inside blood plasma"
+        ],
+        ans: 1,
+        exp: "Hormones are non-nutrient chemicals acting as intercellular messengers in trace amounts."
+      },
+      {
+        id: 167,
+        section: "ZOOLOGY",
+        chapter: "Zoology - Chemical Coordination",
+        q: "Statement I: Hypothalamic releasing and inhibiting hormones reach the anterior pituitary (adenohypophysis) through a hypophyseal portal circulatory system.<br>Statement II: Oxytocin and vasopressin (ADH) are synthesised by the posterior pituitary (neurohypophysis) independently of the hypothalamus.",
+        options: [
+          "Both Statement I and Statement II are correct.",
+          "Both Statement I and Statement II are incorrect.",
+          "Statement I is correct, but Statement II is incorrect.",
+          "Statement I is incorrect, but Statement II is correct."
+        ],
+        ans: 2,
+        exp: "Oxytocin and ADH are synthesised in the hypothalamus and merely stored/released by the posterior pituitary."
+      },
+      {
+        id: 168,
+        section: "ZOOLOGY",
+        chapter: "Zoology - Chemical Coordination",
+        q: "Match List I (Endocrine Disorder) with List II:<br><table><tr><th>List I</th><th>List II</th></tr><tr><td>A. Acromegaly</td><td>I. Hyposecretion of ADH (vasopressin)</td></tr><tr><td>B. Diabetes insipidus</td><td>II. Hypersecretion of growth hormone in adults</td></tr><tr><td>C. Pituitary dwarfism</td><td>III. Hyposecretion of growth hormone in childhood</td></tr><tr><td>D. Cretinism</td><td>IV. Hypothyroidism during pregnancy causing stunted, mentally retarded baby</td></tr></table>",
+        options: ["A-II, B-I, C-III, D-IV", "A-III, B-I, C-II, D-IV", "A-II, B-IV, C-III, D-I", "A-I, B-II, C-III, D-IV"],
+        ans: 0,
+        exp: "Acromegaly (II), Diabetes insipidus (I), Pituitary dwarfism (III), Cretinism (IV)."
+      },
+      {
+        id: 169,
+        section: "ZOOLOGY",
+        chapter: "Zoology - Chemical Coordination",
+        q: "Which pituitary hormone regulates the growth of the mammary glands and formation of milk in them, and which hormone acts on the smooth muscles of the mammary glands to cause ejection of milk?",
+        options: [
+          "Oxytocin (formation); Prolactin (ejection)",
+          "Prolactin (formation); Oxytocin (ejection)",
+          "LH (formation); Vasopressin (ejection)",
+          "FSH (formation); Progesterone (ejection)"
+        ],
+        ans: 1,
+        exp: "Prolactin stimulates milk formation; oxytocin stimulates milk ejection."
+      },
+      {
+        id: 170,
+        section: "ZOOLOGY",
+        chapter: "Zoology - Chemical Coordination",
+        q: "The pineal gland, located on the dorsal side of the forebrain, secretes melatonin, which plays a very important role in regulating:",
+        options: [
+          "blood calcium homeostasis and bone resorption",
+          "the 24-hour (diurnal) rhythm of our body, such as the sleep–wake cycle and body temperature",
+          "gluconeogenesis and emergency fight-or-flight responses",
+          "sperm maturation in seminiferous tubules"
+        ],
+        ans: 1,
+        exp: "Melatonin regulates the 24-hour diurnal rhythm (sleep–wake cycle, body temperature)."
+      },
+      {
+        id: 171,
+        section: "ZOOLOGY",
+        chapter: "Zoology - Chemical Coordination",
+        q: "Which statement accurately describes calcium regulation in human blood?",
+        options: [
+          "Parathyroid hormone (PTH) is a hypercalcemic hormone that increases blood Ca²⁺ levels, whereas thyrocalcitonin (TCT) lowers blood Ca²⁺ levels.",
+          "Both PTH and thyrocalcitonin (TCT) increase blood Ca²⁺ levels synergistically.",
+          "Exophthalmic goitre (Graves' disease) is caused by hypothyroidism due to iodine deficiency.",
+          "PTH is a steroid hormone secreted by the follicular cells of the thyroid gland."
+        ],
+        ans: 0,
+        exp: "PTH raises blood Ca²⁺; thyrocalcitonin (TCT) lowers blood Ca²⁺."
+      },
+      {
+        id: 172,
+        section: "ZOOLOGY",
+        chapter: "Zoology - Chemical Coordination",
+        q: "Why do elderly individuals generally experience weakened immune responses according to NCERT?",
+        options: [
+          "Because the adrenal medulla undergoes complete atrophy after age 40",
+          "Because the thymus gland degenerates in old individuals, resulting in decreased production of thymosins required for T-lymphocyte differentiation",
+          "Because the pineal gland stops secreting erythropoietin",
+          "Because parathyroid hormone suppresses antibody synthesis"
+        ],
+        ans: 1,
+        exp: "Thymus degeneration in old age lowers thymosin levels, weakening T-lymphocyte immunity."
+      },
+      {
+        id: 173,
+        section: "ZOOLOGY",
+        chapter: "Zoology - Chemical Coordination",
+        q: "Match List I (Adrenal Hormone / Disorder) with List II:<br><table><tr><th>List I</th><th>List II</th></tr><tr><td>A. Cortisol</td><td>I. Reabsorption of Na⁺ and water at renal tubules; excretion of K⁺</td></tr><tr><td>B. Aldosterone</td><td>II. Stimulates gluconeogenesis, anti-inflammatory action, suppresses immune response</td></tr><tr><td>C. Adrenaline</td><td>III. Increases alertness, pupillary dilation, heartbeat, and glycogenolysis</td></tr><tr><td>D. Addison's disease</td><td>IV. Underproduction of hormones by adrenal cortex causing acute weakness and fatigue</td></tr></table>",
+        options: ["A-II, B-I, C-III, D-IV", "A-I, B-II, C-III, D-IV", "A-II, B-III, C-I, D-IV", "A-IV, B-I, C-III, D-II"],
+        ans: 0,
+        exp: "Cortisol (II), Aldosterone (I), Adrenaline (III), Addison's disease (IV)."
+      },
+      {
+        id: 174,
+        section: "ZOOLOGY",
+        chapter: "Zoology - Chemical Coordination",
+        q: "Which statement regarding pancreatic endocrine hormones is <strong>incorrect</strong>?",
+        options: [
+          "α-cells of the Islets of Langerhans secrete glucagon, a hyperglycemic peptide hormone that stimulates glycogenolysis and gluconeogenesis in hepatocytes.",
+          "β-cells secrete insulin, a hypoglycemic peptide hormone that acts mainly on hepatocytes and adipocytes to enhance cellular glucose uptake and glycogenesis.",
+          "Prolonged hyperglycemia leads to diabetes mellitus, associated with loss of glucose through urine and formation of harmful ketone bodies.",
+          "Glucagon and insulin are steroid hormones that bind directly to nuclear receptors in hepatocytes."
+        ],
+        ans: 3,
+        exp: "Insulin and glucagon are peptide hormones acting via membrane receptors, not steroids."
+      },
+      {
+        id: 175,
+        section: "ZOOLOGY",
+        chapter: "Zoology - Chemical Coordination",
+        q: "Which endocrine structure secretes testosterone in males, and which structure secretes progesterone after ovulation in females?",
+        options: [
+          "Sertoli cells; Graafian follicle",
+          "Leydig (interstitial) cells; corpus luteum",
+          "Seminiferous tubules; corpus albicans",
+          "Prostate gland; Graafian follicle"
+        ],
+        ans: 1,
+        exp: "Leydig cells produce testosterone; corpus luteum secretes progesterone."
+      },
+      {
+        id: 176,
+        section: "ZOOLOGY",
+        chapter: "Zoology - Chemical Coordination",
+        q: "Match List I (Organ / Tissue Hormone) with List II:<br><table><tr><th>List I</th><th>List II</th></tr><tr><td>A. Atrial Natriuretic Factor (ANF)</td><td>I. Stimulates erythropoiesis (RBC formation) in bone marrow</td></tr><tr><td>B. Erythropoietin (JG cells of kidney)</td><td>II. Dilates blood vessels to decrease blood pressure</td></tr><tr><td>C. Secretin</td><td>III. Acts on exocrine pancreas and gall bladder to release enzymes and bile</td></tr><tr><td>D. Cholecystokinin (CCK)</td><td>IV. Acts on exocrine pancreas to stimulate water and bicarbonate secretion</td></tr></table>",
+        options: ["A-II, B-I, C-IV, D-III", "A-I, B-II, C-IV, D-III", "A-II, B-IV, C-I, D-III", "A-III, B-I, C-IV, D-II"],
+        ans: 0,
+        exp: "ANF (II), Erythropoietin (I), Secretin (IV), CCK (III)."
+      },
+      {
+        id: 177,
+        section: "ZOOLOGY",
+        chapter: "Zoology - Chemical Coordination",
+        q: "Which of the following pairs correctly groups hormones by their chemical nature?",
+        options: [
+          "Steroids: Cortisol, testosterone, estradiol, progesterone",
+          "Peptide hormones: Epinephrine, thyroxine (T₄), insulin",
+          "Iodothyronines: Insulin, glucagon, calcitonin",
+          "Amino-acid derivatives: Aldosterone, cortisol, FSH"
+        ],
+        ans: 0,
+        exp: "Cortisol, testosterone, estradiol, and progesterone are all steroid hormones."
+      },
+      {
+        id: 178,
+        section: "ZOOLOGY",
+        chapter: "Zoology - Chemical Coordination",
+        q: "Statement I: Peptide, polypeptide, protein hormones, and catecholamines bind to membrane-bound receptors and generate second messengers such as cyclic AMP (cAMP), IP₃, and Ca²⁺.<br>Statement II: Both steroid hormones and iodothyronines (thyroid hormones) interact with intracellular (mostly nuclear) receptors to regulate gene expression or chromosome function.",
+        options: [
+          "Both Statement I and Statement II are correct.",
+          "Both Statement I and Statement II are incorrect.",
+          "Statement I is correct, but Statement II is incorrect.",
+          "Statement I is incorrect, but Statement II is correct."
+        ],
+        ans: 0,
+        exp: "Both steroids and iodothyronines bind intracellular/nuclear receptors, whereas peptides and catecholamines use membrane receptors."
+      },
+      {
+        id: 179,
+        section: "ZOOLOGY",
+        chapter: "Zoology - Chemical Coordination",
+        q: "In the NCERT diagram illustrating the mechanism of action of FSH (a protein hormone) on an ovarian cell membrane, binding of FSH to its membrane receptor leads directly to:",
+        options: [
+          "diffusion of FSH into the nucleus to form a hormone–DNA complex",
+          "generation of second messengers (cAMP / Ca²⁺) triggering biochemical and physiological responses such as ovarian growth",
+          "immediate conversion of FSH into estrogen inside the plasma membrane",
+          "inhibition of all protein phosphorylation inside the cytoplasm"
+        ],
+        ans: 1,
+        exp: "FSH binds to membrane receptors and generates second messengers (cAMP / Ca²⁺)."
+      },
+      {
+        id: 180,
+        section: "ZOOLOGY",
+        chapter: "Zoology - Chemical Coordination",
+        q: "Identify the pair of hormones that act antagonistically to regulate a common physiological parameter:",
+        options: [
+          "Oxytocin and prolactin (for milk production and ejection)",
+          "Insulin and glucagon (for blood glucose homeostasis)",
+          "Epinephrine and norepinephrine (for emergency response)",
+          "Growth hormone and thyroxine (for somatic growth)"
+        ],
+        ans: 1,
+        exp: "Insulin (hypoglycemic) and glucagon (hyperglycemic) act antagonistically on blood glucose homeostasis."
+      }
+    ];
+
+    // ==================== CBT STATE MANAGEMENT ====================
+    // Status codes: 'not_visited' | 'not_answered' | 'answered' | 'marked' | 'answered_marked'
+    let questionStates = QUESTIONS.map(() => ({
+      status: 'not_visited',
+      savedOption: null,
+      tempOption: null
+    }));
+
+    let currentIndex = 0; // 0 to 179
+    let showAllPalette = false; // false = Current Section (45), true = All 180
+    let remainingSeconds = 10799; // 02:59:59
+    let timerInterval = null;
+    let examSubmitted = false;
+    let currentFontSize = 16;
+    let currentReviewFilter = 'ALL';
+
+    const SECTION_RANGES = {
+      PHYSICS: { start: 0, end: 44, label: 'PHYSICS PALETTE (1–45)' },
+      CHEMISTRY: { start: 45, end: 89, label: 'CHEMISTRY PALETTE (46–90)' },
+      BOTANY: { start: 90, end: 134, label: 'BOTANY PALETTE (91–135)' },
+      ZOOLOGY: { start: 135, end: 179, label: 'ZOOLOGY PALETTE (136–180)' }
+    };
+
+    // ==================== NTA SVG SHAPE GENERATOR ====================
+    function getStatusSVG(status) {
+      switch (status) {
+        case 'answered':
+          // Top-beveled green pentagon
+          return `<svg viewBox="0 0 36 32" preserveAspectRatio="none">
+            <polygon points="8,1 28,1 35,10 35,31 1,31 1,10" fill="#16a34a" stroke="#15803d" stroke-width="1.2"/>
+          </svg>`;
+        case 'not_answered':
+          // Bottom-beveled red/orange pentagon
+          return `<svg viewBox="0 0 36 32" preserveAspectRatio="none">
+            <polygon points="1,1 35,1 35,22 28,31 8,31 1,22" fill="#ef4444" stroke="#dc2626" stroke-width="1.2"/>
+          </svg>`;
+        case 'marked':
+          // Purple circle
+          return `<svg viewBox="0 0 36 32">
+            <circle cx="18" cy="16" r="14" fill="#7c3aed" stroke="#6d28d9" stroke-width="1.2"/>
+          </svg>`;
+        case 'answered_marked':
+          // Purple circle with green badge at bottom-right
+          return `<svg viewBox="0 0 36 32">
+            <circle cx="18" cy="16" r="14" fill="#7c3aed" stroke="#6d28d9" stroke-width="1.2"/>
+            <circle cx="28" cy="25" r="5.5" fill="#16a34a" stroke="#ffffff" stroke-width="1.4"/>
+          </svg>`;
+        case 'not_visited':
+        default:
+          // Grey rounded square
+          return `<svg viewBox="0 0 36 32" preserveAspectRatio="none">
+            <rect x="2" y="2" width="32" height="28" rx="5" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.2"/>
+          </svg>`;
+      }
+    }
+
+    function getStatusTextColor(status) {
+      return status === 'not_visited' ? '#1e293b' : '#ffffff';
+    }
+
+    // ==================== TOAST NOTIFICATION ====================
+    let toastTimeout = null;
+    function showToast(msg) {
+      const el = document.getElementById('toastBanner');
+      el.textContent = msg;
+      el.classList.add('show');
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        el.classList.remove('show');
+      }, 2600);
+    }
+
+    // ==================== FONT SIZE ACCESSIBILITY ====================
+    function changeFontSize(delta) {
+      if (delta === 0) currentFontSize = 16;
+      else currentFontSize = Math.min(21, Math.max(13, currentFontSize + delta));
+      document.documentElement.style.setProperty('--q-font-size', currentFontSize + 'px');
+    }
+
+    function scrollQuestionDown() {
+      const container = document.getElementById('qWorkspaceScroll');
+      container.scrollTo({ top: container.scrollHeight, behavior: 'smooth' });
+    }
+
+    // ==================== START EXAM & TIMER ====================
+    function startExam() {
+      const nameInput = document.getElementById('candidateNameInput').value.trim();
+      const finalName = nameInput || 'XI-AIIMS Candidate';
+      document.getElementById('displayCandidateName').textContent = finalName;
+      document.getElementById('scorecardCandidateSub').textContent =
+        `Candidate: ${finalName} | Sant Tukaram National Model Jr. College, Latur (XI-AIIMS GCT-07)`;
+
+      document.getElementById('loginModal').classList.add('hidden');
+
+      // Visit Question 1
+      visitQuestion(0);
+      startCountdownTimer();
+    }
+
+    function startCountdownTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      updateTimerUI();
+      timerInterval = setInterval(() => {
+        if (examSubmitted) {
+          clearInterval(timerInterval);
+          return;
+        }
+        if (remainingSeconds <= 0) {
+          clearInterval(timerInterval);
+          finalizeExam(true);
+          return;
+        }
+        remainingSeconds--;
+        updateTimerUI();
+      }, 1000);
+    }
+
+    function updateTimerUI() {
+      const hrs = Math.floor(remainingSeconds / 3600);
+      const mins = Math.floor((remainingSeconds % 3600) / 60);
+      const secs = remainingSeconds % 60;
+      const formatted = [
+        String(hrs).padStart(2, '0'),
+        String(mins).padStart(2, '0'),
+        String(secs).padStart(2, '0')
+      ].join(':');
+      const pill = document.getElementById('timerDisplay');
+      pill.textContent = formatted;
+      if (remainingSeconds <= 600) {
+        pill.classList.add('warning');
+      } else {
+        pill.classList.remove('warning');
+      }
+    }
+
+    // ==================== NAVIGATION & QUESTION RENDERING ====================
+    function visitQuestion(index) {
+      if (index < 0 || index >= QUESTIONS.length) return;
+      currentIndex = index;
+      const st = questionStates[currentIndex];
+      if (st.status === 'not_visited') {
+        st.status = 'not_answered';
+      }
+      // Sync temporary radio selection with saved selection on arrival
+      st.tempOption = st.savedOption;
+      renderAll();
+    }
+
+    function jumpToSection(secName) {
+      const range = SECTION_RANGES[secName];
+      if (!range) return;
+      visitQuestion(range.start);
+    }
+
+    function navigateQuestion(step) {
+      const nextIdx = currentIndex + step;
+      if (nextIdx >= 0 && nextIdx < QUESTIONS.length) {
+        visitQuestion(nextIdx);
+      }
+    }
+
+    function selectRadioOption(optIndex) {
+      questionStates[currentIndex].tempOption = optIndex;
+      renderOptions();
+    }
+
+    // ==================== NTA ACTION BUTTON HANDLERS ====================
+    function handleSaveAndNext() {
+      const st = questionStates[currentIndex];
+      if (st.tempOption === null) {
+        showToast('Please select an option (A, B, C, or D) before clicking Save & Next.');
+        return;
+      }
+      st.savedOption = st.tempOption;
+      st.status = 'answered';
+      if (currentIndex < QUESTIONS.length - 1) {
+        visitQuestion(currentIndex + 1);
+      } else {
+        renderAll();
+        showToast('Saved! You have reached the last question (Q180).');
+      }
+    }
+
+    function handleClearResponse() {
+      const st = questionStates[currentIndex];
+      st.tempOption = null;
+      st.savedOption = null;
+      st.status = 'not_answered';
+      renderAll();
+      showToast(`Response cleared for Question ${currentIndex + 1}.`);
+    }
+
+    function handleSaveAndMarkReview() {
+      const st = questionStates[currentIndex];
+      if (st.tempOption === null) {
+        showToast('Select an option first to Save & Mark for Review.');
+        return;
+      }
+      st.savedOption = st.tempOption;
+      st.status = 'answered_marked';
+      if (currentIndex < QUESTIONS.length - 1) {
+        visitQuestion(currentIndex + 1);
+      } else {
+        renderAll();
+        showToast('Saved & Marked for Review (Q180).');
+      }
+    }
+
+    function handleMarkReviewAndNext() {
+      const st = questionStates[currentIndex];
+      // Clear any unsaved option if not previously saved, or mark unanswered for review
+      if (st.savedOption !== null) {
+        st.status = 'answered_marked';
+      } else {
+        st.tempOption = null;
+        st.status = 'marked';
+      }
+      if (currentIndex < QUESTIONS.length - 1) {
+        visitQuestion(currentIndex + 1);
+      } else {
+        renderAll();
+        showToast('Marked for Review (Q180).');
+      }
+    }
+
+    function togglePaletteScope() {
+      showAllPalette = !showAllPalette;
+      renderPalette();
+    }
+
+    // ==================== RENDER FUNCTIONS ====================
+    function renderAll() {
+      const qObj = QUESTIONS[currentIndex];
+
+      // Update Subject Name in Left Sidebar
+      document.getElementById('displaySubjectName').textContent = qObj.section;
+
+      // Highlight active Section Tab
+      document.querySelectorAll('.sec-tab').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.sec === qObj.section);
+      });
+
+      // Update Question Header
+      document.getElementById('qHeaderTitle').textContent = `Question ${qObj.id}:`;
+      document.getElementById('qChapterTag').textContent = qObj.chapter;
+
+      // Render Question Body
+      document.getElementById('qTextContainer').innerHTML = qObj.q;
+
+      // Render Options
+      renderOptions();
+
+      // Update Back / Next buttons
+      document.getElementById('btnBack').disabled = currentIndex === 0;
+      document.getElementById('btnNext').disabled = currentIndex === QUESTIONS.length - 1;
+
+      // Render Legend Counts & Palette
+      renderLegendCounts();
+      renderPalette();
+
+      // Scroll question container to top
+      document.getElementById('qWorkspaceScroll').scrollTop = 0;
+    }
+
+    function renderOptions() {
+      const qObj = QUESTIONS[currentIndex];
+      const st = questionStates[currentIndex];
+      const labels = ['(A)', '(B)', '(C)', '(D)'];
+      const container = document.getElementById('optionsContainer');
+
+      container.innerHTML = qObj.options.map((optText, idx) => {
+        const isSelected = st.tempOption === idx;
+        return `
+          <label class="option-card ${isSelected ? 'selected' : ''}" onclick="selectRadioOption(${idx})">
+            <input type="radio" name="qOption" ${isSelected ? 'checked' : ''} onchange="selectRadioOption(${idx})" />
+            <span class="opt-letter">${labels[idx]}</span>
+            <span>${optText}</span>
+          </label>
+        `;
+      }).join('');
+    }
+
+    function getStatusCounts() {
+      const counts = {
+        not_visited: 0,
+        not_answered: 0,
+        answered: 0,
+        marked: 0,
+        answered_marked: 0
+      };
+      questionStates.forEach(s => {
+        counts[s.status]++;
+      });
+      return counts;
+    }
+
+    function renderLegendCounts() {
+      const c = getStatusCounts();
+      const setLegend = (elId, status, num) => {
+        const el = document.getElementById(elId);
+        el.style.color = getStatusTextColor(status);
+        el.innerHTML = `${getStatusSVG(status)}<span>${num}</span>`;
+      };
+      setLegend('legendNotVisited', 'not_visited', c.not_visited);
+      setLegend('legendNotAnswered', 'not_answered', c.not_answered);
+      setLegend('legendAnswered', 'answered', c.answered);
+      setLegend('legendMarked', 'marked', c.marked);
+      setLegend('legendAnsweredMarked', 'answered_marked', c.answered_marked);
+    }
+
+    function renderPalette() {
+      const qObj = QUESTIONS[currentIndex];
+      const range = SECTION_RANGES[qObj.section];
+      const headerTitle = document.getElementById('paletteHeaderTitle');
+      const scopeBtn = document.getElementById('paletteScopeBtn');
+
+      let startIdx = 0;
+      let endIdx = QUESTIONS.length - 1;
+
+      if (!showAllPalette) {
+        startIdx = range.start;
+        endIdx = range.end;
+        headerTitle.textContent = range.label;
+        scopeBtn.textContent = 'Show All 180';
+      } else {
+        headerTitle.textContent = 'ALL QUESTIONS (1–180)';
+        scopeBtn.textContent = `Show ${qObj.section} (45)`;
+      }
+
+      const grid = document.getElementById('paletteGrid');
+      let html = '';
+      for (let i = startIdx; i <= endIdx; i++) {
+        const st = questionStates[i];
+        const qNum = String(i + 1).padStart(2, '0');
+        const isCurrent = i === currentIndex;
+        html += `
+          <button
+            type="button"
+            class="palette-btn ${isCurrent ? 'current-q' : ''}"
+            style="color: ${getStatusTextColor(st.status)};"
+            title="Question ${i + 1} (${QUESTIONS[i].chapter})"
+            onclick="visitQuestion(${i})"
+          >
+            ${getStatusSVG(st.status)}
+            <span>${qNum}</span>
+          </button>
+        `;
+      }
+      grid.innerHTML = html;
+    }
+
+    // ==================== SUBMIT & SCORECARD CALCULATION ====================
+    function openSubmitConfirmation() {
+      const c = getStatusCounts();
+      const tbody = document.getElementById('submitSummaryBody');
+      tbody.innerHTML = `
+        <tr>
+          <td style="text-align:left; font-weight:700; color:#16a34a;">Answered</td>
+          <td><strong>${c.answered}</strong></td>
+          <td style="color:#16a34a; font-weight:700;">Yes (+4 / -1)</td>
+        </tr>
+        <tr>
+          <td style="text-align:left; font-weight:700; color:#7c3aed;">Answered &amp; Marked for Review</td>
+          <td><strong>${c.answered_marked}</strong></td>
+          <td style="color:#16a34a; font-weight:700;">Yes (+4 / -1)</td>
+        </tr>
+        <tr>
+          <td style="text-align:left; font-weight:700; color:#dc2626;">Not Answered</td>
+          <td><strong>${c.not_answered}</strong></td>
+          <td>No (0 Marks)</td>
+        </tr>
+        <tr>
+          <td style="text-align:left; font-weight:700; color:#6d28d9;">Marked for Review (Unanswered)</td>
+          <td><strong>${c.marked}</strong></td>
+          <td>No (0 Marks)</td>
+        </tr>
+        <tr>
+          <td style="text-align:left; font-weight:700; color:#475569;">Not Visited</td>
+          <td><strong>${c.not_visited}</strong></td>
+          <td>No (0 Marks)</td>
+        </tr>
+      `;
+      document.getElementById('confirmSubmitModal').classList.remove('hidden');
+    }
+
+    function closeConfirmSubmit() {
+      document.getElementById('confirmSubmitModal').classList.add('hidden');
+    }
+
+    function finalizeExam(isAutoTimeout) {
+      examSubmitted = true;
+      if (timerInterval) clearInterval(timerInterval);
+      closeConfirmSubmit();
+      if (isAutoTimeout) {
+        showToast('Time is up! Exam has been automatically submitted.');
+      }
+      computeAndRenderScorecard();
+      document.getElementById('scorecardModal').classList.remove('hidden');
+    }
+
+    function computeAndRenderScorecard() {
+      const sections = ['PHYSICS', 'CHEMISTRY', 'BOTANY', 'ZOOLOGY'];
+      const secStats = {};
+      sections.forEach(sec => {
+        secStats[sec] = { total: 0, attempted: 0, correct: 0, incorrect: 0, unattempted: 0, score: 0 };
+      });
+
+      let totalCorrect = 0;
+      let totalIncorrect = 0;
+      let totalUnattempted = 0;
+
+      QUESTIONS.forEach((qObj, idx) => {
+        const st = questionStates[idx];
+        const sec = qObj.section;
+        secStats[sec].total++;
+
+        // Official NTA rule: both 'answered' and 'answered_marked' have a savedOption and are evaluated
+        const hasEvaluatedAnswer =
+          (st.status === 'answered' || st.status === 'answered_marked') && st.savedOption !== null;
+
+        if (!hasEvaluatedAnswer) {
+          secStats[sec].unattempted++;
+          totalUnattempted++;
+        } else {
+          secStats[sec].attempted++;
+          if (st.savedOption === qObj.ans) {
+            secStats[sec].correct++;
+            secStats[sec].score += 4;
+            totalCorrect++;
+          } else {
+            secStats[sec].incorrect++;
+            secStats[sec].score -= 1;
+            totalIncorrect++;
+          }
+        }
+      });
+
+      const netScore = totalCorrect * 4 - totalIncorrect;
+      const totalAttempted = totalCorrect + totalIncorrect;
+      const accuracy = totalAttempted > 0 ? ((totalCorrect / totalAttempted) * 100).toFixed(1) : '0.0';
+
+      document.getElementById('scTotalScore').textContent = `${netScore} / 720`;
+      document.getElementById('scCorrectCount').textContent = totalCorrect;
+      document.getElementById('scIncorrectCount').textContent = totalIncorrect;
+      document.getElementById('scUnattemptedCount').textContent = totalUnattempted;
+      document.getElementById('scAccuracy').textContent = `${accuracy}%`;
+
+      // 550+ Target Tracker Analysis
+      const pct = Math.max(0, Math.min(100, (netScore / 720) * 100));
+      document.getElementById('trackerProgressBar').style.width = `${pct}%`;
+
+      const deltaFrom400 = netScore - 400;
+      const deltaBadge = document.getElementById('trackerDeltaBadge');
+      const adviceEl = document.getElementById('trackerAdviceText');
+
+      if (netScore >= 550) {
+        deltaBadge.innerHTML = `<span style="background:#16a34a;color:#fff;padding:3px 10px;border-radius:999px;">TARGET ACHIEVED (+${netScore - 550} above 550!)</span>`;
+        adviceEl.textContent = `Outstanding execution! You improved by +${deltaFrom400} marks over your 400 baseline and crossed the 550+ mark with ${totalIncorrect} wrong attempts. Review your ${totalIncorrect} incorrect questions below so you don't repeat any NCERT or formula traps on Sunday.`;
+      } else {
+        const gapTo550 = 550 - netScore;
+        deltaBadge.innerHTML = `<span style="background:#d97706;color:#fff;padding:3px 10px;border-radius:999px;">${gapTo550} Marks to 550 Target (${deltaFrom400 >= 0 ? '+' + deltaFrom400 : deltaFrom400} vs 400)</span>`;
+        adviceEl.textContent = `You lost ${totalIncorrect} marks to negative marking (plus ${totalIncorrect * 4} potential marks = ${totalIncorrect * 5} total swing!). Filter "Incorrect" below, revise those exact NCERT lines and formulas tonight, and skip uncertain questions on Sunday to jump straight past 550.`;
+      }
+
+      // Subject Breakdown Table
+      const subBody = document.getElementById('subjectBreakdownBody');
+      subBody.innerHTML = sections.map(sec => {
+        const s = secStats[sec];
+        const sAcc = s.attempted > 0 ? ((s.correct / s.attempted) * 100).toFixed(1) + '%' : '0.0%';
+        return `
+          <tr>
+            <td style="text-align:left; font-weight:800; color:#0f294a;">${sec}</td>
+            <td>${s.total}</td>
+            <td>${s.attempted}</td>
+            <td style="color:#16a34a; font-weight:700;">${s.correct}</td>
+            <td style="color:#dc2626; font-weight:700;">${s.incorrect}</td>
+            <td>${s.unattempted}</td>
+            <td>${sAcc}</td>
+            <td style="font-weight:800; color:#1d4ed8;">${s.score} / ${s.total * 4}</td>
+          </tr>
+        `;
+      }).join('') + `
+        <tr style="background:#eff6ff; font-weight:800;">
+          <td style="text-align:left;">TOTAL (ALL SUBJECTS)</td>
+          <td>180</td>
+          <td>${totalAttempted}</td>
+          <td style="color:#16a34a;">${totalCorrect}</td>
+          <td style="color:#dc2626;">${totalIncorrect}</td>
+          <td>${totalUnattempted}</td>
+          <td>${accuracy}%</td>
+          <td style="color:#1d4ed8;">${netScore} / 720</td>
+        </tr>
+      `;
+
+      currentReviewFilter = 'ALL';
+      renderReviewList();
+    }
+
+    function setReviewFilter(filter) {
+      currentReviewFilter = filter;
+      document.querySelectorAll('.filter-chip').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.filter === filter);
+      });
+      renderReviewList();
+    }
+
+    function renderReviewList() {
+      const labels = ['(A)', '(B)', '(C)', '(D)'];
+      const container = document.getElementById('reviewListContainer');
+      const items = [];
+
+      QUESTIONS.forEach((qObj, idx) => {
+        const st = questionStates[idx];
+        const hasEval = (st.status === 'answered' || st.status === 'answered_marked') && st.savedOption !== null;
+        let outcome = 'unattempted';
+        if (hasEval) {
+          outcome = st.savedOption === qObj.ans ? 'correct' : 'incorrect';
+        }
+
+        if (currentReviewFilter === 'INCORRECT' && outcome !== 'incorrect') return;
+        if (currentReviewFilter === 'CORRECT' && outcome !== 'correct') return;
+        if (currentReviewFilter === 'UNATTEMPTED' && outcome !== 'unattempted') return;
+        if (['PHYSICS', 'CHEMISTRY', 'BOTANY', 'ZOOLOGY'].includes(currentReviewFilter) && qObj.section !== currentReviewFilter) return;
+
+        const userAnsText = hasEval
+          ? `${labels[st.savedOption]} ${qObj.options[st.savedOption]}`
+          : 'Not Attempted';
+        const correctAnsText = `${labels[qObj.ans]} ${qObj.options[qObj.ans]}`;
+
+        const badgeLabel = outcome === 'correct'
+          ? 'CORRECT (+4)'
+          : outcome === 'incorrect'
+          ? 'INCORRECT (-1)'
+          : 'UNATTEMPTED (0)';
+
+        items.push(`
+          <div class="review-card ${outcome}">
+            <div class="rev-top">
+              <span>Q${qObj.id} • ${qObj.chapter}</span>
+              <span class="rev-badge ${outcome}">${badgeLabel}</span>
+            </div>
+            <div class="rev-q">${qObj.q}</div>
+            <div class="rev-ans-row">
+              <span style="color:${outcome === 'correct' ? '#16a34a' : outcome === 'incorrect' ? '#dc2626' : '#475569'};">
+                Your Answer: ${userAnsText}
+              </span>
+              <span style="color:#16a34a;">
+                Correct Answer: ${correctAnsText}
+              </span>
+            </div>
+            <div class="rev-exp"><strong>Solution &amp; NCERT Key:</strong> ${qObj.exp}</div>
+          </div>
+        `);
+      });
+
+      container.innerHTML = items.length > 0
+        ? items.join('')
+        : `<p style="text-align:center; padding:24px; color:#64748b; font-weight:600;">No questions match this filter.</p>`;
+    }
+
+    function resetEntireExam() {
+      questionStates = QUESTIONS.map(() => ({
+        status: 'not_visited',
+        savedOption: null,
+        tempOption: null
+      }));
+      currentIndex = 0;
+      remainingSeconds = 10799;
+      examSubmitted = false;
+      document.getElementById('scorecardModal').classList.add('hidden');
+      visitQuestion(0);
+      startCountdownTimer();
+      showToast('Exam reset! Fresh 02:59:59 timer started.');
+    }
+
+    // Initialize Legend Shapes immediately behind login modal
+    renderLegendCounts();
+    renderPalette();
+  </script>
+</body>
+</html>
