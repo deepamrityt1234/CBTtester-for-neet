@@ -1,0 +1,2591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NTA NEET (UG) CBT Mock Test 1 — Set A</title>
+  <style>
+    :root {
+      --nta-blue: #0b3d91;
+      --nta-blue-dark: #072a66;
+      --nta-blue-light: #e8f0fe;
+      --nta-accent: #f59e0b;
+      --bg-main: #f1f5f9;
+      --card-bg: #ffffff;
+      --border: #cbd5e1;
+      --border-light: #e2e8f0;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+
+      --st-not-visited-bg: #e2e8f0;
+      --st-not-visited-border: #94a3b8;
+      --st-not-visited-text: #1e293b;
+      --st-not-answered: #dc2626;
+      --st-answered: #16a34a;
+      --st-marked: #7c3aed;
+
+      --q-font-size: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    .hidden { display: none !important; }
+
+    /* Top Brand Bar */
+    .nta-topbar {
+      background: linear-gradient(90deg, var(--nta-blue-dark) 0%, var(--nta-blue) 100%);
+      color: #ffffff;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 3px solid var(--nta-accent);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.15);
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-badge {
+      background: #ffffff;
+      color: var(--nta-blue-dark);
+      font-weight: 800;
+      font-size: 13px;
+      padding: 6px 10px;
+      border-radius: 6px;
+      letter-spacing: 0.5px;
+      flex-shrink: 0;
+    }
+
+    .brand-titles h1 {
+      font-size: 16px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-titles p {
+      font-size: 12px;
+      color: #cbd5e1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .mode-pill {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: #ffffff;
+    }
+
+    .timer-box {
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-variant-numeric: tabular-nums;
+      font-weight: 800;
+      font-size: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .timer-box.timer-warn {
+      background: #dc2626;
+      border-color: #fecaca;
+      animation: pulseWarn 1s infinite;
+    }
+
+    @keyframes pulseWarn {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.6); }
+      50% { transform: scale(1.03); box-shadow: 0 0 0 6px rgba(220, 38, 38, 0); }
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 15px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      user-select: none;
+    }
+
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primary { background: var(--nta-blue); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: var(--nta-blue-dark); }
+    .btn-success { background: #16a34a; color: #fff; }
+    .btn-success:hover:not(:disabled) { background: #15803d; }
+    .btn-purple { background: #7c3aed; color: #fff; }
+    .btn-purple:hover:not(:disabled) { background: #6d28d9; }
+    .btn-warning { background: #d97706; color: #fff; }
+    .btn-warning:hover:not(:disabled) { background: #b45309; }
+    .btn-danger { background: #dc2626; color: #fff; }
+    .btn-danger:hover:not(:disabled) { background: #b91c1c; }
+    .btn-outline { background: #fff; color: var(--text-main); border-color: var(--border); }
+    .btn-outline:hover:not(:disabled) { background: #f8fafc; border-color: #94a3b8; }
+
+    /* NTA Authentic Status Shapes */
+    .nta-shape {
+      width: 34px;
+      height: 32px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 13px;
+      position: relative;
+      flex-shrink: 0;
+      transition: transform 0.12s ease;
+    }
+
+    .st-not-visited {
+      background: var(--st-not-visited-bg);
+      color: var(--st-not-visited-text);
+      border: 1px solid var(--st-not-visited-border);
+      border-radius: 4px;
+    }
+
+    .st-not-answered {
+      background: var(--st-not-answered);
+      color: #ffffff;
+      clip-path: polygon(0% 0%, 100% 0%, 100% 72%, 50% 100%, 0% 72%);
+    }
+
+    .st-answered {
+      background: var(--st-answered);
+      color: #ffffff;
+      clip-path: polygon(50% 0%, 100% 28%, 100% 100%, 0% 100%, 0% 28%);
+    }
+
+    .st-marked {
+      background: var(--st-marked);
+      color: #ffffff;
+      border-radius: 50%;
+    }
+
+    .st-answered-marked {
+      background: var(--st-marked);
+      color: #ffffff;
+      border-radius: 50%;
+    }
+
+    .st-answered-marked::after {
+      content: "✓";
+      position: absolute;
+      right: -2px;
+      bottom: -2px;
+      width: 14px;
+      height: 14px;
+      background: #16a34a;
+      color: #ffffff;
+      border: 1.5px solid #ffffff;
+      border-radius: 50%;
+      font-size: 9px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* SCREEN 1: INSTRUCTIONS */
+    .instructions-wrap {
+      max-width: 1020px;
+      margin: 24px auto;
+      padding: 0 16px 40px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .card-header {
+      background: #f8fafc;
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .card-header h2 {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--nta-blue-dark);
+    }
+
+    .card-body { padding: 20px; }
+
+    .exam-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .meta-tile {
+      background: #f8fafc;
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      padding: 12px 14px;
+    }
+
+    .meta-tile .meta-lbl {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .meta-tile .meta-val {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--nta-blue-dark);
+      margin-top: 2px;
+    }
+
+    .inst-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      margin: 10px 0 16px;
+    }
+
+    .inst-table th, .inst-table td {
+      border: 1px solid var(--border);
+      padding: 9px 12px;
+      text-align: left;
+    }
+
+    .inst-table th {
+      background: var(--nta-blue-light);
+      color: var(--nta-blue-dark);
+      font-weight: 700;
+    }
+
+    .legend-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+      margin: 14px 0;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--text-main);
+      background: #f8fafc;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-light);
+    }
+
+    .inst-list {
+      padding-left: 20px;
+      font-size: 14px;
+      color: var(--text-main);
+    }
+
+    .inst-list li { margin-bottom: 6px; }
+
+    .mode-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin: 14px 0 18px;
+    }
+
+    .mode-card {
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      cursor: pointer;
+      background: #fff;
+      transition: all 0.15s ease;
+    }
+
+    .mode-card:hover { border-color: #93c5fd; }
+
+    .mode-card.active {
+      border-color: var(--nta-blue);
+      background: var(--nta-blue-light);
+    }
+
+    .mode-card h3 {
+      font-size: 15px;
+      color: var(--nta-blue-dark);
+      margin-bottom: 4px;
+    }
+
+    .mode-card p {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .candidate-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .candidate-row input[type="text"] {
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 14px;
+      width: 280px;
+      max-width: 100%;
+    }
+
+    .decl-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14px;
+      cursor: pointer;
+      padding: 12px;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 8px;
+      margin-bottom: 16px;
+    }
+
+    .decl-label input { margin-top: 3px; width: 16px; height: 16px; cursor: pointer; }
+
+    /* SCREEN 2: CBT EXAM WORKSPACE */
+    .cbt-layout {
+      display: grid;
+      grid-template-columns: 1fr 330px;
+      min-height: calc(100vh - 61px);
+    }
+
+    .cbt-main {
+      display: flex;
+      flex-direction: column;
+      background: #ffffff;
+      border-right: 1px solid var(--border);
+      min-width: 0;
+    }
+
+    .q-header {
+      padding: 12px 20px;
+      background: #f8fafc;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .q-header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .q-num-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--nta-blue-dark);
+    }
+
+    .tag-pill {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--nta-blue-light);
+      color: var(--nta-blue-dark);
+      border: 1px solid #bfdbfe;
+    }
+
+    .type-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #f3e8ff;
+      color: #6b21a8;
+    }
+
+    .marks-pill {
+      font-size: 12px;
+      font-weight: 700;
+      color: #15803d;
+      background: #dcfce7;
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+
+    .q-controls-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .font-btn {
+      padding: 4px 8px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: #fff;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .q-scroll-area {
+      flex: 1;
+      padding: 22px 24px;
+      overflow-y: auto;
+      font-size: var(--q-font-size);
+    }
+
+    .q-stem {
+      margin-bottom: 20px;
+      color: var(--text-main);
+      font-weight: 500;
+    }
+
+    /* Special NEET Question Styles */
+    .match-table {
+      width: 100%;
+      max-width: 680px;
+      border-collapse: collapse;
+      margin: 12px 0;
+      font-size: 0.94em;
+    }
+
+    .match-table th, .match-table td {
+      border: 1px solid #94a3b8;
+      padding: 8px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .match-table th {
+      background: #e8f0fe;
+      color: var(--nta-blue-dark);
+      font-weight: 700;
+    }
+
+    .stmt-box, .ar-box {
+      background: #f8fafc;
+      border-left: 4px solid var(--nta-blue);
+      border-top: 1px solid var(--border-light);
+      border-right: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--border-light);
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin: 12px 0;
+    }
+
+    .ar-box { border-left-color: #7c3aed; }
+    .stmt-box p, .ar-box p { margin-bottom: 6px; }
+    .stmt-box p:last-child, .ar-box p:last-child { margin-bottom: 0; }
+
+    /* Options */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 820px;
+    }
+
+    .option-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 15px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      background: #ffffff;
+      transition: all 0.12s ease;
+    }
+
+    .option-card:hover {
+      border-color: var(--nta-blue);
+      background: #f8fafc;
+    }
+
+    .option-card.selected {
+      border-color: var(--nta-blue);
+      background: var(--nta-blue-light);
+      box-shadow: 0 0 0 1px var(--nta-blue);
+    }
+
+    .option-card.opt-correct {
+      border-color: #16a34a;
+      background: #f0fdf4;
+    }
+
+    .option-card.opt-wrong {
+      border-color: #dc2626;
+      background: #fef2f2;
+    }
+
+    .opt-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1.5px solid #94a3b8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 13px;
+      flex-shrink: 0;
+      background: #fff;
+      color: var(--text-main);
+    }
+
+    .option-card.selected .opt-letter {
+      background: var(--nta-blue);
+      border-color: var(--nta-blue);
+      color: #fff;
+    }
+
+    .opt-text { padding-top: 2px; flex: 1; }
+
+    /* Practice Mode Feedback */
+    .practice-bar {
+      margin-top: 16px;
+      max-width: 820px;
+    }
+
+    .practice-feedback {
+      margin-top: 12px;
+      padding: 14px 16px;
+      border-radius: 8px;
+      font-size: 14px;
+      border: 1px solid;
+    }
+
+    .practice-feedback.fb-correct {
+      background: #f0fdf4;
+      border-color: #86efac;
+      color: #14532d;
+    }
+
+    .practice-feedback.fb-wrong {
+      background: #fef2f2;
+      border-color: #fca5a5;
+      color: #7f1d1d;
+    }
+
+    /* Bottom Action Footer */
+    .q-footer {
+      padding: 12px 20px;
+      background: #f8fafc;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .footer-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Right Sidebar: Palette */
+    .cbt-sidebar {
+      background: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      height: calc(100vh - 61px);
+      position: sticky;
+      top: 61px;
+    }
+
+    .candidate-strip {
+      padding: 12px 14px;
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .cand-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .cand-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--nta-blue);
+      color: #fff;
+      font-weight: 800;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .cand-name {
+      font-size: 14px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .palette-stats {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border-light);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: #ffffff;
+    }
+
+    .p-stat {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .p-stat .nta-shape {
+      width: 26px;
+      height: 24px;
+      font-size: 11px;
+    }
+
+    .p-stat-full { grid-column: span 2; }
+
+    .palette-filter-row {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .palette-filter-row select {
+      width: 100%;
+      padding: 7px 10px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 13px;
+      background: #fff;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .palette-grid-wrap {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px 14px;
+    }
+
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 9px;
+      justify-items: center;
+    }
+
+    .palette-btn {
+      border: none;
+      background: transparent;
+      padding: 0;
+      cursor: pointer;
+      border-radius: 6px;
+    }
+
+    .palette-btn:hover .nta-shape { transform: scale(1.08); }
+
+    .palette-btn.current-q {
+      outline: 2.5px solid #0f172a;
+      outline-offset: 2px;
+    }
+
+    .sidebar-footer {
+      padding: 12px 14px;
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+    }
+
+    .mobile-palette-btn { display: none; }
+    .drawer-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.5);
+      z-index: 60;
+    }
+    .close-drawer-btn { display: none; }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 16px;
+    }
+
+    .modal-box {
+      background: #fff;
+      border-radius: 10px;
+      max-width: 520px;
+      width: 100%;
+      overflow: hidden;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-header {
+      background: var(--nta-blue);
+      color: #fff;
+      padding: 14px 18px;
+      font-weight: 700;
+      font-size: 16px;
+    }
+
+    .modal-body { padding: 18px; }
+    .modal-footer {
+      padding: 12px 18px;
+      background: #f8fafc;
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    /* SCREEN 3: RESULT DASHBOARD */
+    .result-wrap {
+      max-width: 1120px;
+      margin: 24px auto;
+      padding: 0 16px 48px;
+    }
+
+    .result-hero {
+      background: linear-gradient(135deg, var(--nta-blue-dark) 0%, var(--nta-blue) 100%);
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 18px;
+    }
+
+    .score-big {
+      font-size: 42px;
+      font-weight: 900;
+      line-height: 1.1;
+    }
+
+    .score-sub {
+      font-size: 14px;
+      color: #dbeafe;
+      margin-top: 4px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .kpi-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      border-top: 4px solid var(--nta-blue);
+    }
+
+    .kpi-card.kpi-green { border-top-color: #16a34a; }
+    .kpi-card.kpi-red { border-top-color: #dc2626; }
+    .kpi-card.kpi-gray { border-top-color: #64748b; }
+    .kpi-card.kpi-amber { border-top-color: #d97706; }
+
+    .kpi-val { font-size: 24px; font-weight: 800; }
+    .kpi-lbl { font-size: 12px; color: var(--text-muted); font-weight: 600; }
+
+    /* Chapter Analytics Bars */
+    .ch-bar-item { margin-bottom: 14px; }
+    .ch-bar-item:last-child { margin-bottom: 0; }
+
+    .ch-bar-top {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 13.5px;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+
+    .ch-bar-track {
+      height: 12px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .ch-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.4s ease;
+    }
+
+    /* Solutions Filter */
+    .sol-filters {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-pill {
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .filter-pill.active {
+      background: var(--nta-blue);
+      color: #fff;
+      border-color: var(--nta-blue);
+    }
+
+    .sol-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+      margin-bottom: 14px;
+      page-break-inside: avoid;
+    }
+
+    .sol-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .status-badge {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .sb-correct { background: #dcfce7; color: #166534; }
+    .sb-wrong { background: #fee2e2; color: #991b1b; }
+    .sb-unattempted { background: #f1f5f9; color: #475569; }
+
+    .sol-opt {
+      padding: 8px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border-light);
+      margin-bottom: 6px;
+      font-size: 14px;
+      display: flex;
+      gap: 8px;
+    }
+
+    .sol-opt.is-correct {
+      background: #f0fdf4;
+      border-color: #22c55e;
+      font-weight: 600;
+    }
+
+    .sol-opt.is-user-wrong {
+      background: #fef2f2;
+      border-color: #ef4444;
+    }
+
+    .ncert-box {
+      margin-top: 10px;
+      padding: 12px 14px;
+      background: #eff6ff;
+      border-left: 4px solid var(--nta-blue);
+      border-radius: 6px;
+      font-size: 13.5px;
+    }
+
+    /* Responsive Mobile Drawer */
+    @media (max-width: 900px) {
+      .cbt-layout { grid-template-columns: 1fr; }
+      .mobile-palette-btn { display: inline-flex; }
+      .close-drawer-btn { display: inline-flex; }
+
+      .cbt-sidebar {
+        position: fixed;
+        top: 0;
+        right: -350px;
+        width: 320px;
+        max-width: 88vw;
+        height: 100vh;
+        z-index: 70;
+        transition: right 0.25s ease;
+        box-shadow: -6px 0 24px rgba(0, 0, 0, 0.2);
+      }
+
+      .cbt-sidebar.open { right: 0; }
+      .drawer-backdrop.open { display: block; }
+      .q-scroll-area { padding: 16px; }
+    }
+
+    /* Print Styles */
+    @media print {
+      .nta-topbar, .no-print, .sol-filters { display: none !important; }
+      body { background: #fff; }
+      .result-wrap { margin: 0; padding: 0; max-width: 100%; }
+      .result-hero { background: #0b3d91 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .card, .sol-card { box-shadow: none; border-color: #94a3b8; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP HEADER -->
+  <header class="nta-topbar">
+    <div class="brand-left">
+      <div class="brand-badge">NTA CBT</div>
+      <div class="brand-titles">
+        <h1 id="hdrTitle">NTA NEET (UG) CBT Mock Test 1 (Set A)</h1>
+        <p id="hdrSubtitle">7-Chapter High-Yield Botany &amp; Cell Biology Guess Paper</p>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <span id="hdrModeBadge" class="mode-pill hidden">Exam Mode</span>
+      <div id="hdrTimer" class="timer-box hidden" title="Time Remaining">
+        <span>⏱</span><span id="timerText">50:00</span>
+      </div>
+      <button id="btnMobilePalette" class="btn btn-outline mobile-palette-btn hidden" type="button">Palette</button>
+    </div>
+  </header>
+
+  <!-- SCREEN 1: INSTRUCTIONS -->
+  <main id="screenInstructions" class="instructions-wrap">
+    <div class="card">
+      <div class="card-header">
+        <h2>General Instructions &amp; Paper Blueprint</h2>
+        <span class="tag-pill" id="instPaperTag">NEET (UG) Pattern</span>
+      </div>
+      <div class="card-body">
+        <div class="exam-meta-grid">
+          <div class="meta-tile">
+            <div class="meta-lbl">Total Questions</div>
+            <div class="meta-val" id="metaTotalQ">0</div>
+          </div>
+          <div class="meta-tile">
+            <div class="meta-lbl">Maximum Marks</div>
+            <div class="meta-val" id="metaMaxMarks">0</div>
+          </div>
+          <div class="meta-tile">
+            <div class="meta-lbl">Duration</div>
+            <div class="meta-val" id="metaDuration">0 Mins</div>
+          </div>
+          <div class="meta-tile">
+            <div class="meta-lbl">Marking Scheme</div>
+            <div class="meta-val">+4 / -1 / 0</div>
+          </div>
+        </div>
+
+        <h3 style="font-size:14px; color:var(--nta-blue-dark); margin-bottom:6px;">Chapter-Wise Question Distribution</h3>
+        <table class="inst-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Chapter / Topic</th>
+              <th>Questions</th>
+              <th>Max Marks</th>
+            </tr>
+          </thead>
+          <tbody id="instChapterBody"></tbody>
+        </table>
+
+        <h3 style="font-size:14px; color:var(--nta-blue-dark); margin-top:16px; margin-bottom:6px;">NTA Question Palette Symbols</h3>
+        <div class="legend-grid">
+          <div class="legend-item"><span class="nta-shape st-not-visited">1</span><span>You have <strong>not visited</strong> the question yet.</span></div>
+          <div class="legend-item"><span class="nta-shape st-not-answered">2</span><span>You have <strong>not answered</strong> the question.</span></div>
+          <div class="legend-item"><span class="nta-shape st-answered">3</span><span>You have <strong>answered</strong> the question.</span></div>
+          <div class="legend-item"><span class="nta-shape st-marked">4</span><span><strong>Marked for Review</strong> (not answered).</span></div>
+          <div class="legend-item"><span class="nta-shape st-answered-marked">5</span><span><strong>Answered &amp; Marked for Review</strong> (considered for evaluation).</span></div>
+        </div>
+
+        <ul class="inst-list">
+          <li>Each correct answer awards <strong>+4 marks</strong>; each incorrect response deducts <strong>-1 mark</strong>. Unattempted questions carry <strong>0 marks</strong>.</li>
+          <li>Questions marked as <strong>Answered</strong> or <strong>Answered &amp; Marked for Review</strong> are evaluated in the final score.</li>
+          <li>The countdown timer turns red under 5 minutes and automatically submits the paper at <code>00:00</code>.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h2>Test Mode &amp; Candidate Setup</h2>
+      </div>
+      <div class="card-body">
+        <div class="mode-grid">
+          <div class="mode-card active" id="modeCardExam" data-mode="exam">
+            <h3>Exam Mode (Strict NTA CBT)</h3>
+            <p>Authentic exam pressure. Solutions and NCERT explanations remain locked until you submit the test.</p>
+          </div>
+          <div class="mode-card" id="modeCardPractice" data-mode="practice">
+            <h3>Practice Mode (Instant NCERT Check)</h3>
+            <p>Check your answer and read the NCERT explanation immediately on each question while tracking time.</p>
+          </div>
+        </div>
+
+        <div class="candidate-row">
+          <label for="candidateNameInput" style="font-size:14px; font-weight:600;">Candidate Name:</label>
+          <input type="text" id="candidateNameInput" placeholder="Enter your name" />
+        </div>
+
+        <label class="decl-label">
+          <input type="checkbox" id="declCheckbox" />
+          <span>I have read and understood all instructions. I am ready to begin this NEET (UG) CBT Mock Test.</span>
+        </label>
+
+        <button id="btnStartExam" class="btn btn-primary" style="padding:11px 24px; font-size:15px;" disabled type="button">
+          I am ready to begin
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- SCREEN 2: CBT EXAM INTERFACE -->
+  <div id="screenExam" class="cbt-layout hidden">
+    <section class="cbt-main">
+      <div class="q-header">
+        <div class="q-header-left">
+          <span class="q-num-title" id="qNumberTitle">Question No. 1</span>
+          <span class="tag-pill" id="qChapterTag">Chapter</span>
+          <span class="type-pill" id="qTypeTag">MCQ</span>
+          <span class="marks-pill">+4 / -1</span>
+        </div>
+        <div class="q-controls-right">
+          <button class="font-btn" id="btnFontDec" type="button" title="Decrease font size">A-</button>
+          <button class="font-btn" id="btnFontInc" type="button" title="Increase font size">A+</button>
+        </div>
+      </div>
+
+      <div class="q-scroll-area">
+        <div class="q-stem" id="qStem"></div>
+        <div class="options-list" id="qOptions"></div>
+
+        <div id="practiceArea" class="practice-bar hidden">
+          <button id="btnCheckAnswer" class="btn btn-primary" type="button">Check Answer (NCERT)</button>
+          <div id="practiceFeedback" class="practice-feedback hidden"></div>
+        </div>
+      </div>
+
+      <div class="q-footer">
+        <div class="footer-group">
+          <button id="btnPrev" class="btn btn-outline" type="button">← Previous</button>
+          <button id="btnClear" class="btn btn-outline" type="button">Clear Response</button>
+          <button id="btnSaveMark" class="btn btn-warning" type="button">Save &amp; Mark for Review</button>
+          <button id="btnMarkNext" class="btn btn-purple" type="button">Mark for Review &amp; Next</button>
+        </div>
+        <div class="footer-group">
+          <button id="btnNext" class="btn btn-outline" type="button">Next →</button>
+          <button id="btnSaveNext" class="btn btn-success" type="button">Save &amp; Next</button>
+        </div>
+      </div>
+    </section>
+
+    <div id="drawerBackdrop" class="drawer-backdrop"></div>
+    <aside id="cbtSidebar" class="cbt-sidebar">
+      <div class="candidate-strip">
+        <div class="cand-info">
+          <div class="cand-avatar" id="candAvatar">N</div>
+          <div class="cand-name" id="candDisplayName">NEET Aspirant</div>
+        </div>
+        <button id="btnCloseDrawer" class="btn btn-outline close-drawer-btn" style="padding:4px 10px;" type="button">✕</button>
+      </div>
+
+      <div class="palette-stats">
+        <div class="p-stat"><span class="nta-shape st-answered" id="cntAnswered">0</span><span>Answered</span></div>
+        <div class="p-stat"><span class="nta-shape st-not-answered" id="cntNotAnswered">0</span><span>Not Answered</span></div>
+        <div class="p-stat"><span class="nta-shape st-not-visited" id="cntNotVisited">0</span><span>Not Visited</span></div>
+        <div class="p-stat"><span class="nta-shape st-marked" id="cntMarked">0</span><span>Marked</span></div>
+        <div class="p-stat p-stat-full"><span class="nta-shape st-answered-marked" id="cntAnsMarked">0</span><span>Answered &amp; Marked for Review</span></div>
+      </div>
+
+      <div class="palette-filter-row">
+        <select id="paletteChapterFilter"></select>
+      </div>
+
+      <div class="palette-grid-wrap">
+        <div class="palette-grid" id="paletteGrid"></div>
+      </div>
+
+      <div class="sidebar-footer">
+        <button id="btnOpenSubmitModal" class="btn btn-danger" style="width:100%; padding:11px;" type="button">Submit Test</button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- SUBMIT MODAL -->
+  <div id="submitModal" class="modal-overlay hidden">
+    <div class="modal-box">
+      <div class="modal-header">Exam Submission Summary</div>
+      <div class="modal-body">
+        <p style="font-size:14px; margin-bottom:12px;">Review your attempt summary before submitting. Both <strong>Answered</strong> and <strong>Answered &amp; Marked for Review</strong> responses will be evaluated.</p>
+        <table class="inst-table" style="margin-bottom:0;">
+          <tbody id="submitSummaryBody"></tbody>
+        </table>
+      </div>
+      <div class="modal-footer">
+        <button id="btnCancelSubmit" class="btn btn-outline" type="button">Resume Test</button>
+        <button id="btnConfirmSubmit" class="btn btn-danger" type="button">Yes, Submit Now</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCREEN 3: RESULT & NCERT ANALYTICS -->
+  <main id="screenResult" class="result-wrap hidden">
+    <div class="result-hero">
+      <div>
+        <div style="font-size:13px; text-transform:uppercase; letter-spacing:0.6px; color:#bfdbfe; font-weight:700;" id="resCandLabel">Scorecard</div>
+        <div class="score-big" id="resScoreBig">0 / 200</div>
+        <div class="score-sub" id="resScoreSub">Accuracy: 0% | Time Taken: 00:00</div>
+      </div>
+      <div class="no-print" style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button id="btnPrintReport" class="btn btn-outline" type="button">Print / Save Report</button>
+        <button id="btnRetakeExam" class="btn btn-warning" type="button">Retake Exam</button>
+      </div>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-card kpi-green">
+        <div class="kpi-val" id="kpiCorrect">0</div>
+        <div class="kpi-lbl">Correct (+4 each)</div>
+      </div>
+      <div class="kpi-card kpi-red">
+        <div class="kpi-val" id="kpiIncorrect">0</div>
+        <div class="kpi-lbl">Incorrect (-1 each)</div>
+      </div>
+      <div class="kpi-card kpi-gray">
+        <div class="kpi-val" id="kpiUnattempted">0</div>
+        <div class="kpi-lbl">Unattempted (0)</div>
+      </div>
+      <div class="kpi-card kpi-amber">
+        <div class="kpi-val" id="kpiAccuracy">0%</div>
+        <div class="kpi-lbl">Attempt Accuracy</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h2>Chapter-Wise Accuracy &amp; Score Breakdown</h2>
+      </div>
+      <div class="card-body" id="chapterAnalyticsBody"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h2>Detailed NCERT Solutions Review</h2>
+      </div>
+      <div class="card-body">
+        <div class="sol-filters no-print">
+          <div class="filter-pills" id="solStatusPills">
+            <button class="filter-pill active" data-filter="all" type="button">All</button>
+            <button class="filter-pill" data-filter="correct" type="button">Correct</button>
+            <button class="filter-pill" data-filter="incorrect" type="button">Incorrect</button>
+            <button class="filter-pill" data-filter="unattempted" type="button">Unattempted</button>
+          </div>
+          <select id="solChapterFilter" style="padding:7px 12px; border:1px solid var(--border); border-radius:6px; font-size:13px; font-weight:600;"></select>
+        </div>
+        <div id="solutionsList"></div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // === BEGIN_EXAM_DATA ===
+    const EXAM_CONFIG = {
+      title: "NTA NEET (UG) CBT Mock Test 1 (Set A)",
+      subtitle: "7-Chapter High-Yield Botany & Cell Biology Guess Paper",
+      durationMinutes: 50,
+      defaultCandidate: "NEET Aspirant"
+    };
+
+    const QUESTIONS = [
+      // 1. Biological Classification (Q1–Q8)
+      {
+        id: 1,
+        chapter: "Biological Classification",
+        type: "MCQ",
+        qHtml: "Which of the following combinations accurately represents the five main criteria used by R.H. Whittaker (1969) for his Five Kingdom Classification?",
+        options: [
+          "Cell structure, body organisation, mode of nutrition, reproduction, and phylogenetic relationships",
+          "Cell wall composition, habitat, mode of locomotion, reproduction, and evolutionary history",
+          "Body organisation, mode of locomotion, respiratory pigments, nutrition, and cell structure",
+          "Thallus organisation, vascular tissue, mode of nutrition, reproduction, and ecological role"
+        ],
+        correct: 0,
+        ncertRef: "NCERT Class 11, Ch. 2 (Table 2.1)",
+        explanation: "R.H. Whittaker (1969) proposed the Five Kingdom Classification (Monera, Protista, Fungi, Plantae, Animalia) based on five main criteria: cell structure, body organisation, mode of nutrition, reproduction, and phylogenetic relationships."
+      },
+      {
+        id: 2,
+        chapter: "Biological Classification",
+        type: "Match",
+        qHtml: "Match List-I (Prokaryotic groups) with List-II (Characteristic habitat / feature):<table class='match-table'><thead><tr><th>List-I</th><th>List-II</th></tr></thead><tbody><tr><td>A. Halophiles</td><td>I. Hot springs</td></tr><tr><td>B. Thermoacidophiles</td><td>II. Extreme salty areas</td></tr><tr><td>C. Methanogens</td><td>III. Marshy areas and gut of ruminant animals</td></tr><tr><td>D. Cyanobacteria (<i>Nostoc</i>)</td><td>IV. Specialised cells called heterocysts for N<sub>2</sub> fixation</td></tr></tbody></table>Choose the correct answer from the options given below:",
+        options: [
+          "A-II, B-I, C-III, D-IV",
+          "A-I, B-II, C-III, D-IV",
+          "A-II, B-III, C-I, D-IV",
+          "A-III, B-I, C-II, D-IV"
+        ],
+        correct: 0,
+        ncertRef: "NCERT Class 11, Ch. 2 (Kingdom Monera)",
+        explanation: "Halophiles live in extreme salty areas, thermoacidophiles in hot springs, methanogens in marshy areas and ruminant guts (producing biogas), and cyanobacteria like Nostoc and Anabaena fix atmospheric nitrogen in heterocysts."
+      },
+      {
+        id: 3,
+        chapter: "Biological Classification",
+        type: "Statement",
+        qHtml: "Read the following two statements carefully:<div class='stmt-box'><p><strong>Statement I:</strong> Diatoms are the chief 'producers' in the oceans and their cell walls are embedded with silica, making them indestructible and forming diatomaceous earth.</p><p><strong>Statement II:</strong> Dinoflagellates have stiff cellulosic plates on the outer surface of their cell wall, and rapid multiplication of red dinoflagellates like <i>Gonyaulax</i> causes red tides.</p></div>Choose the correct option:",
+        options: [
+          "Both Statement I and Statement II are correct",
+          "Both Statement I and Statement II are incorrect",
+          "Statement I is correct but Statement II is incorrect",
+          "Statement I is incorrect but Statement II is correct"
+        ],
+        correct: 0,
+        ncertRef: "NCERT Class 11, Ch. 2 (Kingdom Protista)",
+        explanation: "Both statements are direct NCERT facts. Diatoms (Chrysophytes) have silica-embedded overlapping shells forming diatomaceous earth; Dinoflagellates have stiff cellulosic plates and Gonyaulax causes toxic red tides."
+      },
+      {
+        id: 4,
+        chapter: "Biological Classification",
+        type: "MCQ",
+        qHtml: "What is the correct sequence of steps in the sexual cycle of Fungi, and in which two fungal classes is an intervening dikaryophase (n + n) characteristically observed?",
+        options: [
+          "Plasmogamy → Karyogamy → Meiosis in zygote; observed in Ascomycetes and Basidiomycetes",
+          "Karyogamy → Plasmogamy → Meiosis in zygote; observed in Phycomycetes and Ascomycetes",
+          "Plasmogamy → Meiosis → Karyogamy; observed in Basidiomycetes and Deuteromycetes",
+          "Meiosis → Plasmogamy → Karyogamy; observed in Phycomycetes and Basidiomycetes"
+        ],
+        correct: 0,
+        ncertRef: "NCERT Class 11, Ch. 2 (Kingdom Fungi)",
+        explanation: "The fungal sexual cycle involves Plasmogamy (fusion of protoplasms), Karyogamy (fusion of two nuclei), and Meiosis in the zygote producing haploid spores. In Ascomycetes and Basidiomycetes, an intervening dikaryotic stage (n + n) occurs before karyogamy."
+      },
+      {
+        id: 5,
+        chapter: "Biological Classification",
+        type: "Match",
+        qHtml: "Match List-I (Classes of Fungi) with List-II (Features and Examples):<table class='match-table'><thead><tr><th>List-I</th><th>List-II</th></tr></thead><tbody><tr><td>A. Phycomycetes</td><td>I. Imperfect fungi; only asexual/vegetative phases known (<i>Alternaria</i>, <i>Trichoderma</i>)</td></tr><tr><td>B. Ascomycetes</td><td>II. Aseptate and coenocytic mycelium (<i>Rhizopus</i>, <i>Albugo</i>)</td></tr><tr><td>C. Basidiomycetes</td><td>III. Endogenous ascospores in asci (<i>Aspergillus</i>, <i>Neurospora</i>)</td></tr><tr><td>D. Deuteromycetes</td><td>IV. Exogenous basidiospores on basidium (<i>Agaricus</i>, <i>Puccinia</i>)</td></tr></tbody></table>Choose the correct match:",
+        options: [
+          "A-II, B-III, C-IV, D-I",
+          "A-III, B-II, C-IV, D-I",
+          "A-II, B-IV, C-III, D-I",
+          "A-I, B-III, C-IV, D-II"
+        ],
+        correct: 0,
+        ncertRef: "NCERT Class 11, Ch. 2 (Kingdom Fungi)",
+        explanation: "Phycomycetes have aseptate coenocytic mycelium (Rhizopus); Ascomycetes produce endogenous ascospores (Aspergillus, Neurospora); Basidiomycetes produce exogenous basidiospores (Agaricus, Puccinia); Deuteromycetes are imperfect fungi (Alternaria, Trichoderma)."
+      },
+      {
+        id: 6,
+        chapter: "Biological Classification",
+        type: "Assertion-Reason",
+        qHtml: "Given below are two statements labelled as Assertion (A) and Reason (R):<div class='ar-box'><p><strong>Assertion (A):</strong> Lichens are considered very good pollution indicators.</p><p><strong>Reason (R):</strong> Lichens are symbiotic associations between phycobiont (algae) and mycobiont (fungi) and they do not grow in polluted areas.</p></div>Select the correct option:",
+        options: [
+          "Both (A) and (R) are true and (R) is the correct explanation of (A)",
+          "Both (A) and (R) are true but (R) is NOT the correct explanation of (A)",
+          "(A) is true but (R) is false",
+          "(A) is false but (R) is true"
+        ],
+        correct: 0,
+        ncertRef: "NCERT Class 11, Ch. 2 (Lichens)",
+        explanation: "Lichens are mutually useful symbiotic associations of algae (phycobiont) and fungi (mycobiont). Because they are extremely sensitive to pollution (especially SO2) and do not grow in polluted areas, they serve as very good pollution indicators."
+      },
+      {
+        id: 7,
+        chapter: "Biological Classification",
+        type: "MCQ",
+        qHtml: "Viroids, discovered by T.O. Diener in 1971 as the causative agent of potato spindle tuber disease, are characterised by having:",
+        options: [
+          "Free RNA of low molecular weight lacking a protein coat",
+          "Free DNA of high molecular weight enclosed in a protein capsid",
+          "Abnormally folded infectious proteins without nucleic acid",
+          "Double-stranded RNA of high molecular weight with a lipid envelope"
+        ],
+        correct: 0,
+        ncertRef: "NCERT Class 11, Ch. 2 (Viroids)",
+        explanation: "T.O. Diener (1971) discovered viroids as infectious agents smaller than viruses causing potato spindle tuber disease. They consist of free RNA of low molecular weight and lack the protein coat found in viruses."
+      },
+      {
+        id: 8,
+        chapter: "Biological Classification",
+        type: "Statement",
+        qHtml: "Read the following two statements:<div class='stmt-box'><p><strong>Statement I:</strong> Viruses are obligate parasites, and W.M. Stanley (1935) showed that viruses could be crystallised and crystals consist largely of proteins.</p><p><strong>Statement II:</strong> Prions are agents consisting of abnormally folded protein that cause bovine spongiform encephalopathy (BSE / mad cow disease) in cattle and its analogous variant Cr–Jacob disease (CJD) in humans.</p></div>Choose the correct answer:",
+        options: [
+          "Both Statement I and Statement II are correct",
+          "Both Statement I and Statement II are incorrect",
+          "Statement I is correct but Statement II is incorrect",
+          "Statement I is incorrect but Statement II is correct"
+        ],
+        correct: 0,
+        ncertRef: "NCERT Class 11, Ch. 2 (Viruses & Prions)",
+        explanation: "Both statements are verbatim NCERT concepts. W.M. Stanley crystallised TMV showing crystals consist largely of proteins, and prions are abnormally folded proteins causing BSE in cattle and CJD in humans."
+      },
+
+      // 2. Morphology of Flowering Plants (Q9–Q15)
+      {
+        id: 9,
+        chapter: "Morphology of Flowering Plants",
+        type: "MCQ",
+        qHtml: "What is the correct sequence of regions of a typical root tip when moving from the apex upwards?",
+        options: [
+          "Root cap → Region of meristematic activity → Region of elongation → Region of maturation (with root hairs)",
+          "Root cap → Region of elongation → Region of meristematic activity → Region of maturation",
+          "Region of meristematic activity → Root cap → Region of maturation → Region of elongation",
+          "Root cap → Region of maturation → Region of elongation → Region of meristematic activity"
+        ],
+        correct: 0,
+        ncertRef: "NCERT Class 11, Ch. 5 (Regions of the Root)",
+        explanation: "Moving from the root apex upwards, the root consists of: Root cap → Region of meristematic activity → Region of elongation (responsible for growth in length) → Region of maturation (where epidermal cells form root hairs)."
+      },
+      {
+        id: 10,
+        chapter: "Morphology of Flowering Plants",
+        type: "Statement",
+        qHtml: "Read the following two statements regarding leaves:<div class='stmt-box'><p><strong>Statement I:</strong> In a pinnately compound leaf (e.g., <i>Neem</i>), a number of leaflets are present on a common axis called the rachis, whereas in a palmately compound leaf (e.g., silk cotton), the leaflets are attached at a common point at the tip of the petiole.</p><p><strong>Statement II:</strong> A bud is present in the axil of the petiole in both simple and compound leaves, but not in the axil of leaflets of the compound leaf.</p></div>Choose the correct option:",
+        options: [
+          "Both Statement I and Statement II are correct",
+          "Both Statement I and Statement II are incorrect",
+          "Statement I is correct but Statement II is incorrect",
+          "Statement I is incorrect but Statement II is correct"
+        ],
+        correct: 0,
+        ncertRef: "NCERT Class 11, Ch. 5 (Types of Leaves)",
+        explanation: "Both statements are exact NCERT descriptions. Pinnately compound leaves (Neem) have leaflets along the rachis; palmately compound leaves (silk cotton) have leaflets at the tip of the petiole; axillary buds occur only in the axil of the petiole."
+      },
+      {
+        id: 11,
+        chapter: "Morphology of Flowering Plants",
+        type: "Match",
+        qHtml: "Match List-I (Floral Symmetry / Ovary Position) with List-II (NCERT Examples):<table class='match-table'><thead><tr><th>List-I</th><th>List-II</th></tr></thead><tbody><tr><td>A. Actinomorphic (radial symmetry)</td><td>I. <i>Canna</i></td></tr><tr><td>B. Zygomorphic (bilateral symmetry)</td><td>II. Plum, rose, peach</td></tr><tr><td>C. Asymmetric (irregular)</td><td>III. Mustard, <i>Datura</i>, chilli</td></tr><tr><td>D. Perigynous (half-inferior ovary)</td><td>IV. Pea, gulmohur, bean, <i>Cassia</i></td></tr></tbody></table>Choose the correct match:",
+        options: [
+          "A-III, B-IV, C-I, D-II",
+          "A-IV, B-III, C-I, D-II",
+          "A-III, B-I, C-IV, D-II",
+          "A-II, B-IV, C-I, D-III"
+        ],
+        correct: 0,
+        ncertRef: "NCERT Class 11, Ch. 5 (The Flower)",
+        explanation: "Actinomorphic: mustard, Datura, chilli; Zygomorphic: pea, gulmohur, bean, Cassia; Asymmetric: Canna; Perigynous (half-inferior ovary): plum, rose, peach."
+      },
+      {
+        id: 12,
+        chapter: "Morphology of Flowering Plants",
+        type: "Match",
+        qHtml: "Match List-I (Types of Aestivation) with List-II (Examples):<table class='match-table'><thead><tr><th>List-I</th><th>List-II</th></tr></thead><tbody><tr><td>A. Valvate</td><td>I. Pea and bean</td></tr><tr><td>B. Twisted</td><td>II. <i>Cassia</i> and gulmohur</td></tr><tr><td>C. Imbricate</td><td>III. China rose, lady's finger, and cotton</td></tr><tr><td>D. Vexillary</td><td>IV. <i>Calotropis</i></td></tr></tbody></table>Choose the correct option:",
+        options: [
+          "A-IV, B-III, C-II, D-I",
+          "A-IV, B-II, C-III, D-I",
+          "A-III, B-IV, C-II, D-I",
+          "A-I, B-III, C-II, D-IV"
+        ],
+        correct: 0,
+        ncertRef: "NCERT Class 11, Ch. 5 (Aestivation)",
+        explanation: "Valvate aestivation is seen in Calotropis; Twisted in china rose, lady's finger, and cotton; Imbricate in Cassia and gulmohur; Vexillary (papilionaceous) in pea and bean."
+      },
+      {
+        id: 13,
+        chapter: "Morphology of Flowering Plants",
+        type: "Match",
+        qHtml: "Match List-I (Types of Placentation) with List-II (Examples):<table class='match-table'><thead><tr><th>List-I</th><th>List-II</th></tr></thead><tbody><tr><td>A. Marginal</td><td>I. Sunflower and marigold</td></tr><tr><td>B. Axile</td><td>II. <i>Dianthus</i> and Primrose</td></tr><tr><td>C. Parietal (with false septum/replum)</td><td>III. Mustard and <i>Argemone</i></td></tr><tr><td>D. Free central</td><td>IV. China rose, tomato, and lemon</td></tr><tr><td>E. Basal</td><td>V. Pea</td></tr></tbody></table>Choose the correct option:",
+        options: [
+          "A-V, B-IV, C-III, D-II, E-I",
+          "A-V, B-III, C-IV, D-II, E-I",
+          "A-IV, B-V, C-III, D-II, E-I",
+          "A-V, B-IV, C-II, D-III, E-I"
+        ],
+        correct: 0,
+        ncertRef: "NCERT Class 11, Ch. 5 (Placentation)",
+        explanation: "Marginal: Pea; Axile: China rose, tomato, lemon; Parietal: Mustard and Argemone (ovary becomes two-chambered due to false septum/replum); Free central: Dianthus and Primrose; Basal: Sunflower and marigold."
+      },
+      {
+        id: 14,
+        chapter: "Morphology of Flowering Plants",
+        type: "MCQ",
+        qHtml: "Which of the following floral formulas and key traits accurately represents Family Brassicaceae (Cruciferae)?",
+        options: [
+          "⊕ ⚥ K<sub>2+2</sub> C<sub>4</sub> A<sub>2+4</sub> <u>G</u><sub>(2)</sub> — cruciform corolla, tetradynamous stamens, superior ovary with replum",
+          "% ⚥ K<sub>(5)</sub> C<sub>1+2+(2)</sub> A<sub>(9)+1</sub> <u>G</u><sub>1</sub> — vexillary corolla, diadelphous stamens, marginal placentation",
+          "⊕ ⚥ K<sub>(5)</sub> C<sub>(5)</sub> A<sub>5</sub> <u>G</u><sub>(2)</sub> — epipetalous stamens, oblique ovary, swollen placenta",
+          "⊕ ⚥ P<sub>(3+3)</sub> A<sub>3+3</sub> <u>G</u><sub>(3)</sub> — epiphyllous stamens, tricarpellary syncarpous ovary"
+        ],
+        correct: 0,
+        ncertRef: "NCERT Class 11, Ch. 5 (Fig. 5.20 & NMC Syllabus)",
+        explanation: "Brassicaceae (Cruciferae, e.g., mustard) is actinomorphic, bisexual, with K2+2, 4 cruciform petals (C4), 6 tetradynamous stamens (A2+4), and bicarpellary syncarpous superior ovary with parietal placentation and false septum (replum)."
+      },
+      {
+        id: 15,
+        chapter: "Morphology of Flowering Plants",
+        type: "MCQ",
+        qHtml: "Persistent calyx, epipetalous stamens, bicarpellary obliquely placed syncarpous superior ovary with swollen placenta bearing many ovules, and berry or capsule fruit are diagnostic features of:",
+        options: [
+          "Solanaceae",
+          "Fabaceae",
+          "Brassicaceae",
+          "Liliaceae"
+        ],
+        correct: 0,
+        ncertRef: "NCERT Class 11, Ch. 5 (Family Solanaceae)",
+        explanation: "These are the hallmark diagnostic features of Family Solanaceae (potato family), which includes tomato, brinjal, potato, chilli, belladonna, ashwagandha, tobacco, and Petunia."
+      },
+
+      // 3. Anatomy of Flowering Plants (Q16–Q22 — STRICTLY NO Secondary Growth)
+      {
+        id: 16,
+        chapter: "Anatomy of Flowering Plants",
+        type: "Statement",
+        qHtml: "Read the following two statements regarding the stomatal apparatus:<div class='stmt-box'><p><strong>Statement I:</strong> In dicots, guard cells are bean-shaped, whereas in grasses (monocots), the guard cells are dumb-bell shaped.</p><p><strong>Statement II:</strong> The outer walls of guard cells (away from the stomatal pore) are thin and the inner walls (towards the stomatal pore) are highly thickened; guard cells also possess chloroplasts.</p></div>Choose the correct option:",
+        options: [
+          "Both Statement I and Statement II are correct",
+          "Both Statement I and Statement II are incorrect",
+          "Statement I is correct but Statement II is incorrect",
+          "Statement I is incorrect but Statement II is correct"
+        ],
+        correct: 0,
+        ncertRef: "NCERT Class 11, Ch. 6 (Epidermal Tissue System)",
+        explanation: "Both statements are direct NCERT lines. Guard cells are bean-shaped in dicots and dumb-bell shaped in grasses; their inner walls are thick, outer walls are thin, and they contain chloroplasts to regulate stomatal opening and closing."
+      },
+      {
+        id: 17,
+        chapter: "Anatomy of Flowering Plants",
+        type: "Match",
+        qHtml: "Match List-I (Vascular Bundle / Xylem Arrangement) with List-II (Occurrence):<table class='match-table'><thead><tr><th>List-I</th><th>List-II</th></tr></thead><tbody><tr><td>A. Radial vascular bundles</td><td>I. Monocot stem (cambium absent)</td></tr><tr><td>B. Conjoint open vascular bundles</td><td>II. Roots (xylem &amp; phloem on alternate radii)</td></tr><tr><td>C. Conjoint closed vascular bundles</td><td>III. Stems (protoxylem towards centre/pith)</td></tr><tr><td>D. Endarch primary xylem</td><td>IV. Dicot stem (cambium present between xylem &amp; phloem)</td></tr></tbody></table>Choose the correct match:",
+        options: [
+          "A-II, B-IV, C-I, D-III",
+          "A-II, B-I, C-IV, D-III",
+          "A-IV, B-II, C-I, D-III",
+          "A-II, B-IV, C-III, D-I"
+        ],
+        correct: 0,
+        ncertRef: "NCERT Class 11, Ch. 6 (Vascular Tissue System)",
+        explanation: "Roots have radial vascular bundles and exarch xylem. Dicot stems have conjoint open vascular bundles (cambium present), monocot stems have conjoint closed vascular bundles (cambium absent), and stems show endarch primary xylem."
+      },
+      {
+        id: 18,
+        chapter: "Anatomy of Flowering Plants",
+        type: "Assertion-Reason",
+        qHtml: "Given below are two statements labelled as Assertion (A) and Reason (R):<div class='ar-box'><p><strong>Assertion (A):</strong> The endodermis of a dicot root regulates the apoplastic entry of water and minerals into the stele.</p><p><strong>Reason (R):</strong> The tangential as well as radial walls of endodermal cells have a deposition of water-impermeable, waxy material suberin in the form of Casparian strips.</p></div>Choose the correct option:",
+        options: [
+          "Both (A) and (R) are true and (R) is the correct explanation of (A)",
+          "Both (A) and (R) are true but (R) is NOT the correct explanation of (A)",
+          "(A) is true but (R) is false",
+          "(A) is false but (R) is true"
+        ],
+        correct: 0,
+        ncertRef: "NCERT Class 11, Ch. 6 (Dicotyledonous Root)",
+        explanation: "The suberin-rich Casparian strips on the tangential and radial walls of endodermal cells make them impermeable to water, forcing water to cross cell membranes and thereby regulating entry into the stele."
+      },
+      {
+        id: 19,
+        chapter: "Anatomy of Flowering Plants",
+        type: "MCQ",
+        qHtml: "Which of the following correctly differentiates a MONOCOT ROOT from a DICOT ROOT?",
+        options: [
+          "Monocot root has polyarch xylem bundles (usually more than six) and a large, well-developed pith, whereas dicot root has 2–4 xylem patches and a small or inconspicuous pith",
+          "Monocot root has 2–4 xylem patches and a small pith, whereas dicot root has polyarch xylem bundles and a large pith",
+          "Monocot root lacks endodermis and pericycle, whereas dicot root possesses both",
+          "Monocot root has conjoint closed vascular bundles, whereas dicot root has radial vascular bundles"
+        ],
+        correct: 0,
+        ncertRef: "NCERT Class 11, Ch. 6 (Monocotyledonous Root)",
+        explanation: "Compared to dicot roots (2–4 xylem/phloem patches, small/inconspicuous pith), monocot roots usually have more than six (polyarch) xylem bundles and a large, well-developed pith."
+      },
+      {
+        id: 20,
+        chapter: "Anatomy of Flowering Plants",
+        type: "Statement",
+        qHtml: "Read the following two statements regarding Dicotyledonous Stem anatomy:<div class='stmt-box'><p><strong>Statement I:</strong> The hypodermis consists of a few layers of collenchymatous cells providing mechanical strength to the young stem, and the innermost layer of the cortex (endodermis) is rich in starch grains (starch sheath).</p><p><strong>Statement II:</strong> Pericycle is present on the inner side of the endodermis and above the phloem in the form of semi-lunar patches of sclerenchyma, and conjoint open vascular bundles are arranged in a ring.</p></div>Choose the correct option:",
+        options: [
+          "Both Statement I and Statement II are correct",
+          "Both Statement I and Statement II are incorrect",
+          "Statement I is correct but Statement II is incorrect",
+          "Statement I is incorrect but Statement II is correct"
+        ],
+        correct: 0,
+        ncertRef: "NCERT Class 11, Ch. 6 (Dicotyledonous Stem)",
+        explanation: "Both statements accurately describe dicot stem anatomy per NCERT: collenchymatous hypodermis, starch sheath endodermis, semi-lunar sclerenchymatous pericycle patches, and ring arrangement of conjoint open endarch vascular bundles."
+      },
+      {
+        id: 21,
+        chapter: "Anatomy of Flowering Plants",
+        type: "MCQ",
+        qHtml: "Which set of anatomical features is characteristic of a MONOCOTYLEDONOUS STEM?",
+        options: [
+          "Sclerenchymatous hypodermis, scattered conjoint closed vascular bundles with sclerenchymatous bundle sheath, absence of phloem parenchyma, and presence of water-containing cavities",
+          "Collenchymatous hypodermis, ring-arranged conjoint open vascular bundles, starch sheath, and abundant phloem parenchyma",
+          "Parenchymatous hypodermis, radial vascular bundles, well-developed pith, and Casparian strips",
+          "Sclerenchymatous hypodermis, ring-arranged vascular bundles, and presence of vascular cambium"
+        ],
+        correct: 0,
+        ncertRef: "NCERT Class 11, Ch. 6 (Monocotyledonous Stem)",
+        explanation: "Monocot stems have a sclerenchymatous hypodermis, large parenchymatous ground tissue, numerous scattered conjoint closed vascular bundles surrounded by a sclerenchymatous bundle sheath, no phloem parenchyma, and water-containing cavities within vascular bundles."
+      },
+      {
+        id: 22,
+        chapter: "Anatomy of Flowering Plants",
+        type: "MCQ",
+        qHtml: "Which of the following statements accurately distinguishes a dorsiventral (dicot) leaf from an isobilateral (monocot) leaf?",
+        options: [
+          "Dorsiventral leaf has mesophyll differentiated into palisade and spongy parenchyma, whereas grasses (isobilateral leaf) have undifferentiated mesophyll and bulliform cells on the adaxial epidermis that cause leaf curling during water stress",
+          "Dorsiventral leaf has bulliform cells on the abaxial epidermis, whereas isobilateral leaf has palisade parenchyma",
+          "Isobilateral leaf has stomata exclusively on the abaxial surface, whereas dorsiventral leaf has equal stomata on both surfaces",
+          "Dorsiventral leaf has parallel venation with nearly similar-sized vascular bundles, whereas isobilateral leaf has reticulate venation"
+        ],
+        correct: 0,
+        ncertRef: "NCERT Class 11, Ch. 6 (Dicot & Monocot Leaf)",
+        explanation: "In dorsiventral (dicot) leaves, mesophyll is differentiated into palisade and spongy parenchyma. In grasses (isobilateral monocot leaves), mesophyll is undifferentiated and certain adaxial epidermal cells modify into large, empty, colourless bulliform cells that become flaccid during water stress, making leaves curl inwards to minimise water loss."
+      },
+
+      // 4. Cell: The Unit of Life (Q23–Q29)
+      {
+        id: 23,
+        chapter: "Cell: The Unit of Life",
+        type: "MCQ",
+        qHtml: "Who modified the hypothesis of Schleiden and Schwann in 1855 to give the cell theory a final shape by explaining that cells divide and new cells are formed from pre-existing cells (<i>Omnis cellula-e cellula</i>)?",
+        options: [
+          "Rudolf Virchow",
+          "Anton Von Leeuwenhoek",
+          "Robert Brown",
+          "George Palade"
+        ],
+        correct: 0,
+        ncertRef: "NCERT Class 11, Ch. 8 (Cell Theory)",
+        explanation: "Rudolf Virchow (1855) first explained that cells divided and new cells are formed from pre-existing cells (Omnis cellula-e cellula), modifying the cell theory of Schleiden (1838) and Schwann (1839)."
+      },
+      {
+        id: 24,
+        chapter: "Cell: The Unit of Life",
+        type: "Match",
+        qHtml: "Match List-I (Prokaryotic Cell Structures) with List-II (Function / Description):<table class='match-table'><thead><tr><th>List-I</th><th>List-II</th></tr></thead><tbody><tr><td>A. Mesosome</td><td>I. Reserve material (phosphate, cyanophycean, glycogen granules) lying free in cytoplasm without membrane</td></tr><tr><td>B. Chromatophores</td><td>II. Several ribosomes attached to a single mRNA translating it into proteins</td></tr><tr><td>C. Polysome</td><td>III. Pigment-containing membranous extensions into cytoplasm in cyanobacteria</td></tr><tr><td>D. Inclusion bodies</td><td>IV. Plasma membrane infoldings aiding cell wall formation, DNA replication, and respiration</td></tr></tbody></table>Choose the correct match:",
+        options: [
+          "A-IV, B-III, C-II, D-I",
+          "A-III, B-IV, C-II, D-I",
+          "A-IV, B-II, C-III, D-I",
+          "A-I, B-III, C-II, D-IV"
+        ],
+        correct: 0,
+        ncertRef: "NCERT Class 11, Ch. 8 (Prokaryotic Cells)",
+        explanation: "Mesosomes help in cell wall formation, DNA replication, and respiration; chromatophores are pigment-containing membranous extensions in cyanobacteria; polysomes are multiple ribosomes on a single mRNA; inclusion bodies are non-membrane-bound reserve granules."
+      },
+      {
+        id: 25,
+        chapter: "Cell: The Unit of Life",
+        type: "Statement",
+        qHtml: "Read the following two statements regarding the Plasma Membrane:<div class='stmt-box'><p><strong>Statement I:</strong> According to the fluid mosaic model proposed by Singer and Nicolson (1972), the quasi-fluid nature of lipid enables lateral movement of proteins within the overall bilayer.</p><p><strong>Statement II:</strong> A few ions or molecules are transported across the membrane against their concentration gradient (from lower to higher concentration) via energy-dependent active transport, e.g., Na<sup>+</sup>/K<sup>+</sup> pump.</p></div>Choose the correct option:",
+        options: [
+          "Both Statement I and Statement II are correct",
+          "Both Statement I and Statement II are incorrect",
+          "Statement I is correct but Statement II is incorrect",
+          "Statement I is incorrect but Statement II is correct"
+        ],
+        correct: 0,
+        ncertRef: "NCERT Class 11, Ch. 8 (Cell Membrane)",
+        explanation: "Both statements are direct NCERT lines. Singer & Nicolson's fluid mosaic model explains lateral protein movement due to quasi-fluid lipids, and active transport (like the Na+/K+ pump) moves ions against the concentration gradient utilising ATP."
+      },
+      {
+        id: 26,
+        chapter: "Cell: The Unit of Life",
+        type: "MCQ",
+        qHtml: "Which of the following organelles are included in the endomembrane system because their functions are coordinated, and which are excluded?",
+        options: [
+          "Included: ER, Golgi apparatus, lysosomes, vacuoles; Excluded: mitochondria, chloroplasts, peroxisomes",
+          "Included: ER, Golgi apparatus, mitochondria, vacuoles; Excluded: lysosomes, chloroplasts, peroxisomes",
+          "Included: ER, ribosomes, lysosomes, peroxisomes; Excluded: Golgi apparatus, mitochondria, vacuoles",
+          "Included: Golgi apparatus, lysosomes, chloroplasts, vacuoles; Excluded: ER, mitochondria, peroxisomes"
+        ],
+        correct: 0,
+        ncertRef: "NCERT Class 11, Ch. 8 (The Endomembrane System)",
+        explanation: "The endomembrane system includes endoplasmic reticulum (ER), Golgi complex, lysosomes, and vacuoles. Since the functions of mitochondria, chloroplast, and peroxisomes are not coordinated with these components, they are not part of the endomembrane system."
+      },
+      {
+        id: 27,
+        chapter: "Cell: The Unit of Life",
+        type: "Assertion-Reason",
+        qHtml: "Given below are two statements labelled as Assertion (A) and Reason (R):<div class='ar-box'><p><strong>Assertion (A):</strong> Mitochondria and chloroplasts are considered semi-autonomous cell organelles.</p><p><strong>Reason (R):</strong> Both possess their own circular double-stranded DNA, RNA molecules, and 70S ribosomes, and divide by fission.</p></div>Choose the correct option:",
+        options: [
+          "Both (A) and (R) are true and (R) is the correct explanation of (A)",
+          "Both (A) and (R) are true but (R) is NOT the correct explanation of (A)",
+          "(A) is true but (R) is false",
+          "(A) is false but (R) is true"
+        ],
+        correct: 0,
+        ncertRef: "NCERT Class 11, Ch. 8 (Mitochondria & Plastids)",
+        explanation: "Both mitochondrial matrix and chloroplast stroma contain circular dsDNA, RNA, and 70S ribosomes, enabling them to synthesise some of their own proteins and replicate by fission."
+      },
+      {
+        id: 28,
+        chapter: "Cell: The Unit of Life",
+        type: "MCQ",
+        qHtml: "Which of the following correctly compares the microtubular organisation of the axoneme of eukaryotic cilia/flagella with that of a centriole?",
+        options: [
+          "Axoneme has a 9 + 2 arrangement (nine peripheral doublets + a pair of central microtubules), whereas a centriole has a 9 + 0 cartwheel organisation (nine evenly spaced peripheral triplets of tubulin)",
+          "Axoneme has a 9 + 0 arrangement of triplets, whereas a centriole has a 9 + 2 arrangement of doublets",
+          "Both axoneme and centriole have a 9 + 2 arrangement of peripheral triplets",
+          "Axoneme has a 9 + 2 arrangement of singlets, whereas a centriole has a 9 + 0 arrangement of doublets"
+        ],
+        correct: 0,
+        ncertRef: "NCERT Class 11, Ch. 8 (Cilia, Flagella & Centrosome)",
+        explanation: "The axoneme of cilia and flagella shows a 9 + 2 array (9 peripheral doublets + 2 central microtubules), whereas each centriole has a cartwheel-like 9 + 0 organisation made of nine evenly spaced peripheral fibrils of tubulin protein, each being a triplet."
+      },
+      {
+        id: 29,
+        chapter: "Cell: The Unit of Life",
+        type: "Match",
+        qHtml: "Match List-I (Types of Chromosomes based on Centromere position) with List-II (Description):<table class='match-table'><thead><tr><th>List-I</th><th>List-II</th></tr></thead><tbody><tr><td>A. Metacentric</td><td>I. Terminal centromere</td></tr><tr><td>B. Sub-metacentric</td><td>II. Centromere close to its end forming one extremely short and one very long arm</td></tr><tr><td>C. Acrocentric</td><td>III. Centromere slightly away from middle forming one shorter and one longer arm</td></tr><tr><td>D. Telocentric</td><td>IV. Middle centromere forming two equal arms</td></tr></tbody></table>Also note that a few chromosomes have non-staining secondary constrictions at a constant location forming a small fragment called a <i>satellite</i>. Choose the correct match:",
+        options: [
+          "A-IV, B-III, C-II, D-I",
+          "A-IV, B-II, C-III, D-I",
+          "A-III, B-IV, C-II, D-I",
+          "A-I, B-III, C-II, D-IV"
+        ],
+        correct: 0,
+        ncertRef: "NCERT Class 11, Ch. 8 (Nucleus — Fig. 8.13)",
+        explanation: "Metacentric (middle centromere, equal arms), Sub-metacentric (slightly away from middle), Acrocentric (close to end), and Telocentric (terminal centromere)."
+      },
+
+      // 5. Cell Cycle and Cell Division (Q30–Q36)
+      {
+        id: 30,
+        chapter: "Cell Cycle and Cell Division",
+        type: "MCQ",
+        qHtml: "If a diploid animal cell has 2n chromosomes and 2C DNA content in the G<sub>1</sub> phase, what will be its chromosome number, DNA content, and centriole status at the end of the S (Synthesis) phase?",
+        options: [
+          "2n chromosomes, 4C DNA, and centriole duplicates in the cytoplasm",
+          "4n chromosomes, 4C DNA, and centriole duplicates in the nucleus",
+          "2n chromosomes, 2C DNA, and centriole does not duplicate",
+          "4n chromosomes, 2C DNA, and centriole duplicates in the cytoplasm"
+        ],
+        correct: 0,
+        ncertRef: "NCERT Class 11, Ch. 10 (Interphase — S Phase)",
+        explanation: "During S phase, DNA replication doubles the DNA content from 2C to 4C, while the chromosome number remains unchanged (2n). In animal cells, DNA replicates in the nucleus and the centriole duplicates in the cytoplasm."
+      },
+      {
+        id: 31,
+        chapter: "Cell Cycle and Cell Division",
+        type: "Statement",
+        qHtml: "Read the following two statements regarding the Quiescent stage (G<sub>0</sub>):<div class='stmt-box'><p><strong>Statement I:</strong> Cells that do not divide further exit the G<sub>1</sub> phase to enter an inactive stage called the quiescent stage (G<sub>0</sub>) of the cell cycle.</p><p><strong>Statement II:</strong> Cells in the G<sub>0</sub> stage remain metabolically active but no longer proliferate unless called on to do so depending on the requirement of the organism.</p></div>Choose the correct option:",
+        options: [
+          "Both Statement I and Statement II are correct",
+          "Both Statement I and Statement II are incorrect",
+          "Statement I is correct but Statement II is incorrect",
+          "Statement I is incorrect but Statement II is correct"
+        ],
+        correct: 0,
+        ncertRef: "NCERT Class 11, Ch. 10 (Cell Cycle — G0 Phase)",
+        explanation: "Both statements are verbatim NCERT lines. Heart cells in adult animals and other non-dividing cells exit G1 into G0 where they remain metabolically active without proliferating unless signalled."
+      },
+      {
+        id: 32,
+        chapter: "Cell Cycle and Cell Division",
+        type: "Match",
+        qHtml: "Match List-I (Phases of Mitosis) with List-II (Key Cytological Events):<table class='match-table'><thead><tr><th>List-I</th><th>List-II</th></tr></thead><tbody><tr><td>A. Prophase</td><td>I. Nuclear envelope develops around chromosome clusters at each pole; nucleolus, Golgi, and ER reform</td></tr><tr><td>B. Metaphase</td><td>II. Centromeres split and sister chromatids separate and move to opposite poles</td></tr><tr><td>C. Anaphase</td><td>III. Chromosomes align at the metaphase plate; best stage to study chromosome morphology</td></tr><tr><td>D. Telophase</td><td>IV. Initiation of condensation of chromosomal material and assembly of mitotic spindle</td></tr></tbody></table>Choose the correct match:",
+        options: [
+          "A-IV, B-III, C-II, D-I",
+          "A-III, B-IV, C-II, D-I",
+          "A-IV, B-II, C-III, D-I",
+          "A-I, B-III, C-II, D-IV"
+        ],
+        correct: 0,
+        ncertRef: "NCERT Class 11, Ch. 10 (M Phase — Mitosis)",
+        explanation: "Prophase: chromosomal condensation & spindle assembly; Metaphase: equatorial alignment & best stage to study morphology; Anaphase: centromere splitting & chromatid movement; Telophase: nuclear envelope & organelle reformation."
+      },
+      {
+        id: 33,
+        chapter: "Cell Cycle and Cell Division",
+        type: "MCQ",
+        qHtml: "How does cytokinesis in a plant cell differ from cytokinesis in an animal cell?",
+        options: [
+          "In plant cells, wall formation starts in the centre and grows outward (centrifugally) via a cell-plate representing the middle lamella, whereas in animal cells a cleavage furrow deepens inward (centripetally)",
+          "In plant cells, a cleavage furrow grows centripetally, whereas in animal cells a cell-plate grows centrifugally",
+          "Both plant and animal cells divide by cell-plate formation growing centrifugally",
+          "Plant cells lack cytokinesis altogether, whereas animal cells divide by binary fission"
+        ],
+        correct: 0,
+        ncertRef: "NCERT Class 11, Ch. 10 (Cytokinesis)",
+        explanation: "Plant cells are enclosed by a relatively inextensible cell wall, so cytokinesis occurs by formation of a cell-plate (precursor representing middle lamella) starting at the centre and growing outward (centrifugally), unlike the centripetal cleavage furrow in animal cells."
+      },
+      {
+        id: 34,
+        chapter: "Cell Cycle and Cell Division",
+        type: "Match",
+        qHtml: "Match List-I (Substages of Prophase I) with List-II (Characteristic Event):<table class='match-table'><thead><tr><th>List-I</th><th>List-II</th></tr></thead><tbody><tr><td>A. Zygotene</td><td>I. Terminalisation of chiasmata</td></tr><tr><td>B. Pachytene</td><td>II. Dissolution of synaptonemal complex and visibility of X-shaped chiasmata</td></tr><tr><td>C. Diplotene</td><td>III. Crossing over between non-sister chromatids mediated by enzyme recombinase</td></tr><tr><td>D. Diakinesis</td><td>IV. Pairing of homologous chromosomes (synapsis) and synaptonemal complex formation</td></tr></tbody></table>Choose the correct match:",
+        options: [
+          "A-IV, B-III, C-II, D-I",
+          "A-III, B-IV, C-II, D-I",
+          "A-IV, B-II, C-III, D-I",
+          "A-IV, B-III, C-I, D-II"
+        ],
+        correct: 0,
+        ncertRef: "NCERT Class 11, Ch. 10 (Meiosis I — Prophase I)",
+        explanation: "Zygotene: synapsis & synaptonemal complex; Pachytene: recombination nodules & crossing over by recombinase; Diplotene: dissolution of synaptonemal complex & chiasmata; Diakinesis: terminalisation of chiasmata."
+      },
+      {
+        id: 35,
+        chapter: "Cell Cycle and Cell Division",
+        type: "Assertion-Reason",
+        qHtml: "Given below are two statements labelled as Assertion (A) and Reason (R):<div class='ar-box'><p><strong>Assertion (A):</strong> During Anaphase I of meiosis, homologous chromosomes separate, while sister chromatids remain associated at their centromeres.</p><p><strong>Reason (R):</strong> Splitting of the centromere does not occur during Anaphase I; it occurs during Anaphase II of meiosis.</p></div>Choose the correct option:",
+        options: [
+          "Both (A) and (R) are true and (R) is the correct explanation of (A)",
+          "Both (A) and (R) are true but (R) is NOT the correct explanation of (A)",
+          "(A) is true but (R) is false",
+          "(A) is false but (R) is true"
+        ],
+        correct: 0,
+        ncertRef: "NCERT Class 11, Ch. 10 (Anaphase I & Anaphase II)",
+        explanation: "In Anaphase I, homologous chromosomes move to opposite poles without centromere division, keeping sister chromatids attached. Centromere splitting happens in Anaphase II, allowing sister chromatids to separate."
+      },
+      {
+        id: 36,
+        chapter: "Cell Cycle and Cell Division",
+        type: "MCQ",
+        qHtml: "Which of the following correctly describes the chronological order of key meiotic events and the primary genetic significance of meiosis?",
+        options: [
+          "Synapsis → Crossing over → Separation of homologous chromosomes (Anaphase I) → Splitting of centromeres (Anaphase II); conserves specific chromosome number across generations and increases genetic variability",
+          "Crossing over → Synapsis → Splitting of centromeres (Anaphase I) → Separation of homologous chromosomes (Anaphase II); produces genetically identical clones",
+          "Synapsis → Splitting of centromeres → Crossing over → Terminalisation; doubles chromosome number every generation",
+          "Terminalisation → Synapsis → Crossing over → Interkinesis with DNA replication; repairs somatic tissue"
+        ],
+        correct: 0,
+        ncertRef: "NCERT Class 11, Ch. 10 (Significance of Meiosis)",
+        explanation: "Meiosis proceeds via synapsis (Zygotene) → crossing over (Pachytene) → homologous separation (Anaphase I) → centromere splitting (Anaphase II). It conserves the specific chromosome number of each species across generations and increases genetic variability for evolution."
+      },
+
+      // 6. Respiration in Plants (Q37–Q43)
+      {
+        id: 37,
+        chapter: "Respiration in Plants",
+        type: "Statement",
+        qHtml: "Read the following two statements regarding Glycolysis (EMP pathway):<div class='stmt-box'><p><strong>Statement I:</strong> Glycolysis occurs in the cytoplasm of all living organisms and involves partial oxidation of one glucose molecule into two molecules of pyruvic acid without requiring oxygen.</p><p><strong>Statement II:</strong> The net gain of energy-rich molecules during glycolysis of one glucose molecule is 2 ATP and 2 NADH + H<sup>+</sup>.</p></div>Choose the correct option:",
+        options: [
+          "Both Statement I and Statement II are correct",
+          "Both Statement I and Statement II are incorrect",
+          "Statement I is correct but Statement II is incorrect",
+          "Statement I is incorrect but Statement II is correct"
+        ],
+        correct: 0,
+        ncertRef: "NCERT Class 11, Ch. 12 (Glycolysis)",
+        explanation: "Both statements are accurate. Glycolysis (EMP pathway) occurs in the cytoplasm of all living organisms, requires no O2, consumes 2 ATP and produces 4 ATP (net 2 ATP) plus 2 NADH + H+."
+      },
+      {
+        id: 38,
+        chapter: "Respiration in Plants",
+        type: "MCQ",
+        qHtml: "Which of the following statements about alcoholic fermentation in yeast is CORRECT?",
+        options: [
+          "Pyruvic acid is converted to CO<sub>2</sub> and ethanol by pyruvic acid decarboxylase and alcohol dehydrogenase; less than 7% of glucose energy is released, and yeasts poison themselves to death at about 13% alcohol concentration",
+          "Pyruvic acid is converted directly to ethanol by lactate dehydrogenase, releasing more than 40% of glucose energy",
+          "Yeasts tolerate up to 50% alcohol concentration and produce 38 ATP per glucose during fermentation",
+          "Alcoholic fermentation occurs inside the mitochondrial matrix and requires molecular oxygen"
+        ],
+        correct: 0,
+        ncertRef: "NCERT Class 11, Ch. 12 (Fermentation)",
+        explanation: "In yeast fermentation, pyruvic acid decarboxylase and alcohol dehydrogenase convert pyruvic acid to CO2 and ethanol. Less than 7% of glucose energy is released, and yeasts poison themselves to death when alcohol concentration reaches about 13%."
+      },
+      {
+        id: 39,
+        chapter: "Respiration in Plants",
+        type: "MCQ",
+        qHtml: "Oxidative decarboxylation (Link reaction) of pyruvic acid takes place in the mitochondrial matrix. Which enzyme complex, cofactor, and products are involved in this reaction?",
+        options: [
+          "Pyruvate dehydrogenase requiring Mg<sup>2+</sup> and NAD<sup>+</sup>; produces Acetyl-CoA + CO<sub>2</sub> + NADH + H<sup>+</sup>",
+          "Pyruvate carboxylase requiring Fe<sup>2+</sup> and FAD; produces Oxaloacetic acid + FADH<sub>2</sub>",
+          "Succinate dehydrogenase requiring Cu<sup>2+</sup> and NADP<sup>+</sup>; produces Citric acid + NADPH",
+          "Hexokinase requiring Mg<sup>2+</sup> and ATP; produces Glucose-6-phosphate + ADP"
+        ],
+        correct: 0,
+        ncertRef: "NCERT Class 11, Ch. 12 (Aerobic Respiration)",
+        explanation: "Pyruvic acid + CoA + NAD+ —(Mg2+, Pyruvate dehydrogenase)→ Acetyl CoA + CO2 + NADH + H+ in the mitochondrial matrix."
+      },
+      {
+        id: 40,
+        chapter: "Respiration in Plants",
+        type: "Match",
+        qHtml: "Match List-I (TCA / Krebs Cycle Features) with List-II (Specific Step / Yield):<table class='match-table'><thead><tr><th>List-I</th><th>List-II</th></tr></thead><tbody><tr><td>A. Citrate synthase</td><td>I. 3 NADH + H<sup>+</sup>, 1 FADH<sub>2</sub>, and 1 GTP</td></tr><tr><td>B. Substrate-level phosphorylation</td><td>II. Conversion of Succinic acid to Malic acid (via fumaric acid)</td></tr><tr><td>C. FADH<sub>2</sub> generation</td><td>III. Conversion of Succinyl-CoA to Succinic acid</td></tr><tr><td>D. Yield per turn of TCA cycle</td><td>IV. Condensation of Acetyl-CoA with OAA and water to form Citric acid</td></tr></tbody></table>Choose the correct match:",
+        options: [
+          "A-IV, B-III, C-II, D-I",
+          "A-III, B-IV, C-II, D-I",
+          "A-IV, B-II, C-III, D-I",
+          "A-I, B-III, C-II, D-IV"
+        ],
+        correct: 0,
+        ncertRef: "NCERT Class 11, Ch. 12 (Tricarboxylic Acid Cycle)",
+        explanation: "Citrate synthase condenses Acetyl-CoA + OAA → Citric acid; Succinyl-CoA → Succinic acid is the substrate-level phosphorylation step (GTP/ATP); FAD+ is reduced to FADH2 during succinic acid → malic acid; each turn yields 3 NADH, 1 FADH2, and 1 GTP."
+      },
+      {
+        id: 41,
+        chapter: "Respiration in Plants",
+        type: "Match",
+        qHtml: "Match List-I (Mitochondrial ETS Complexes) with List-II (Enzyme / Component Name):<table class='match-table'><thead><tr><th>List-I</th><th>List-II</th></tr></thead><tbody><tr><td>A. Complex I</td><td>I. Cytochrome <i>c</i> oxidase (contains cytochromes <i>a</i>, <i>a</i><sub>3</sub>, and two copper centres)</td></tr><tr><td>B. Complex II</td><td>II. Cytochrome <i>bc</i><sub>1</sub> complex</td></tr><tr><td>C. Complex III</td><td>III. Succinate dehydrogenase</td></tr><tr><td>D. Complex IV</td><td>IV. NADH dehydrogenase</td></tr></tbody></table>Choose the correct match:",
+        options: [
+          "A-IV, B-III, C-II, D-I",
+          "A-III, B-IV, C-II, D-I",
+          "A-IV, B-II, C-III, D-I",
+          "A-I, B-III, C-II, D-IV"
+        ],
+        correct: 0,
+        ncertRef: "NCERT Class 11, Ch. 12 (Electron Transport System)",
+        explanation: "Complex I = NADH dehydrogenase; Complex II = Succinate dehydrogenase; Complex III = Cytochrome bc1 complex; Complex IV = Cytochrome c oxidase (cytochromes a, a3, and 2 Cu centres); Complex V = ATP synthase."
+      },
+      {
+        id: 42,
+        chapter: "Respiration in Plants",
+        type: "Assertion-Reason",
+        qHtml: "Given below are two statements labelled as Assertion (A) and Reason (R):<div class='ar-box'><p><strong>Assertion (A):</strong> The presence of oxygen is vital for aerobic respiration even though its role is limited to the terminal stage of the Electron Transport System.</p><p><strong>Reason (R):</strong> Oxygen drives the whole process by removing hydrogen from the system and acting as the final hydrogen/electron acceptor to form metabolic water.</p></div>Choose the correct option:",
+        options: [
+          "Both (A) and (R) are true and (R) is the correct explanation of (A)",
+          "Both (A) and (R) are true but (R) is NOT the correct explanation of (A)",
+          "(A) is true but (R) is false",
+          "(A) is false but (R) is true"
+        ],
+        correct: 0,
+        ncertRef: "NCERT Class 11, Ch. 12 (Oxidative Phosphorylation)",
+        explanation: "Direct NCERT concept: although oxygen participates only at the terminal stage (Complex IV), it drives the entire ETS by acting as the final hydrogen/electron acceptor to form water."
+      },
+      {
+        id: 43,
+        chapter: "Respiration in Plants",
+        type: "MCQ",
+        qHtml: "Because the respiratory pathway is involved in both breakdown (catabolism) and synthesis (anabolism), it is called an amphibolic pathway. What are the respective Respiratory Quotient (RQ) values for Carbohydrates, Tripalmitin (fat), and Proteins?",
+        options: [
+          "1.0, 0.7, and 0.9",
+          "0.7, 1.0, and 0.9",
+          "1.0, 0.9, and 0.7",
+          "0.9, 0.7, and 1.0"
+        ],
+        correct: 0,
+        ncertRef: "NCERT Class 11, Ch. 12 (Amphibolic Pathway & RQ)",
+        explanation: "RQ = Volume of CO2 evolved / Volume of O2 consumed. For carbohydrates RQ = 1.0; for fats like tripalmitin RQ = 102 CO2 / 145 O2 = 0.7; for proteins RQ = about 0.9."
+      },
+
+      // 7. Photosynthesis in Higher Plants (Q44–Q50)
+      {
+        id: 44,
+        chapter: "Photosynthesis in Higher Plants",
+        type: "Match",
+        qHtml: "Match List-I (Scientists) with List-II (Key Contributions to Photosynthesis):<table class='match-table'><thead><tr><th>List-I</th><th>List-II</th></tr></thead><tbody><tr><td>A. Joseph Priestley</td><td>I. Used purple &amp; green sulphur bacteria (H<sub>2</sub>S) to infer that O<sub>2</sub> evolved by green plants comes from H<sub>2</sub>O</td></tr><tr><td>B. Jan Ingenhousz</td><td>II. Used a prism, <i>Cladophora</i>, and aerobic bacteria to describe the first action spectrum</td></tr><tr><td>C. T.W. Engelmann</td><td>III. Showed sunlight is essential and only green parts of plants release O<sub>2</sub> bubbles</td></tr><tr><td>D. Cornelius van Niel</td><td>IV. Bell jar experiment with mint plant showing plants restore air damaged by breathing animals/burning candles</td></tr></tbody></table>Choose the correct match:",
+        options: [
+          "A-IV, B-III, C-II, D-I",
+          "A-III, B-IV, C-II, D-I",
+          "A-IV, B-II, C-III, D-I",
+          "A-I, B-III, C-II, D-IV"
+        ],
+        correct: 0,
+        ncertRef: "NCERT Class 11, Ch. 11 (Early Experiments)",
+        explanation: "Priestley: bell jar mint plant experiment; Ingenhousz: sunlight & green parts release O2; Engelmann: Cladophora & aerobic bacteria action spectrum; van Niel: purple/green bacteria showing O2 comes from H2O."
+      },
+      {
+        id: 45,
+        chapter: "Photosynthesis in Higher Plants",
+        type: "MCQ",
+        qHtml: "In paper chromatography of leaf pigments, what are the respective colours of Chlorophyll <i>a</i>, Chlorophyll <i>b</i>, Xanthophylls, and Carotenoids?",
+        options: [
+          "Bright or blue-green, yellow-green, yellow, and yellow to yellow-orange",
+          "Yellow-green, bright or blue-green, yellow-orange, and yellow",
+          "Bright or blue-green, yellow, yellow-green, and yellow to yellow-orange",
+          "Yellow to yellow-orange, yellow, yellow-green, and bright or blue-green"
+        ],
+        correct: 0,
+        ncertRef: "NCERT Class 11, Ch. 11 (Pigments Involved in Photosynthesis)",
+        explanation: "Chromatographic separation shows: Chlorophyll a (bright or blue-green), Chlorophyll b (yellow-green), Xanthophylls (yellow), and Carotenoids (yellow to yellow-orange)."
+      },
+      {
+        id: 46,
+        chapter: "Photosynthesis in Higher Plants",
+        type: "Statement",
+        qHtml: "Read the following two statements regarding Photophosphorylation:<div class='stmt-box'><p><strong>Statement I:</strong> Non-cyclic photophosphorylation (Z-scheme) involves both PS II (P680) and PS I (P700), resulting in the synthesis of ATP, NADPH + H<sup>+</sup>, and evolution of O<sub>2</sub>.</p><p><strong>Statement II:</strong> Stroma lamellae membranes lack PS II as well as NADP reductase enzyme; hence only cyclic photophosphorylation occurs there, producing only ATP.</p></div>Choose the correct option:",
+        options: [
+          "Both Statement I and Statement II are correct",
+          "Both Statement I and Statement II are incorrect",
+          "Statement I is correct but Statement II is incorrect",
+          "Statement I is incorrect but Statement II is correct"
+        ],
+        correct: 0,
+        ncertRef: "NCERT Class 11, Ch. 11 (Cyclic & Non-Cyclic Photophosphorylation)",
+        explanation: "Both statements are exact NCERT concepts. Non-cyclic photophosphorylation uses PS II & PS I to produce ATP, NADPH + H+, and O2; cyclic photophosphorylation in stroma lamellae uses only PS I and produces only ATP."
+      },
+      {
+        id: 47,
+        chapter: "Photosynthesis in Higher Plants",
+        type: "Assertion-Reason",
+        qHtml: "Given below are two statements labelled as Assertion (A) and Reason (R):<div class='ar-box'><p><strong>Assertion (A):</strong> During chemiosmosis in chloroplasts, ATP synthesis is driven by a proton gradient across the thylakoid membrane with higher proton concentration inside the thylakoid lumen.</p><p><strong>Reason (R):</strong> Protons accumulate in the lumen due to water splitting and electron transport, and their facilitated diffusion back to the stroma through the CF<sub>0</sub>–CF<sub>1</sub> ATP synthase drives ATP synthesis.</p></div>Choose the correct option:",
+        options: [
+          "Both (A) and (R) are true and (R) is the correct explanation of (A)",
+          "Both (A) and (R) are true but (R) is NOT the correct explanation of (A)",
+          "(A) is true but (R) is false",
+          "(A) is false but (R) is true"
+        ],
+        correct: 0,
+        ncertRef: "NCERT Class 11, Ch. 11 (Chemiosmotic Hypothesis)",
+        explanation: "Proton accumulation inside the thylakoid lumen (and proton depletion in the stroma during NADP+ reduction) creates an electrochemical proton gradient whose breakdown through CF0-CF1 ATP synthase synthesises ATP."
+      },
+      {
+        id: 48,
+        chapter: "Photosynthesis in Higher Plants",
+        type: "MCQ",
+        qHtml: "In the Calvin (C<sub>3</sub>) cycle, carboxylation of RuBP (5C) by RuBisCO yields two molecules of 3-PGA. How many turns of the Calvin cycle, ATP molecules, and NADPH molecules respectively are required to synthesise ONE molecule of glucose?",
+        options: [
+          "6 turns, 18 ATP, and 12 NADPH",
+          "6 turns, 12 ATP, and 18 NADPH",
+          "3 turns, 18 ATP, and 12 NADPH",
+          "6 turns, 30 ATP, and 12 NADPH"
+        ],
+        correct: 0,
+        ncertRef: "NCERT Class 11, Ch. 11 (The Calvin Cycle)",
+        explanation: "Each CO2 fixed in the Calvin cycle requires 3 ATP and 2 NADPH. To synthesise 1 molecule of glucose (6 CO2 fixed), 6 turns requiring 18 ATP and 12 NADPH are needed."
+      },
+      {
+        id: 49,
+        chapter: "Photosynthesis in Higher Plants",
+        type: "Statement",
+        qHtml: "Read the following two statements regarding the C<sub>4</sub> (Hatch and Slack) pathway:<div class='stmt-box'><p><strong>Statement I:</strong> C<sub>4</sub> plants exhibit Kranz anatomy; in their mesophyll cells, the primary CO<sub>2</sub> acceptor is a 3-carbon molecule PEP, and carboxylation catalysed by PEPcase forms the 4-carbon oxaloacetic acid (OAA).</p><p><strong>Statement II:</strong> Decarboxylation of C<sub>4</sub> acids occurs in the thick-walled bundle sheath cells, releasing CO<sub>2</sub> where RuBisCO operates strictly as a carboxylase, thereby avoiding photorespiration.</p></div>Choose the correct option:",
+        options: [
+          "Both Statement I and Statement II are correct",
+          "Both Statement I and Statement II are incorrect",
+          "Statement I is correct but Statement II is incorrect",
+          "Statement I is incorrect but Statement II is correct"
+        ],
+        correct: 0,
+        ncertRef: "NCERT Class 11, Ch. 11 (The C4 Pathway)",
+        explanation: "Both statements accurately summarise the C4 pathway. Mesophyll cells have PEPcase (lack RuBisCO) and fix CO2 into OAA; bundle sheath cells have RuBisCO (lack PEPcase) and maintain high CO2 concentration to eliminate photorespiration."
+      },
+      {
+        id: 50,
+        chapter: "Photosynthesis in Higher Plants",
+        type: "MCQ",
+        qHtml: "According to Blackman's Law of Limiting Factors and NCERT data on factors affecting photosynthesis, which of the following statements is CORRECT?",
+        options: [
+          "CO<sub>2</sub> is the major limiting factor; C<sub>4</sub> plants show saturation at about 360 µlL<sup>-1</sup> while C<sub>3</sub> plants respond beyond 450 µlL<sup>-1</sup>, and light saturation occurs at 10% of full sunlight",
+          "Light is the major limiting factor in open fields, and light saturation occurs at 90% of full sunlight",
+          "C<sub>3</sub> plants show CO<sub>2</sub> saturation at 360 µlL<sup>-1</sup>, whereas C<sub>4</sub> plants show saturation only beyond 450 µlL<sup>-1</sup>",
+          "Water directly limits photosynthesis by acting as the sole substrate for RuBisCO carboxylation"
+        ],
+        correct: 0,
+        ncertRef: "NCERT Class 11, Ch. 11 (Factors Affecting Photosynthesis)",
+        explanation: "Carbon dioxide is the major limiting factor for photosynthesis. C4 plants saturate at about 360 µlL-1, whereas C3 plants respond to higher CO2 and saturate only beyond 450 µlL-1. Light saturation occurs at 10% of full sunlight."
+      }
+    ];
+    // === END_EXAM_DATA ===
+
+    const LETTERS = ["A", "B", "C", "D"];
+
+    const state = {
+      mode: "exam", // "exam" | "practice"
+      candidateName: EXAM_CONFIG.defaultCandidate || "NEET Aspirant",
+      currentIndex: 0,
+      fontSize: 16,
+      totalSeconds: (EXAM_CONFIG.durationMinutes || QUESTIONS.length) * 60,
+      remainingSeconds: (EXAM_CONFIG.durationMinutes || QUESTIONS.length) * 60,
+      timerId: null,
+      submitted: false,
+      paletteChapter: "ALL",
+      solStatusFilter: "all",
+      solChapterFilter: "ALL",
+      responses: [] // { selected: null | 0..3, status: 'not_visited'|'not_answered'|'answered'|'marked'|'answered_marked', checked: false }
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    function getUniqueChapters() {
+      const seen = new Set();
+      const list = [];
+      QUESTIONS.forEach((q) => {
+        if (!seen.has(q.chapter)) {
+          seen.add(q.chapter);
+          list.push(q.chapter);
+        }
+      });
+      return list;
+    }
+
+    function formatTime(sec) {
+      const s = Math.max(0, sec);
+      const hrs = Math.floor(s / 3600);
+      const mins = Math.floor((s % 3600) / 60);
+      const rem = s % 60;
+      const pad = (n) => String(n).padStart(2, "0");
+      return hrs > 0 ? `${pad(hrs)}:${pad(mins)}:${pad(rem)}` : `${pad(mins)}:${pad(rem)}`;
+    }
+
+    function initInstructions() {
+      $("hdrTitle").textContent = EXAM_CONFIG.title;
+      $("hdrSubtitle").textContent = EXAM_CONFIG.subtitle;
+      document.title = EXAM_CONFIG.title;
+
+      const totalQ = QUESTIONS.length;
+      const dur = EXAM_CONFIG.durationMinutes || totalQ;
+      $("metaTotalQ").textContent = totalQ;
+      $("metaMaxMarks").textContent = totalQ * 4;
+      $("metaDuration").textContent = `${dur} Mins`;
+      $("candidateNameInput").value = EXAM_CONFIG.defaultCandidate || "NEET Aspirant";
+
+      const chapters = getUniqueChapters();
+      const tbody = $("instChapterBody");
+      tbody.innerHTML = "";
+      chapters.forEach((ch, idx) => {
+        const count = QUESTIONS.filter((q) => q.chapter === ch).length;
+        const tr = document.createElement("tr");
+        tr.innerHTML = `<td>${idx + 1}</td><td>${ch}</td><td>${count}</td><td>${count * 4}</td>`;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function resetExamState() {
+      if (state.timerId) clearInterval(state.timerId);
+      state.currentIndex = 0;
+      state.totalSeconds = (EXAM_CONFIG.durationMinutes || QUESTIONS.length) * 60;
+      state.remainingSeconds = state.totalSeconds;
+      state.submitted = false;
+      state.paletteChapter = "ALL";
+      state.solStatusFilter = "all";
+      state.solChapterFilter = "ALL";
+      state.responses = QUESTIONS.map(() => ({
+        selected: null,
+        status: "not_visited",
+        checked: false
+      }));
+    }
+
+    function startExam() {
+      resetExamState();
+      const inputName = $("candidateNameInput").value.trim();
+      state.candidateName = inputName || EXAM_CONFIG.defaultCandidate || "NEET Aspirant";
+
+      $("candDisplayName").textContent = state.candidateName;
+      $("candAvatar").textContent = state.candidateName.charAt(0).toUpperCase();
+
+      $("hdrModeBadge").textContent = state.mode === "exam" ? "Exam Mode (CBT)" : "Practice Mode";
+      $("hdrModeBadge").classList.remove("hidden");
+      $("hdrTimer").classList.remove("hidden");
+      $("hdrTimer").classList.remove("timer-warn");
+      $("btnMobilePalette").classList.remove("hidden");
+
+      $("screenInstructions").classList.add("hidden");
+      $("screenResult").classList.add("hidden");
+      $("screenExam").classList.remove("hidden");
+
+      populateChapterSelect($("paletteChapterFilter"), "All Chapters");
+      state.responses[0].status = "not_answered";
+
+      renderCurrentQuestion();
+      renderPalette();
+      startTimer();
+    }
+
+    function populateChapterSelect(selectEl, allLabel) {
+      const chapters = getUniqueChapters();
+      selectEl.innerHTML = `<option value="ALL">${allLabel} (${QUESTIONS.length})</option>`;
+      chapters.forEach((ch) => {
+        const cnt = QUESTIONS.filter((q) => q.chapter === ch).length;
+        const opt = document.createElement("option");
+        opt.value = ch;
+        opt.textContent = `${ch} (${cnt})`;
+        selectEl.appendChild(opt);
+      });
+    }
+
+    function startTimer() {
+      $("timerText").textContent = formatTime(state.remainingSeconds);
+      state.timerId = setInterval(() => {
+        state.remainingSeconds--;
+        $("timerText").textContent = formatTime(state.remainingSeconds);
+        if (state.remainingSeconds <= 300) {
+          $("hdrTimer").classList.add("timer-warn");
+        }
+        if (state.remainingSeconds <= 0) {
+          clearInterval(state.timerId);
+          submitExam();
+        }
+      }, 1000);
+    }
+
+    function statusToClass(st) {
+      switch (st) {
+        case "answered": return "st-answered";
+        case "not_answered": return "st-not-answered";
+        case "marked": return "st-marked";
+        case "answered_marked": return "st-answered-marked";
+        default: return "st-not-visited";
+      }
+    }
+
+    function renderCurrentQuestion() {
+      const idx = state.currentIndex;
+      const q = QUESTIONS[idx];
+      const resp = state.responses[idx];
+
+      if (resp.status === "not_visited") {
+        resp.status = "not_answered";
+      }
+
+      $("qNumberTitle").textContent = `Question No. ${idx + 1} of ${QUESTIONS.length}`;
+      $("qChapterTag").textContent = q.chapter;
+      $("qTypeTag").textContent = q.type || "MCQ";
+      $("qStem").innerHTML = q.qHtml;
+
+      const optWrap = $("qOptions");
+      optWrap.innerHTML = "";
+      q.options.forEach((optHtml, oIdx) => {
+        const div = document.createElement("div");
+        div.className = "option-card";
+        if (resp.selected === oIdx) div.classList.add("selected");
+
+        if (state.mode === "practice" && resp.checked) {
+          if (oIdx === q.correct) div.classList.add("opt-correct");
+          else if (resp.selected === oIdx && oIdx !== q.correct) div.classList.add("opt-wrong");
+        }
+
+        div.innerHTML = `<div class="opt-letter">${LETTERS[oIdx]}</div><div class="opt-text">${optHtml}</div>`;
+        div.addEventListener("click", () => {
+          resp.selected = oIdx;
+          if (resp.status === "marked" || resp.status === "answered_marked") {
+            resp.status = "answered_marked";
+          } else {
+            resp.status = "answered";
+          }
+          resp.checked = false;
+          renderCurrentQuestion();
+          renderPalette();
+        });
+        optWrap.appendChild(div);
+      });
+
+      // Practice mode panel
+      const pArea = $("practiceArea");
+      const pFb = $("practiceFeedback");
+      if (state.mode === "practice") {
+        pArea.classList.remove("hidden");
+        if (resp.checked) {
+          const isRight = resp.selected === q.correct;
+          pFb.className = `practice-feedback ${isRight ? "fb-correct" : "fb-wrong"}`;
+          pFb.innerHTML = `<strong>${isRight ? "Correct! (+4)" : `Incorrect (-1) — Correct Answer: (${LETTERS[q.correct]})`}</strong><br/>${q.explanation}${q.ncertRef ? `<div style="margin-top:6px; font-size:12px; opacity:0.85;"><strong>Reference:</strong> ${q.ncertRef}</div>` : ""}`;
+          pFb.classList.remove("hidden");
+        } else {
+          pFb.classList.add("hidden");
+        }
+      } else {
+        pArea.classList.add("hidden");
+      }
+
+      $("btnPrev").disabled = idx === 0;
+      $("btnNext").disabled = idx === QUESTIONS.length - 1;
+    }
+
+    function renderPalette() {
+      let cAns = 0, cNotAns = 0, cNotVis = 0, cMark = 0, cAnsMark = 0;
+      state.responses.forEach((r) => {
+        if (r.status === "answered") cAns++;
+        else if (r.status === "not_answered") cNotAns++;
+        else if (r.status === "not_visited") cNotVis++;
+        else if (r.status === "marked") cMark++;
+        else if (r.status === "answered_marked") cAnsMark++;
+      });
+
+      $("cntAnswered").textContent = cAns;
+      $("cntNotAnswered").textContent = cNotAns;
+      $("cntNotVisited").textContent = cNotVis;
+      $("cntMarked").textContent = cMark;
+      $("cntAnsMarked").textContent = cAnsMark;
+
+      const grid = $("paletteGrid");
+      grid.innerHTML = "";
+      QUESTIONS.forEach((q, idx) => {
+        if (state.paletteChapter !== "ALL" && q.chapter !== state.paletteChapter) return;
+        const r = state.responses[idx];
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `palette-btn ${idx === state.currentIndex ? "current-q" : ""}`;
+        btn.title = `Q${idx + 1} - ${q.chapter}`;
+        btn.innerHTML = `<span class="nta-shape ${statusToClass(r.status)}">${idx + 1}</span>`;
+        btn.addEventListener("click", () => {
+          goToQuestion(idx);
+          closeMobileDrawer();
+        });
+        grid.appendChild(btn);
+      });
+    }
+
+    function goToQuestion(idx) {
+      if (idx < 0 || idx >= QUESTIONS.length) return;
+      state.currentIndex = idx;
+      renderCurrentQuestion();
+      renderPalette();
+    }
+
+    function openSubmitModal() {
+      let cAns = 0, cNotAns = 0, cNotVis = 0, cMark = 0, cAnsMark = 0;
+      state.responses.forEach((r) => {
+        if (r.status === "answered") cAns++;
+        else if (r.status === "not_answered") cNotAns++;
+        else if (r.status === "not_visited") cNotVis++;
+        else if (r.status === "marked") cMark++;
+        else if (r.status === "answered_marked") cAnsMark++;
+      });
+
+      $("submitSummaryBody").innerHTML = `
+        <tr><td>Total Questions</td><td><strong>${QUESTIONS.length}</strong></td></tr>
+        <tr><td>Answered</td><td style="color:#16a34a;"><strong>${cAns}</strong></td></tr>
+        <tr><td>Answered &amp; Marked for Review (Evaluated)</td><td style="color:#7c3aed;"><strong>${cAnsMark}</strong></td></tr>
+        <tr><td>Marked for Review (Not Answered)</td><td><strong>${cMark}</strong></td></tr>
+        <tr><td>Not Answered</td><td style="color:#dc2626;"><strong>${cNotAns}</strong></td></tr>
+        <tr><td>Not Visited</td><td><strong>${cNotVis}</strong></td></tr>
+      `;
+      $("submitModal").classList.remove("hidden");
+    }
+
+    function submitExam() {
+      if (state.submitted) return;
+      state.submitted = true;
+      if (state.timerId) clearInterval(state.timerId);
+
+      $("submitModal").classList.add("hidden");
+      $("screenExam").classList.add("hidden");
+      $("hdrTimer").classList.add("hidden");
+      $("btnMobilePalette").classList.add("hidden");
+      closeMobileDrawer();
+
+      renderResults();
+      $("screenResult").classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function isEvaluatedResponse(r) {
+      return r.selected !== null && (r.status === "answered" || r.status === "answered_marked");
+    }
+
+    function renderResults() {
+      let correct = 0, incorrect = 0, unattempted = 0;
+      const chapterMap = {};
+      getUniqueChapters().forEach((ch) => {
+        chapterMap[ch] = { total: 0, correct: 0, incorrect: 0, unattempted: 0, score: 0 };
+      });
+
+      QUESTIONS.forEach((q, idx) => {
+        const r = state.responses[idx];
+        const ch = chapterMap[q.chapter];
+        ch.total++;
+        if (isEvaluatedResponse(r)) {
+          if (r.selected === q.correct) {
+            correct++;
+            ch.correct++;
+            ch.score += 4;
+          } else {
+            incorrect++;
+            ch.incorrect++;
+            ch.score -= 1;
+          }
+        } else {
+          unattempted++;
+          ch.unattempted++;
+        }
+      });
+
+      const score = correct * 4 - incorrect;
+      const maxMarks = QUESTIONS.length * 4;
+      const attempted = correct + incorrect;
+      const accuracy = attempted > 0 ? Math.round((correct / attempted) * 100) : 0;
+      const pct = maxMarks > 0 ? Math.max(0, ((score / maxMarks) * 100)).toFixed(1) : "0.0";
+      const timeTaken = state.totalSeconds - state.remainingSeconds;
+
+      $("resCandLabel").textContent = `NEET (UG) Scorecard • ${state.candidateName}`;
+      $("resScoreBig").textContent = `${score} / ${maxMarks}`;
+      $("resScoreSub").textContent = `Score: ${pct}% | Attempted: ${attempted}/${QUESTIONS.length} | Time Taken: ${formatTime(timeTaken)}`;
+
+      $("kpiCorrect").textContent = correct;
+      $("kpiIncorrect").textContent = incorrect;
+      $("kpiUnattempted").textContent = unattempted;
+      $("kpiAccuracy").textContent = `${accuracy}%`;
+
+      // Chapter analytics bars
+      const chBody = $("chapterAnalyticsBody");
+      chBody.innerHTML = "";
+      Object.entries(chapterMap).forEach(([chName, data]) => {
+        const chAcc = data.total > 0 ? Math.round((data.correct / data.total) * 100) : 0;
+        const barColor = chAcc >= 75 ? "#16a34a" : chAcc >= 50 ? "#d97706" : "#dc2626";
+        const item = document.createElement("div");
+        item.className = "ch-bar-item";
+        item.innerHTML = `
+          <div class="ch-bar-top">
+            <span>${chName}</span>
+            <span>${data.correct}/${data.total} Correct | ${data.incorrect} Wrong | Score: <strong>${data.score}/${data.total * 4}</strong> (${chAcc}%)</span>
+          </div>
+          <div class="ch-bar-track">
+            <div class="ch-bar-fill" style="width:${chAcc}%; background:${barColor};"></div>
+          </div>
+        `;
+        chBody.appendChild(item);
+      });
+
+      populateChapterSelect($("solChapterFilter"), "All Chapters");
+      renderSolutionsList();
+    }
+
+    function renderSolutionsList() {
+      const wrap = $("solutionsList");
+      wrap.innerHTML = "";
+      let shown = 0;
+
+      QUESTIONS.forEach((q, idx) => {
+        const r = state.responses[idx];
+        const evaluated = isEvaluatedResponse(r);
+        const outcome = !evaluated ? "unattempted" : r.selected === q.correct ? "correct" : "incorrect";
+
+        if (state.solStatusFilter !== "all" && outcome !== state.solStatusFilter) return;
+        if (state.solChapterFilter !== "ALL" && q.chapter !== state.solChapterFilter) return;
+
+        shown++;
+        const badgeClass = outcome === "correct" ? "sb-correct" : outcome === "incorrect" ? "sb-wrong" : "sb-unattempted";
+        const badgeText = outcome === "correct" ? "Correct (+4)" : outcome === "incorrect" ? "Incorrect (-1)" : "Unattempted (0)";
+
+        const optsHtml = q.options.map((opt, oIdx) => {
+          let cls = "sol-opt";
+          let tag = "";
+          if (oIdx === q.correct) {
+            cls += " is-correct";
+            tag = " ✓ Correct";
+          }
+          if (evaluated && r.selected === oIdx && oIdx !== q.correct) {
+            cls += " is-user-wrong";
+            tag = " ✕ Your Answer";
+          }
+          return `<div class="${cls}"><strong>(${LETTERS[oIdx]})</strong><div>${opt}${tag ? ` <span style="font-size:12px; font-weight:700;">${tag}</span>` : ""}</div></div>`;
+        }).join("");
+
+        const card = document.createElement("div");
+        card.className = "sol-card";
+        card.innerHTML = `
+          <div class="sol-head">
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+              <strong>Q.${idx + 1}</strong>
+              <span class="tag-pill">${q.chapter}</span>
+              <span class="type-pill">${q.type || "MCQ"}</span>
+            </div>
+            <span class="status-badge ${badgeClass}">${badgeText}</span>
+          </div>
+          <div class="q-stem" style="margin-bottom:12px;">${q.qHtml}</div>
+          <div>${optsHtml}</div>
+          <div class="ncert-box">
+            <strong>NCERT Explanation:</strong> ${q.explanation}
+            ${q.ncertRef ? `<div style="margin-top:4px; font-size:12px; color:#1e40af;"><strong>Source:</strong> ${q.ncertRef}</div>` : ""}
+          </div>
+        `;
+        wrap.appendChild(card);
+      });
+
+      if (shown === 0) {
+        wrap.innerHTML = `<p style="text-align:center; color:var(--text-muted); padding:24px;">No questions match the selected filter.</p>`;
+      }
+    }
+
+    function openMobileDrawer() {
+      $("cbtSidebar").classList.add("open");
+      $("drawerBackdrop").classList.add("open");
+    }
+
+    function closeMobileDrawer() {
+      $("cbtSidebar").classList.remove("open");
+      $("drawerBackdrop").classList.remove("open");
+    }
+
+    // Event Listeners
+    document.querySelectorAll(".mode-card").forEach((card) => {
+      card.addEventListener("click", () => {
+        document.querySelectorAll(".mode-card").forEach((c) => c.classList.remove("active"));
+        card.classList.add("active");
+        state.mode = card.dataset.mode;
+      });
+    });
+
+    $("declCheckbox").addEventListener("change", (e) => {
+      $("btnStartExam").disabled = !e.target.checked;
+    });
+
+    $("btnStartExam").addEventListener("click", startExam);
+
+    $("btnFontInc").addEventListener("click", () => {
+      state.fontSize = Math.min(22, state.fontSize + 2);
+      document.documentElement.style.setProperty("--q-font-size", `${state.fontSize}px`);
+    });
+
+    $("btnFontDec").addEventListener("click", () => {
+      state.fontSize = Math.max(13, state.fontSize - 2);
+      document.documentElement.style.setProperty("--q-font-size", `${state.fontSize}px`);
+    });
+
+    $("btnPrev").addEventListener("click", () => goToQuestion(state.currentIndex - 1));
+    $("btnNext").addEventListener("click", () => goToQuestion(state.currentIndex + 1));
+
+    $("btnClear").addEventListener("click", () => {
+      const r = state.responses[state.currentIndex];
+      r.selected = null;
+      r.status = "not_answered";
+      r.checked = false;
+      renderCurrentQuestion();
+      renderPalette();
+    });
+
+    $("btnSaveNext").addEventListener("click", () => {
+      const r = state.responses[state.currentIndex];
+      r.status = r.selected !== null ? "answered" : "not_answered";
+      if (state.currentIndex < QUESTIONS.length - 1) goToQuestion(state.currentIndex + 1);
+      else renderPalette();
+    });
+
+    $("btnSaveMark").addEventListener("click", () => {
+      const r = state.responses[state.currentIndex];
+      r.status = r.selected !== null ? "answered_marked" : "marked";
+      if (state.currentIndex < QUESTIONS.length - 1) goToQuestion(state.currentIndex + 1);
+      else renderPalette();
+    });
+
+    $("btnMarkNext").addEventListener("click", () => {
+      const r = state.responses[state.currentIndex];
+      r.status = r.selected !== null ? "answered_marked" : "marked";
+      if (state.currentIndex < QUESTIONS.length - 1) goToQuestion(state.currentIndex + 1);
+      else renderPalette();
+    });
+
+    $("btnCheckAnswer").addEventListener("click", () => {
+      const r = state.responses[state.currentIndex];
+      if (r.selected === null) {
+        const pFb = $("practiceFeedback");
+        pFb.className = "practice-feedback fb-wrong";
+        pFb.innerHTML = "<strong>Please select an option first</strong> before checking the NCERT answer.";
+        pFb.classList.remove("hidden");
+        return;
+      }
+      r.checked = true;
+      renderCurrentQuestion();
+    });
+
+    $("paletteChapterFilter").addEventListener("change", (e) => {
+      state.paletteChapter = e.target.value;
+      renderPalette();
+    });
+
+    $("btnMobilePalette").addEventListener("click", openMobileDrawer);
+    $("btnCloseDrawer").addEventListener("click", closeMobileDrawer);
+    $("drawerBackdrop").addEventListener("click", closeMobileDrawer);
+
+    $("btnOpenSubmitModal").addEventListener("click", openSubmitModal);
+    $("btnCancelSubmit").addEventListener("click", () => $("submitModal").classList.add("hidden"));
+    $("btnConfirmSubmit").addEventListener("click", submitExam);
+
+    $("solStatusPills").addEventListener("click", (e) => {
+      const btn = e.target.closest(".filter-pill");
+      if (!btn) return;
+      document.querySelectorAll("#solStatusPills .filter-pill").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      state.solStatusFilter = btn.dataset.filter;
+      renderSolutionsList();
+    });
+
+    $("solChapterFilter").addEventListener("change", (e) => {
+      state.solChapterFilter = e.target.value;
+      renderSolutionsList();
+    });
+
+    $("btnPrintReport").addEventListener("click", () => window.print());
+
+    $("btnRetakeExam").addEventListener("click", () => {
+      $("screenResult").classList.add("hidden");
+      $("hdrModeBadge").classList.add("hidden");
+      $("screenInstructions").classList.remove("hidden");
+      $("declCheckbox").checked = false;
+      $("btnStartExam").disabled = true;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    initInstructions();
+  </script>
+</body>
+</html>
